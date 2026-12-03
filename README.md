@@ -5,8 +5,6 @@ Personal portfolio site for Andrea Braly, a GTM engineer and HubSpot super admin
 
 The site covers recent GTM systems work, the tools I run day to day, my background and how to reach me.
 
-**Live site:** `https://<your-github-username>.github.io/<repo-name>/` (or your custom domain, if you set one up)
-
 ## What's in this repo
 
 | File | What it is |
