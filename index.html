@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrea Braly GTM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a portfolio a hiring manager scans in 30 seconds: few words, one number per project
+   IDEA an engineering datasheet for a GTM system
+   PICTURE the pipeline schematic: signals → enrich → score → route → pipeline
+   COLOUR cobalt #1240e0 field, white, black, pale #eef2ff zones; night #0a0d18
+   TYPE Space Grotesk 600/700 + Inter
+   LAYOUT cobalt hero with schematic, 3-up work cards, tool chips, one-line background rows, cobalt contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#eef1ff);--mute:light-dark(#4a5068,#a9b0cc);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#c9d2f5,#2a3358);--cob:#1240e0;--acc:light-dark(#1240e0,#8ea6ff);--hot:light-dark(#0b0d14,#ffffff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--cob);color:#fff;border-bottom:1px solid rgba(255,255,255,.18)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding:10px max(5vw,16px)}
+.mark{font:600 18px "Space Grotesk",sans-serif;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:0 18px}
+.links a{text-decoration:none;font-size:15px;opacity:.9;padding:10px 0}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.hero{background:var(--cob);color:#fff;padding-bottom:0}
+.hero h1{font-size:clamp(38px,5.6vw,68px);font-weight:700;max-width:16ch}
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:22px}
+.sub p{margin:0;font-size:17px;opacity:.95}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:#fff;color:#0b0d14;font-weight:600;text-decoration:none}
+.cta:hover{background:#e6ecff}
+.schem{margin-top:clamp(28px,4vw,48px);background:var(--bg);color:var(--ink);border-radius:10px 10px 0 0;padding:18px 18px 8px}
+.schem-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:14px;color:var(--mute);padding:0 4px 6px;border-bottom:1px solid var(--line)}
+.fig{position:relative;min-height:200px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card b{font:700 clamp(32px,3.4vw,44px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;color:var(--acc);white-space:nowrap}
+.card .k{font-size:14px;color:var(--mute);margin-top:-4px}
+.card h3{font-size:20px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.zone{background:var(--zone)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:600}
+.chip i{font-style:normal;font-weight:500;font-size:14px;color:var(--mute)}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row h3{font-size:19px}
+.row p{margin:0;color:var(--mute)}
+.close{background:var(--cob);color:#fff}
+.close .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+.close h2{margin:0}
+.contact{display:flex;flex-wrap:wrap;gap:10px}
+.contact a{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border:1px solid rgba(255,255,255,.5);border-radius:6px;text-decoration:none;font-weight:600}
+.contact a:hover{background:#fff;color:#0b0d14}
+footer{font-size:14px;color:var(--mute);padding-block:24px!important}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.schem{padding:12px 10px 4px}.links{gap:0 14px}.links a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.tok{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="mark" href="#top">andrea braly</a><div class="links"><a href="#work">work</a><a href="#stack">stack</a><a href="#path">background</a><a href="#contact">contact</a></div></div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <h1>i build the GTM systems that turn signals into pipeline.</h1>
+  <div class="sub"><p>GTM engineer · HubSpot super admin · Dallas, TX</p><a class="cta" href="#work">see the work</a></div>
+  <div class="schem">
+    <div class="schem-head"><span>fig. 1: the system, roughly</span><span>clay → scoring → hubspot → pipeline</span></div>
+    <div class="fig" id="fig"><svg id="sv" role="img" aria-label="Pipeline schematic: signals flow through enrichment, scoring and routing into qualified pipeline"></svg></div>
+  </div>
+</div></header>
+
+<section class="band" id="work"><div class="wrap">
+  <h2>recent work</h2>
+  <div class="cards">
+    <article class="card"><b>96% → 38%</b><span class="k">new companies with no owner</span><h3>rebuilt the CRM</h3><p>fixed dead routing, lifecycle and attribution in an inherited HubSpot portal.</p></article>
+    <article class="card"><b>68</b><span class="k">deals tracked before the first call</span><h3>pre-qualified deal stage</h3><p>booked meetings and no-shows became visible deals. live in a day.</p></article>
+    <article class="card"><b>701</b><span class="k">ICP companies, 1,291 verified contacts</span><h3>territory prospecting engine</h3><p>a Clay build keyed on a buying signal, drops of 30 accounts per rep.</p></article>
+    <article class="card"><b>every rep</b><span class="k">live on day one</span><h3>AI layer for sales</h3><p>Claude Team, a sales-skills plugin, a company-brain repo and a design system for collateral.</p></article>
+    <article class="card"><b>201</b><span class="k">ICP visitors surfaced to reps</span><h3>intent signals in Slack</h3><p>a bot that flags in-market ICP accounts so sales reaches out first.</p></article>
+    <article class="card"><b>SDRs + AEs</b><span class="k">evaluated, rolled out, trained</span><h3>sales execution platform</h3><p>picked the tool, onboarded the team, made it stick.</p></article>
+  </div>
+</div></section>
+
+<section class="band zone" id="stack"><div class="wrap">
+  <h2>the stack i run</h2>
+  <div class="chips">
+    <span class="chip">HubSpot <i>super admin</i></span><span class="chip">Clay</span><span class="chip">Claude</span><span class="chip">First Touch <i>LinkedIn automation</i></span><span class="chip">PhantomBuster</span><span class="chip">Surfe</span><span class="chip">LISN</span><span class="chip">RB2B</span><span class="chip">Moltsets</span><span class="chip">GA4</span><span class="chip">Google Tag Manager</span><span class="chip">Fathom</span><span class="chip">Firecrawl</span><span class="chip">Wispr Flow</span><span class="chip">GitHub</span><span class="chip">Slack bots</span><span class="chip">Python</span>
+  </div>
+</div></section>
+
+<section class="band" id="path"><div class="wrap">
+  <h2>background</h2>
+  <div class="rows">
+    <div class="row"><h3>AI-native security startup</h3><p>GTM systems, RevOps and demand. now.</p></div>
+    <div class="row"><h3>Runway Financial</h3><p>founding GTM hire. $1M+ pipeline from zero.</p></div>
+    <div class="row"><h3>HubSpot</h3><p>corporate BDR. learned the CRM as a daily user.</p></div>
+    <div class="row"><h3>Manhattan Project Beer Co.</h3><p>territory sales, 300+ Texas accounts.</p></div>
+    <div class="row"><h3>Gartner</h3><p>intern.</p></div>
+  </div>
+</div></section>
+
+<section class="band close" id="contact"><div class="wrap">
+  <h2>let's talk.</h2>
+  <div class="contact">
+    <a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a>
+    <a href="https://www.linkedin.com/in/andreabraly">linkedin.com/in/andreabraly</a>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">andrea braly · GTM engineering · Dallas, TX</div></footer>
+
+<script>
+{
+const s=document.getElementById('sv');
+const st=[
+  {t:'signals',d:'intent, hiring, triggers'},
+  {t:'enrich',d:'Clay waterfalls'},
+  {t:'score',d:'multi-factor model'},
+  {t:'route',d:'HubSpot + SLAs'},
+  {t:'pipeline',d:'attributed, qualified'}
+];
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const narrow=W<760;
+  let out='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>';
+  const pts=[];
+  if(!narrow){
+    const m=Math.max(90,W*0.08),y=Math.round(H*0.36),step=(W-m*2)/(st.length-1);
+    st.forEach((_,i)=>pts.push([m+i*step,y]));
+    out+=`<path d="M${pts[0][0]} ${y}H${pts[pts.length-1][0]}" stroke="var(--cob)" stroke-width="10" stroke-linecap="round" fill="none"/>`;
+  }else{
+    const m=30,x=36,step=(H-m*2)/(st.length-1);
+    st.forEach((_,i)=>pts.push([x,m+i*step]));
+    out+=`<path d="M${x} ${pts[0][1]}V${pts[pts.length-1][1]}" stroke="var(--cob)" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+  }
+  const r=narrow?15:Math.min(24,W/45);
+  pts.forEach(([x,y],i)=>{
+    const last=i===pts.length-1;
+    out+=`<circle cx="${x}" cy="${y}" r="${r+6}" fill="var(--bg)"/>`;
+    out+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${last?'var(--cob)':'var(--bg)'}" stroke="var(--cob)" stroke-width="4"/>`;
+    out+=`<circle cx="${x}" cy="${y}" r="${r*0.35}" fill="${last?'#fff':'var(--cob)'}"/>`;
+    if(!narrow){
+      const ty=y+r+36;
+      out+=`<text x="${x}" y="${ty}" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="19" fill="var(--ink)">${st[i].t}</text>`;
+      out+=`<text x="${x}" y="${ty+20}" text-anchor="middle" font-size="14" fill="var(--mute)">${st[i].d}</text>`;
+    }else{
+      out+=`<text x="${x+r+16}" y="${y-2}" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="17" fill="var(--ink)">${st[i].t}</text>`;
+      out+=`<text x="${x+r+16}" y="${y+17}" font-size="14" fill="var(--mute)">${st[i].d}</text>`;
+    }
+  });
+  // travelling token
+  const [x0,y0]=pts[0],[x1,y1]=pts[pts.length-1];
+  out+=`<circle class="tok" r="${narrow?6:8}" fill="var(--hot)"><animateMotion dur="5s" repeatCount="indefinite" path="M${x0} ${y0}L${x1} ${y1}"/></circle>`;
+  s.innerHTML=out;
+};
+const fig=document.getElementById('fig');
+const sizeFig=()=>{fig.style.minHeight=(fig.clientWidth<760?'360px':'200px')};
+sizeFig();
+const ro=new ResizeObserver(()=>{sizeFig();draw()});
+ro.observe(s);
+}
+</script>
+</body>
+</html>
