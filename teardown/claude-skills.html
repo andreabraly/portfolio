@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>Teardown: Claude skills for sales | Andrea Braly</title>
+<meta name="description" content="How a sales team's Claude setup is put together: two context skills, a few task skills, a company-brain repo and a rollout that almost didn't land.">
+<link rel="canonical" href="https://andreabraly.github.io/portfolio/teardown/claude-skills.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://andreabraly.github.io/portfolio/teardown/claude-skills.html">
+<meta property="og:title" content="Teardown: Claude skills for sales | Andrea Braly">
+<meta property="og:description" content="How a sales team's Claude setup is put together: two context skills, a few task skills, a company-brain repo and a rollout that almost didn't land.">
+<meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<a class="skiplink" href="#main">skip to content</a>
+<nav class="nav" aria-label="primary"><div class="wrap">
+  <a class="wordmark" href="../" aria-label="andrea braly, home">ab<span>.</span></a>
+  <div class="navr">
+    <div class="links"><a href="../#work">work</a><a href="../#lab">lab</a><a class="hide-sm" href="../#teardowns">teardowns</a><a class="hide-sm" href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
+    </button>
+  </div>
+</div></nav>
+<main id="main">
+<header class="hero band"><div class="wrap">
+  <p class="eyebrow">teardown · Claude · enablement</p>
+  <h1>teardown: Claude skills for sales</h1>
+  <p class="lede">I gave reps an AI tool and for two weeks it didn't land. this is the setup that did, including a skill file you can read.</p>
+  
+</div></header>
+<section class="band"><div class="wrap"><h2>two layers</h2><p><strong>context skills</strong> run in the background. one holds what the company sells and to whom. one holds how we sell: stages, qualification, objections. every other skill leans on them, so no rep has to explain the company to a chatbot.</p><p><strong>task skills</strong> do one job a rep already does every day. an account dossier before a call. a list of nearby accounts to drop in on around a booked meeting.</p><div class="code"><pre>gtm-company-context     background
+gtm-sales-playbook      background
+gtm-company-dossier     "tell me about &lt;account&gt;"
+gtm-geo-nearby          "who else is near this meeting?"
+gtm-field-notes         "log my stops" </pre></div><p>one prefix for everything, so a rep can find them. the set is capped. past seven or so, nobody remembers what exists.</p><p class="san">sanitized: company, people, channel names, IDs and exact thresholds are changed or removed. the shape is real.</p></div></section>
+<section class="band"><div class="wrap"><h2>a skill file</h2><div class="code"><pre>---
+name: gtm-company-dossier
+description: One-page brief on a target account before a call
+  or a drop-in. Use for "tell me about X", "prep me for X".
+---
+
+# Company dossier
+
+Answer in chat. No file.
+
+1. Confirm the account. If two companies share the name, ask.
+2. Pull the CRM record first: owner, open deals, last touch.
+   If a teammate owns it, say so at the top and stop.
+3. Enrich what's missing: headcount, HQ, funding, who runs
+   the function we sell to. Mark anything unverified.
+4. Check fit against gtm-company-context. One line: in, out,
+   or in-on-signal, and why.
+5. Give three things: the likely pain, the person to ask for,
+   one opener that references something true about them.
+
+Never invent a headcount, a name or a quote.
+If a source disagrees with the CRM, show both.</pre></div><p class="mute">a made-up example in the real format. the lines that earn their keep are the stops: “if a teammate owns it, say so and stop.”</p></div></section>
+<section class="band"><div class="wrap"><h2>the company brain</h2><div class="code"><pre>gtm-ops/
+  context/        what we sell, ICP, personas, territories
+  playbooks/      drop criteria, event follow-up, deal stages
+  skills/         one folder per skill, SKILL.md inside
+  as-built/       how each system is actually configured
+  backlog.md      skills people asked for</pre></div><p>roughly. markdown in a repo, because it diffs, and because the same files feed the skills and the handbook. the hard part is staleness. each folder has an owner, and “as-built” only gets edited when the system does.</p></div></section>
+<section class="band"><div class="wrap"><h2>the rollout that worked</h2><ol class="flow"><li><h3>a live demo</h3><p>ten minutes in the weekly meeting. two skills, real accounts.</p></li><li><h3>an install session</h3><p>everyone on a call, signing in, turning on connectors, running each skill once. I brought a cheat sheet.</p></li><li><h3>a two-week bar</h3><p>minutes on account research, before and after. every rep runs each skill at least three times. feedback in one thread.</p></li><li><h3>then decide what ships next</h3><p>from what reps asked for, not from my list.</p></li></ol></div></section>
+<section class="band"><div class="wrap"><h2>what I got wrong first</h2><ul class="tidy"><li><strong>too much at once.</strong> I wanted the whole foundation live. the version that landed was two background skills and two things reps could use that afternoon.</li><li><strong>no central updates.</strong> each rep installed skills themselves, so version drift was a real worry. the fix was publishing through one flow and keeping the set small.</li><li><strong>stale context.</strong> some of my own files were out of date within a month. a skill that confidently cites an old territory map is worse than no skill.</li></ul></div></section>
+<section class="band"><div class="wrap"><h2>keep going</h2><div class="next"><a href="../work/ai-layer.html">the case study</a><a href="../#teardowns">all teardowns</a><a href="../#work">all work</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap mono"><span>andrea braly · GTM engineering · Dallas, TX</span><a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a></div></footer>
+</body>
+</html>

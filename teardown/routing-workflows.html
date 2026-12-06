@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>Teardown: HubSpot routing workflows | Andrea Braly</title>
+<meta name="description" content="Ownership and lifecycle routing in an inherited HubSpot portal: one writer per field, a fallback ladder and what a 63-workflow audit turned up.">
+<link rel="canonical" href="https://andreabraly.github.io/portfolio/teardown/routing-workflows.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://andreabraly.github.io/portfolio/teardown/routing-workflows.html">
+<meta property="og:title" content="Teardown: HubSpot routing workflows | Andrea Braly">
+<meta property="og:description" content="Ownership and lifecycle routing in an inherited HubSpot portal: one writer per field, a fallback ladder and what a 63-workflow audit turned up.">
+<meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<a class="skiplink" href="#main">skip to content</a>
+<nav class="nav" aria-label="primary"><div class="wrap">
+  <a class="wordmark" href="../" aria-label="andrea braly, home">ab<span>.</span></a>
+  <div class="navr">
+    <div class="links"><a href="../#work">work</a><a href="../#lab">lab</a><a class="hide-sm" href="../#teardowns">teardowns</a><a class="hide-sm" href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
+    </button>
+  </div>
+</div></nav>
+<main id="main">
+<header class="hero band"><div class="wrap">
+  <p class="eyebrow">teardown · HubSpot · routing</p>
+  <h1>teardown: HubSpot routing workflows</h1>
+  <p class="lede">96% of new companies had no owner. there were plenty of routing workflows. almost none of them were doing anything.</p>
+  
+</div></header>
+<section class="band"><div class="wrap"><h2>the audit</h2><p>I read all 63 workflows before changing one. what I found:</p><ul class="tidy"><li><strong>rotations that never fired.</strong> two owner-assignment workflows had zero enrollments in a week. they were waiting on a field nothing wrote to anymore.</li><li><strong>a trigger that was always true.</strong> one workflow enrolled on “count is known.” zero is known. it ran on every new contact and copied a blank over a real value.</li><li><strong>rotations pointing at people who'd left.</strong> leads were being assigned, correctly, to deactivated users.</li><li><strong>a tool seat creating records.</strong> contacts were being made by an integration under a departed rep's login, so they were born with the wrong owner.</li><li><strong>enrichment ran out.</strong> no credits meant no state, no state meant no territory, no territory meant no owner.</li></ul><p class="san">sanitized: company, people, channel names, IDs and exact thresholds are changed or removed. the shape is real.</p></div></section>
+<section class="band"><div class="wrap"><h2>the rule: one writer per field</h2><p>company owner is the territory owner, and exactly one workflow writes it. everything else reads it. integrations never write owner fields. that one rule removed most of the mystery.</p><div class="code"><pre>Company – 00   set territory from location
+Company – 01   set owner from territory          ← the only writer
+Contact – 00   route by form intent
+Contact – 01   inherit owner from company
+Deal    – 00   copy owner from company ONLY if blank</pre></div></div></section>
+<section class="band"><div class="wrap"><h2>the fallback ladder</h2><ol class="flow"><li><h3>form intent</h3><p>partnerships, careers and “something else” each go to a named person and stop.</p></li><li><h3>company owner</h3><p>if the company has one, the contact inherits it.</p></li><li><h3>contact's own territory</h3><p>no company owner, but the person is in a covered market.</p></li><li><h3>round robin</h3><p>only for in-territory records the location rules can't place.</p></li><li><h3>unowned, with an alert</h3><p>everything else stays unowned and I get pinged. a wrong owner is worse than no owner.</p></li></ol><p class="mute">the <a href="../lab/routing-sim.html">routing simulator</a> runs a sample version of this ladder.</p></div></section>
+<section class="band"><div class="wrap"><h2>lifecycle, briefly</h2><p>stages only move forward on evidence. a rep attempting contact counts as sales accepting the lead, not only a connect. list-sourced contacts count as marketing-sourced even though the motion is outbound. those two definitions took longer to agree on than anything took to build.</p></div></section>
+<section class="band"><div class="wrap"><h2>HubSpot gotchas I paid for</h2><ul class="tidy"><li><strong>bulk edit and filters.</strong> a bulk edit only updates records that still match the view. change property one and half your set falls out before you get to property two.</li><li><strong>re-enrollment off.</strong> a workflow with repeat runs off will refuse manual re-enrollment for anything it already processed.</li><li><strong>same label, different field.</strong> two objects had a property with the same label and different internal names. writes went through and landed nowhere useful.</li><li><strong>deal owner sync.</strong> a “copy owner from company” step with no guard overwrote real owners with “no owner.” guard every copy.</li></ul></div></section>
+<section class="band"><div class="wrap"><h2>where it landed</h2><p>new companies with no owner went from 96% to 38%. most of what's left sits outside every territory, where there's no rule yet. that one is a policy call, not a workflow.</p></div></section>
+<section class="band"><div class="wrap"><h2>keep going</h2><div class="next"><a href="../work/crm-rebuild.html">the case study</a><a href="../lab/routing-sim.html">demo: routing simulator</a><a href="../#teardowns">all teardowns</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap mono"><span>andrea braly · GTM engineering · Dallas, TX</span><a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a></div></footer>
+</body>
+</html>

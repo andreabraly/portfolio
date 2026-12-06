@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>Territory drop builder | Andrea Braly</title>
+<meta name="description" content="Filter a made-up account pool into a ranked list for one rep, and see what gets held back and why.">
+<link rel="canonical" href="https://andreabraly.github.io/portfolio/lab/drop-builder.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andreabraly.github.io/portfolio/lab/drop-builder.html">
+<meta property="og:title" content="Territory drop builder | Andrea Braly">
+<meta property="og:description" content="Filter a made-up account pool into a ranked list for one rep, and see what gets held back and why.">
+<meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<a class="skiplink" href="#main">skip to content</a>
+<nav class="nav" aria-label="primary"><div class="wrap">
+  <a class="wordmark" href="../" aria-label="andrea braly, home">ab<span>.</span></a>
+  <div class="navr">
+    <div class="links"><a href="../#work">work</a><a href="../#lab">lab</a><a class="hide-sm" href="../#teardowns">teardowns</a><a class="hide-sm" href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
+    </button>
+  </div>
+</div></nav>
+<main id="main">
+<header class="hero band"><div class="wrap wide">
+  <p class="eyebrow">lab · live demo</p>
+  <h1>territory drop builder</h1>
+  <p class="lede">a made-up pool of 140 accounts. pick a metro and the rules, and see who makes the list and who gets held back. same shape as the <a href="../work/territory-engine.html">territory prospecting engine</a>.</p>
+</div></header>
+<section class="band"><div class="wrap wide">
+<div class="demo">
+<form class="panel" id="f" onsubmit="return false">
+<h2>drop rules</h2>
+<div class="field"><label for="metro">metro</label><select id="metro"><option>Austin</option><option>Denver</option><option>Los Angeles</option><option>San Diego</option></select></div>
+<div class="field"><label for="size">accounts on the list: <span id="sizev"></span></label><input type="range" id="size" min="5" max="20" value="12"></div>
+<div class="field"><label for="rep">no-repeat window: <span id="repv"></span></label><input type="range" id="rep" min="0" max="12" value="8"></div>
+<fieldset><legend>who gets in</legend>
+<label class="opt"><input type="checkbox" id="edge" checked> outside the core band, if there's a live signal</label>
+<label class="opt"><input type="checkbox" id="cold" checked> core-band accounts with no signal (visit first)</label>
+</fieldset>
+<p class="hint">core band in this sample: 50–300 employees.</p>
+</form>
+<div class="panel" aria-live="polite">
+<div class="score"><div><div class="mute" style="font-size:14px">on the list</div><b id="n">0</b></div><span class="verdict" id="vd"></span></div>
+<p class="hint" id="msg"></p>
+<div class="tblwrap"><table class="spec" id="tbl"></table></div>
+<div class="slack" id="held"></div>
+</div>
+</div>
+<p class="disclaim">a working illustration. the names, rules and thresholds are made up for the demo and are not any employer's real logic or data. nothing is sent anywhere.</p>
+</div></section>
+<section class="band"><div class="wrap wide"><h2>keep going</h2><div class="next"><a href="../work/territory-engine.html">case study: territory engine</a><a href="../teardown/clay-engine.html">teardown: Clay engine</a><a href="../#lab">all demos</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap mono"><span>andrea braly · GTM engineering · Dallas, TX</span><a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stepsHtml=a=>a.map(([c,h,p])=>`<li class="${c}"><span class="dot" aria-hidden="true">${c==='ok'?'✓':c==='no'?'✕':'–'}</span><div><h3>${esc(h)} <span class="mute" style="font-weight:400;font-size:14px">· ${c==='ok'?'matched':c==='no'?'stopped':'skipped'}</span></h3><p>${esc(p)}</p></div></li>`).join('');
+let seed=7;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const A=['Bright','North','Copper','Quiet','Iron','Blue','Tall','Open','Swift','Amber','Field','Stone','Clear','Harbor','Signal','Paper'],B=['field','lane','works','path','forge','grid','peak','loop','yard','mill','span','nest'],C=['Labs','Bio','Robotics','Logistics','Health','Systems','Studio','Foods','Energy','Supply'];
+const SIG=[['compliance deadline',30],['hiring in the function',25],['new office',20],['none',0],['none',0],['none',0]];
+const M=['Austin','Austin','Austin','Denver','Denver','Los Angeles','Los Angeles','Los Angeles','Los Angeles','Los Angeles','San Diego','San Diego','San Diego'];
+const POOL=[];const seen=new Set();
+while(POOL.length<140){const name=pick(A)+pick(B)+' '+pick(C);if(seen.has(name))continue;seen.add(name);
+  const r=rnd(),hc=r<.12?Math.floor(8+rnd()*17):r<.3?Math.floor(25+rnd()*25):r<.75?Math.floor(50+rnd()*250):Math.floor(301+rnd()*900);
+  const sg=pick(SIG);
+  POOL.push({name,metro:pick(M),hc,sig:sg[0],sp:sg[1],last:rnd()<.35?Math.floor(1+rnd()*14):null,deal:rnd()<.08,mate:rnd()<.1,comp:rnd()<.05,ppl:Math.floor(rnd()*5)});}
+function run(){
+  const metro=$('metro').value,size=+$('size').value,rep=+$('rep').value,edge=$('edge').checked,cold=$('cold').checked;
+  $('sizev').textContent=size;$('repv').textContent=rep?rep+' weeks':'off';
+  const held={};const h=k=>held[k]=(held[k]||0)+1;const ok=[];
+  POOL.filter(a=>a.metro===metro).forEach(a=>{
+    if(a.comp)return h('competitor');
+    if(a.deal)return h('open deal');
+    if(a.mate)return h('owned by a teammate');
+    if(a.last!==null&&a.last<=rep)return h(`dropped in the last ${rep} weeks`);
+    if(a.ppl===0)return h('no contact with an email');
+    const core=a.hc>=50&&a.hc<=300,near=(a.hc>=25&&a.hc<50)||(a.hc>300&&a.hc<=1000);
+    if(!core&&!near)return h('outside every band');
+    if(near&&!(edge&&a.sp>0))return h('outside the core band, no signal to carry it');
+    if(core&&a.sp===0&&!cold)return h('no signal');
+    ok.push({...a,score:(core?40:20)+a.sp+Math.min(a.ppl,3)*10});
+  });
+  ok.sort((x,y)=>y.score-x.score||x.name.localeCompare(y.name));
+  const list=ok.slice(0,size),extra=ok.length-list.length;
+  $('n').textContent=list.length;
+  const short=list.length<size;
+  $('vd').textContent=short?'pool ran dry':'list full';$('vd').className='verdict '+(short?'v-n':'v-q');
+  $('msg').textContent=short?`only ${list.length} eligible accounts in ${metro}. this metro needs net-new sourcing before the next drop.`:extra?`${extra} more eligible accounts carry to the next drop.`:'every eligible account made the list. nothing left for next time.';
+  $('tbl').innerHTML='<tr><th>account</th><th>ppl</th><th>trigger</th><th>buyers</th><th>score</th><th>motion</th></tr>'+list.map(a=>`<tr><td>${esc(a.name)}</td><td>${a.hc}</td><td>${a.sig==='none'?'<span class="mute">none</span>':a.sig}</td><td>${Math.min(a.ppl,4)}</td><td><strong>${a.score}</strong></td><td>${a.sp?'sequence':'visit first'}</td></tr>`).join('');
+  const hk=Object.entries(held).sort((a,b)=>b[1]-a[1]);
+  $('held').innerHTML='<strong>held back</strong>'+(hk.length?hk.map(([k,v])=>`${v} · ${esc(k)}`).join('<br>'):'nothing.');
+}
+$('f').addEventListener('input',run);run();
+}
+</script>
+</body>
+</html>
