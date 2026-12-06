@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICP qualification demo | Andrea Braly</title>
+<meta name="description" content="An interactive demo of an ICP qualification workflow: change a sample account and watch it get scored, checked and routed to a rep.">
+<link rel="canonical" href="https://andreabraly.github.io/portfolio/lab/icp-demo.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andreabraly.github.io/portfolio/lab/icp-demo.html">
+<meta property="og:title" content="ICP qualification demo | Andrea Braly">
+<meta property="og:description" content="Change a sample account and watch it get scored, checked and routed to a rep.">
+<meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../page.css">
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--bg)}
+.panel h2{font-size:22px;margin-bottom:16px}
+label,legend{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.field{margin-bottom:18px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+select,input[type=number]{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:var(--cob)}
+.hc{display:flex;gap:12px;align-items:center}
+.hc input[type=number]{width:110px;flex:none}
+.opt{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:400}
+.opt input{accent-color:var(--cob);width:18px;height:18px}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.score b{font:700 clamp(40px,5vw,56px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;color:var(--acc)}
+.score b small{font-size:.45em;color:var(--mute)}
+.verdict{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;font-weight:600;font-size:15px}
+.v-q{background:#0f7b4a;color:#fff}.v-n{background:#b25e00;color:#fff}.v-d{background:#b3261e;color:#fff}
+.bars{margin:14px 0 4px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:10px;border-radius:5px;background:var(--zone);overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--cob);transition:width .25s}
+.bar .n{text-align:right;color:var(--mute)}
+.steps{list-style:none;padding:0;margin:16px 0 0}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.steps .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff}
+.ok .dot{background:#0f7b4a}.no .dot{background:#b3261e}.skip .dot{background:var(--line);color:var(--mute)}
+.steps h3{font-size:17px;margin:2px 0 2px}
+.steps p{margin:0;font-size:14px;color:var(--mute)}
+.slack{margin-top:14px;border-left:4px solid var(--cob);background:var(--zone);border-radius:0 8px 8px 0;padding:12px 14px;font-size:14px}
+.slack strong{display:block;margin-bottom:4px}
+.disclaim{font-size:14px;color:var(--mute);margin-top:18px}
+@media(max-width:800px){.demo{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bar .t i{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="mark" href="../">andrea braly</a><div class="links"><a href="../#work">work</a><a href="../lab/icp-demo.html">demo</a><a href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div></div></nav>
+<header class="hero band"><div class="wrap wide">
+  <p class="eyebrow">lab · live demo</p>
+  <h1>ICP qualification engine</h1>
+  <p class="lede">change the sample account and watch it get checked, scored, written to the CRM and routed to a rep, the same shape as the <a href="../work/intent-signals.html">intent-signal system</a> I run in production.</p>
+</div></header>
+
+<section class="band"><div class="wrap wide">
+  <div class="demo">
+    <form class="panel" id="f" onsubmit="return false">
+      <h2>incoming account</h2>
+      <div class="field"><label for="loc">company location</label>
+        <select id="loc"><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Germany</option><option>India</option></select></div>
+      <div class="field"><label for="ind">industry</label>
+        <select id="ind"><option>Cybersecurity</option><option>IT services</option><option>SaaS</option><option>Fintech</option><option>Healthcare</option><option>Manufacturing</option><option>Retail</option></select></div>
+      <div class="field"><label for="hcn">company headcount</label>
+        <div class="hc"><input type="number" id="hcn" min="1" max="10000" value="150" aria-describedby="hch"><input type="range" id="hcr" min="10" max="3000" step="10" value="150" aria-label="company headcount slider"></div>
+        <p class="mute" id="hch" style="font-size:14px;margin:6px 0 0">sweet spot in this sample: 100–1,000</p></div>
+      <fieldset><legend>buying signal</legend>
+        <label class="opt"><input type="radio" name="sig" value="hire" checked> hiring for IT leadership</label>
+        <label class="opt"><input type="radio" name="sig" value="visit"> high-intent website visit</label>
+        <label class="opt"><input type="radio" name="sig" value="none"> no active buying signal</label>
+      </fieldset>
+    </form>
+
+    <div class="panel" aria-live="polite">
+      <div class="score"><div><div class="mute" style="font-size:14px">ICP fit score</div><b id="sc">0<small> / 100</small></b></div><span class="verdict" id="vd"></span></div>
+      <div class="bars" id="bars"></div>
+      <ol class="steps" id="steps"></ol>
+      <div class="slack" id="slack" hidden></div>
+    </div>
+  </div>
+  <p class="disclaim">a working illustration. the weights, thresholds and routing rules here are made up for the demo and are not any employer's real qualification logic. nothing is sent anywhere and no records are created.</p>
+</div></section>
+
+<footer><div class="wrap wide">andrea braly · GTM engineering · Dallas, TX · <a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a></div></footer>
+
+<script>
+{
+const IND={'Cybersecurity':35,'IT services':30,'SaaS':30,'Fintech':25,'Healthcare':20,'Manufacturing':15,'Retail':10};
+const SIG={hire:['hiring for IT leadership',30],visit:['high-intent website visit',25],none:['no active signal',0]};
+const GEO=['United States','Canada'];
+const $=id=>document.getElementById(id);
+const hcPts=n=>n<50?5:n<100?20:n<=1000?35:n<=2500?20:10;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function run(){
+  const loc=$('loc').value,ind=$('ind').value;
+  let hc=Math.max(1,Math.min(10000,parseInt($('hcn').value,10)||1));
+  const sig=document.querySelector('input[name=sig]:checked').value;
+  const geoOk=GEO.includes(loc);
+  const parts=[['industry',IND[ind],35],['headcount',hcPts(hc),35],['signal',SIG[sig][1],30]];
+  const score=geoOk?parts.reduce((a,p)=>a+p[1],0):0;
+  const v=!geoOk?['disqualified','v-d']:score>=60?['qualified','v-q']:score>=40?['nurture','v-n']:['disqualified','v-d'];
+  $('sc').innerHTML=score+'<small> / 100</small>';
+  $('vd').textContent=v[0];$('vd').className='verdict '+v[1];
+  $('bars').innerHTML=parts.map(([n,p,m])=>`<div class="bar"><span>${n}</span><span class="t"><i style="width:${geoOk?p/m*100:0}%"></i></span><span class="n">${geoOk?p:0} / ${m}</span></div>`).join('');
+  const owner=hc<=250?'mid-market rep':'enterprise AE';
+  const qual=geoOk&&score>=60, nurture=geoOk&&score>=40&&score<60;
+  const steps=[
+    [geoOk?'ok':'no','geographic validation',geoOk?`${loc} is inside covered markets.`:`${loc} is outside covered markets. stopped here.`],
+    [!geoOk?'skip':score>=60?'ok':'no','ICP scoring',!geoOk?'skipped.':score>=60?`${score} clears the 60-point bar.`:score>=40?`${score} is below 60. sent to a nurture list instead of a rep.`:`${score} is below 40. dropped.`],
+    [qual||nurture?'ok':'skip','create HubSpot record',qual?'company and contact created with source and score.':nurture?'created and added to a nurture list, no owner yet.':'skipped. no record for accounts that won\'t be worked.'],
+    [qual?'ok':'skip','notify owner in Slack',qual?`routed to the ${owner} (${hc.toLocaleString()} employees).`:'skipped. no rep alert for this account.']
+  ];
+  $('steps').innerHTML=steps.map(([c,h,p])=>`<li class="${c}"><span class="dot" aria-hidden="true">${c==='ok'?'✓':c==='no'?'✕':'–'}</span><div><h3>${h} <span class="mute" style="font-weight:400;font-size:14px">· ${c==='ok'?'passed':c==='no'?'failed':'skipped'}</span></h3><p>${esc(p)}</p></div></li>`).join('');
+  const s=$('slack');
+  if(qual){s.hidden=false;s.innerHTML=`<strong>#intent-signals → ${owner}</strong>sample ${esc(ind.toLowerCase())} company, ${hc.toLocaleString()} employees, ${esc(loc)}. signal: ${SIG[sig][0]}. ICP score ${score}. record is in HubSpot and assigned to you.`}
+  else s.hidden=true;
+}
+$('hcr').addEventListener('input',e=>{$('hcn').value=e.target.value;run()});
+$('hcn').addEventListener('input',e=>{const n=parseInt(e.target.value,10);if(n)$('hcr').value=Math.min(3000,n);run()});
+$('f').addEventListener('change',run);
+run();
+}
+</script>
+</body>
+</html>

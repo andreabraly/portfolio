@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35837221/README.md)
 # andrea braly · GTM engineering
 
 Personal portfolio site for Andrea Braly, a GTM engineer and HubSpot super admin based in Dallas, TX.
@@ -9,17 +8,24 @@ The site covers recent GTM systems work, the tools I run day to day, my backgrou
 
 | File | What it is |
 |---|---|
-| `index.html` | The entire site: markup, styles and script in one file |
+| `index.html` | The homepage: markup, styles and script in one file |
+| `work/*.html` | Case studies: CRM rebuild, intent signals, AI layer for sales |
+| `lab/icp-demo.html` | Interactive ICP qualification demo (sample logic, no real data) |
+| `page.css` | Shared styles for the case studies and the demo |
+| `resume.pdf` | Résumé, linked from the nav and hero |
+| `og.png` | 1200×630 link-preview image for LinkedIn, Slack and iMessage |
+| `favicon.svg` | Browser tab icon |
 | `README.md` | This file |
 
-There's no build step, no framework and no dependencies. The only outside request is to Google Fonts, for Space Grotesk and Inter. If those fail to load, the page falls back to system fonts.
+There's no build step, no framework and no dependencies. Upload the files keeping their folders (`work/`, `lab/`) and every link works. The only outside request is to Google Fonts, for Space Grotesk and Inter. If those fail to load, the page falls back to system fonts.
 
 ## Sections
 
-- **Hero:** headline, one-line role summary and fig. 1, an animated diagram of the GTM pipeline (signals → enrich → score → route → pipeline)
-- **Recent work:** six project cards, each with one headline metric
+- **Hero:** headline, one-line role summary, résumé button and fig. 1, an animated diagram of the GTM pipeline (signals → enrich → score → route → pipeline → revenue)
+- **Recent work:** six project cards, each with one headline metric; four link to a case study
+- **Demo:** a link to the ICP qualification demo
 - **The stack I run:** the tools I administer and build with
-- **Background:** one line per role
+- **Background:** one line per role, with dates, plus education
 - **Contact:** email and LinkedIn
 
 ## Deploying with GitHub Pages
@@ -44,12 +50,16 @@ To serve the site from `andreabraly.com`:
 
 ## Editing the site
 
-Everything lives in `index.html`. Search for these to find each section:
+Most edits happen in `index.html`. Search for these to find each part of the site:
 
 | To change | Search for |
 |---|---|
 | Headline and role line | `<h1>` and `class="sub"` |
-| Project cards | `<article class="card">` (each card has a big number `<b>`, a label `.k`, a title `<h3>` and one sentence `<p>`) |
+| Project cards | `<article class="card">` (each card has a big number `<b>`, a label `.k`, a title `<h3>`, one sentence `<p>` and an optional `.more` link) |
+| Link preview text | `og:` and `description` tags in `<head>` (each page has its own) |
+| Case studies | `work/*.html` |
+| Demo weights and thresholds | `const IND=` in `lab/icp-demo.html` |
+| Résumé | replace `resume.pdf`, keeping the file name |
 | Tools | `class="chip"` (an optional sub-label goes in `<i>`, for example `HubSpot <i>super admin</i>`) |
 | Background rows | `class="row"` |
 | Contact links | `id="contact"` |

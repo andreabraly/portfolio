@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intent signals in Slack | Andrea Braly</title>
+<meta name="description" content="A webhook-driven engine that qualifies website visitors against the ICP, creates the CRM record and alerts the right rep in Slack. 201 ICP visitors surfaced.">
+<link rel="canonical" href="https://andreabraly.github.io/portfolio/work/intent-signals.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://andreabraly.github.io/portfolio/work/intent-signals.html">
+<meta property="og:title" content="Intent signals in Slack | Andrea Braly">
+<meta property="og:description" content="A webhook-driven engine that qualifies website visitors against the ICP, creates the CRM record and alerts the right rep in Slack. 201 ICP visitors surfaced.">
+<meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="mark" href="../">andrea braly</a><div class="links"><a href="../#work">work</a><a href="../lab/icp-demo.html">demo</a><a href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div></div></nav>
+<header class="hero band"><div class="wrap">
+  <p class="eyebrow">case study · automation · buyer signals</p>
+  <h1>intent signals in Slack</h1>
+  <p class="lede">reps were finding out an account was interested after a competitor already had. I built a system that catches in-market ICP accounts on the website and puts them in front of the right rep, so sales reaches out first.</p>
+  <div class="stats"><div class="stat"><b>201</b><span>ICP visitors surfaced to reps</span></div></div>
+</div></header>
+<section class="band"><div class="wrap"><h2>the problem</h2><p>website visits are one of the strongest buying signals there is, but on their own they're noise: students, vendors, existing customers and companies outside the ICP. the signal only helps if it's filtered, tied to the CRM and delivered where reps already work.</p></div></section>
+<section class="band"><div class="wrap"><h2>how it works</h2><ol class="flow"><li><h3>a visit is identified</h3><p>a visitor-identification webhook fires when a known company or person hits the site.</p></li><li><h3>ICP check</h3><p>the account is scored against the ICP, so only companies sales would actually sell to go further.</p></li><li><h3>geographic filter</h3><p>accounts outside the markets sales covers are dropped.</p></li><li><h3>CRM record</h3><p>the company and contact are created or updated in HubSpot automatically, so nothing is typed by hand.</p></li><li><h3>Slack alert</h3><p>the territory owner gets a message in Slack with who visited and why it matters.</p></li></ol></div></section>
+<section class="band"><div class="wrap"><h2>results</h2><p><strong>201</strong> in-market ICP visitors surfaced to reps, each one already in the CRM with an owner.</p><p class="mute">want to see the scoring idea in action? the <a href="../lab/icp-demo.html">ICP qualification demo</a> runs a sample version of this logic.</p></div></section>
+<section class="band"><div class="wrap"><h2>more work</h2><div class="next"><a href="crm-rebuild.html">rebuilding an inherited CRM</a><a href="ai-layer.html">an AI layer for sales</a><a href="../#work">all work</a></div></div></section>
+<footer><div class="wrap">andrea braly · GTM engineering · Dallas, TX · <a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a></div></footer>
+</body>
+</html>
