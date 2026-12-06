@@ -23,29 +23,38 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
-/* homepage only — tokens live in site.css */
-section{padding-block:clamp(64px,9vw,136px)}
-.shead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 32px;margin-bottom:clamp(28px,4vw,48px)}
-.shead h2{font-size:clamp(40px,6.4vw,92px);letter-spacing:-.045em;line-height:.92}
-.shead .mono{color:var(--mute);padding-bottom:.6em}
+/* homepage only — tokens, nav, footer, buttons, figures and arrows live in site.css */
+section{padding-block:clamp(72px,10vw,148px)}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 32px;margin-bottom:clamp(28px,4vw,52px)}
+.shead h2{font-size:clamp(42px,6.6vw,96px);letter-spacing:-.05em;line-height:.9}
+.shead .mono{color:var(--mute);padding-bottom:.7em;text-align:right}
+.intro{margin:calc(clamp(28px,4vw,52px) * -.55) 0 clamp(26px,3vw,40px);color:var(--mute);max-width:60ch;font-size:clamp(16px,1.3vw,18px)}
 
-/* ---------- hero ---------- */
-.hero{padding-block:clamp(48px,8vw,112px) 0}
-.hero h1{font-size:clamp(44px,8.4vw,132px);font-weight:600;letter-spacing:-.05em;line-height:.9;max-width:14.5ch}
-.hero h1 em{font-style:normal;color:var(--acc)}
-.hero-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px 32px;margin-top:clamp(28px,4vw,52px);padding-top:20px;border-top:1px solid var(--line)}
-.hero-meta p{margin:0;font-size:clamp(16px,1.4vw,19px);color:var(--mute);max-width:48ch}
-.hero-meta p strong{color:var(--ink);font-weight:500}
+/* ---------- hero: an inset cobalt panel on the canvas ---------- */
+.hero{padding-block:clamp(14px,2vw,24px) 0}
+.slab{position:relative;background:var(--cob);color:#fff;border-radius:6px;padding:clamp(22px,3.4vw,48px);overflow:hidden;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.2px);background-size:18px 18px;background-position:9px 9px}
+.slab-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;color:rgba(255,255,255,.82);padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.26)}
+.hero h1{font-size:clamp(46px,8.6vw,140px);font-weight:600;letter-spacing:-.055em;line-height:.88;max-width:14ch;margin:clamp(40px,7vw,104px) 0 0}
+.hero h1 em{font-style:normal;color:#C6D2FF}
+.hero-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px 32px;margin-top:clamp(28px,4vw,48px)}
+.hero-meta p{margin:0;font-size:clamp(16px,1.4vw,19px);color:rgba(255,255,255,.86)}
+.hero-meta p strong{color:#fff;font-weight:500}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.slab .btn{background:#fff;border-color:#fff;color:var(--cob)}
+.slab .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.slab .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.slab .btn.line:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.slab a:focus-visible{outline-color:#fff}
 
-/* schematic */
-.schem{margin-top:clamp(36px,5vw,64px);border:1px solid var(--line);border-radius:4px;background-color:var(--surface);background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:16px 16px;background-position:8px 8px}
-.schem-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface);color:var(--mute);border-radius:4px 4px 0 0}
+/* fig. 1 — the schematic sits on its own canvas-coloured plate inside the slab */
+.schem{margin:clamp(30px,4vw,52px) 0 0;border-radius:4px;background-color:var(--bg);color:var(--ink);background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:16px 16px;background-position:8px 8px}
+.schem-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:4px 4px 0 0}
 .fig{position:relative;height:250px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .schem text{font-family:var(--mono)}
 .schem .lbl{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
-.node-fill{fill:var(--surface);stroke:var(--ink);stroke-width:1}
+.node-fill{fill:var(--bg);stroke:var(--ink);stroke-width:1}
 .node-core{fill:var(--ink)}
 .node.end .node-fill{fill:var(--cob);stroke:var(--cob)}
 .node.end .node-core{fill:#fff}
@@ -57,28 +66,27 @@ section{padding-block:clamp(64px,9vw,136px)}
 }
 @media (prefers-reduced-motion:reduce){.tok{display:none}}
 
-/* ---------- work: bento ---------- */
+/* ---------- work: four-project bento ---------- */
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;
   grid-template-areas:
-  "crm crm crm crm crm crm crm crm life life life life"
-  "crm crm crm crm crm crm crm crm deal deal deal deal"
-  "terr terr terr terr terr intent intent intent intent intent intent intent"
-  "ai ai ai ai ai ai ai ai ai ai ai ai"}
-.t-crm{grid-area:crm}.t-life{grid-area:life}.t-deal{grid-area:deal}.t-terr{grid-area:terr}.t-intent{grid-area:intent}.t-ai{grid-area:ai}
+  "p1 p1 p1 p1 p1 p1 p1 p1 p2 p2 p2 p2"
+  "p1 p1 p1 p1 p1 p1 p1 p1 p2 p2 p2 p2"
+  "p3 p3 p3 p3 p3 p4 p4 p4 p4 p4 p4 p4"}
+.p1{grid-area:p1}.p2{grid-area:p2}.p3{grid-area:p3}.p4{grid-area:p4}
 
-.tile{--fg:var(--ink);--soft:var(--line-2);--hi:var(--acc);--tmute:var(--mute);--rule:var(--line);
-  position:relative;display:flex;flex-direction:column;gap:12px;padding:clamp(20px,2.2vw,30px);
-  border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);
-  transition:border-color .2s,transform .3s cubic-bezier(.2,.7,.2,1)}
-.tile.cob{--fg:#fff;--soft:rgba(255,255,255,.38);--hi:#fff;--tmute:rgba(255,255,255,.82);--rule:rgba(255,255,255,.28);background:var(--cob);border-color:var(--cob);color:#fff}
-.tile.pale{--fg:var(--pale-ink);--soft:color-mix(in srgb,var(--pale-ink) 32%,transparent);--hi:var(--pale-ink);--tmute:color-mix(in srgb,var(--pale-ink) 82%,transparent);--rule:color-mix(in srgb,var(--pale-ink) 18%,transparent);background:var(--pale);border-color:var(--pale);color:var(--pale-ink)}
-.tile.night{--fg:var(--on-night);--soft:color-mix(in srgb,var(--on-night) 30%,transparent);--hi:var(--on-night);--tmute:var(--night-mute);--rule:color-mix(in srgb,var(--on-night) 16%,transparent);background:var(--night);border-color:var(--night);color:var(--on-night)}
-.tile.grid{background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:16px 16px}
-.tile.dashed{border-style:dashed;border-color:var(--line-2)}
-.tile:has(.more[href]):hover{border-color:var(--ink);transform:translateY(-2px)}
-.tile.cob:has(.more[href]):hover,.tile.pale:has(.more[href]):hover,.tile.night:has(.more[href]):hover{border-color:var(--fg)}
+.tile{--fg:var(--ink);--soft:var(--line-2);--hi:var(--acc);--tmute:var(--mute);--rule:var(--line);--plate:var(--surface);
+  position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(20px,2.4vw,32px);
+  border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);
+  transition:border-color .2s,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.tile.cob{--fg:#fff;--soft:rgba(255,255,255,.4);--hi:#fff;--tmute:rgba(255,255,255,.84);--rule:rgba(255,255,255,.26);--plate:var(--cob);background:var(--cob);border-color:var(--cob);color:#fff}
+.tile.pale{--fg:var(--pale-ink);--soft:color-mix(in srgb,var(--pale-ink) 34%,transparent);--hi:var(--pale-ink);--tmute:color-mix(in srgb,var(--pale-ink) 84%,transparent);--rule:color-mix(in srgb,var(--pale-ink) 18%,transparent);--plate:var(--pale);background:var(--pale);border-color:var(--pale);color:var(--pale-ink)}
+.tile.night{--fg:var(--on-night);--soft:color-mix(in srgb,var(--on-night) 32%,transparent);--hi:var(--on-night);--tmute:var(--night-mute);--rule:color-mix(in srgb,var(--on-night) 16%,transparent);--plate:var(--night);background:var(--night);border-color:var(--night);color:var(--on-night)}
+.tile:hover{border-color:var(--fg);transform:translateY(-3px);box-shadow:0 18px 40px -28px rgba(24,25,28,.45)}
+.tile.cob:hover,.tile.pale:hover,.tile.night:hover{border-color:var(--fg)}
 
-.ill{color:var(--fg);margin-bottom:4px}
+.thead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--tmute)}
+.pno{color:var(--fg)}
+.ill{color:var(--fg);margin:0}
 .ill svg{width:100%;height:auto;overflow:visible}
 .ill figcaption{margin-top:10px;color:var(--tmute)}
 .ill text{font-family:var(--mono);fill:var(--fg)}
@@ -86,83 +94,108 @@ section{padding-block:clamp(64px,9vw,136px)}
 .ill .sf{stroke:var(--soft);stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
 .ill .f{fill:var(--fg)}
 .ill .fs{fill:var(--soft)}
-.ill .fb{fill:var(--surface)}
-.tile.cob .ill .fb{fill:var(--cob)}.tile.pale .ill .fb{fill:var(--pale)}.tile.night .ill .fb{fill:var(--night)}
-.ill .flow{stroke:var(--fg);stroke-width:1.5;fill:none;stroke-dasharray:3 5;vector-effect:non-scaling-stroke}
+.ill .fb{fill:var(--plate)}
 .ill .m{fill:var(--tmute)}
+.ill .flow{stroke:var(--fg);stroke-width:1.5;fill:none;stroke-dasharray:3 5;vector-effect:non-scaling-stroke}
 @media (prefers-reduced-motion:no-preference){
   .ill .flow{animation:march 1.2s linear infinite;animation-play-state:paused}
   .tile:hover .ill .flow,.tile:focus-within .ill .flow{animation-play-state:running}
   @keyframes march{to{stroke-dashoffset:-16}}
 }
 
-.metric{display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.metric{display:flex;flex-direction:column;gap:6px}
 .metric b{font:600 clamp(40px,4.6vw,64px)/.95 var(--display);letter-spacing:-.045em;color:var(--hi);white-space:nowrap}
-.t-crm .metric b{font-size:clamp(54px,7.4vw,112px)}
 .metric .k{font-size:14px;color:var(--tmute)}
-.tile h3{font-size:clamp(20px,1.8vw,24px);padding-top:14px;border-top:1px solid var(--rule)}
-.tile p{margin:0;color:var(--tmute);font-size:15px;max-width:52ch}
-.more{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px;color:var(--hi);text-decoration:none;margin-top:4px;align-self:flex-start}
-.more::after{content:"";position:absolute;inset:0;border-radius:4px}
+.tile h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.03em}
+.tile p{margin:0;color:var(--tmute);font-size:15px;max-width:54ch}
+.tbody{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--rule)}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px;color:var(--hi);text-decoration:none;align-self:flex-start}
+.more.main::after{content:"";position:absolute;inset:0;border-radius:6px}
 .more:focus-visible{outline:none}
-.more:focus-visible::after{outline:2px solid var(--fg);outline-offset:3px}
-.tag{align-self:flex-start;justify-self:start;border:1px solid var(--rule);padding:3px 8px;border-radius:2px;color:var(--tmute)}
+.more.main:focus-visible::after{outline:2px solid var(--fg);outline-offset:3px}
+.more:not(.main){position:relative;z-index:1}
+.more:not(.main):focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.tile:hover .more.main .arr{transform:translateX(4px)}
 
-/* featured tile: text left, figure right */
-.t-crm{gap:18px}
-.t-crm .ill{margin:8px 0 0}
-.t-crm .copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px clamp(20px,3vw,40px);align-items:end;margin-top:auto}
-.t-crm .copy .metric{grid-column:1 / -1;margin:0 0 6px}
-.t-crm .copy h3{grid-column:1}
-.t-crm .copy p{grid-column:1}
-.t-crm .copy .more{grid-column:2;grid-row:2 / span 2;align-self:end}
-.t-ai{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:clamp(20px,3vw,44px);align-items:center}
-.t-ai .ill{grid-column:1;grid-row:1 / span 2;margin:0}
-.t-ai .copy{grid-column:2;display:flex;flex-direction:column;gap:12px}
+
+/* flagship figure: three panels, then a to-scale comparison */
+.arch3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rule)}
+.arch3 svg{padding:14px 14px 10px}
+.arch3 svg:first-child{padding-left:0}
+.arch3 svg+svg{border-left:1px solid var(--rule)}
+.arch .cmp{margin-top:18px}
+@media (max-width:767px){
+  .arch3{grid-template-columns:minmax(0,1fr)}
+  .arch3 svg,.arch3 svg:first-child{padding:14px 0}
+  .arch3 svg+svg{border-left:0;border-top:1px solid var(--rule)}
+}
+
+/* flagship: three parts, one card */
+.p1 .tbody{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px clamp(20px,3vw,44px);align-items:start}
+.p1 .lead-copy{display:flex;flex-direction:column;gap:12px}
+.parts{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.parts li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)}
+.parts .tag{color:var(--tmute)}
+.parts strong{font:600 16px/1.25 var(--display);letter-spacing:-.01em}
+.parts b{font:600 20px/1 var(--display);letter-spacing:-.03em;white-space:nowrap}
+.parts span.d{grid-column:2 / -1;font-size:14px;color:var(--tmute)}
+.links2{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:2px}
 .note{margin:22px 0 0;color:var(--mute)}
 
-
-/* ---------- lab: index rows ---------- */
-.intro{margin:calc(clamp(28px,4vw,48px) * -.55) 0 clamp(24px,3vw,36px);color:var(--mute);max-width:60ch;font-size:clamp(16px,1.3vw,18px)}
+/* ---------- lab: dark product preview ---------- */
 .lab{padding-top:0}
-.lrows{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:4px;background-color:var(--surface);background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:16px 16px}
-.lrows li+li{border-top:1px solid var(--line)}
-.lrow{display:grid;grid-template-columns:140px minmax(0,1.1fr) minmax(0,1.4fr) auto;align-items:center;gap:8px 28px;padding:22px clamp(18px,2vw,28px);text-decoration:none;background:var(--surface);transition:background .2s}
-.lrow:hover{background:var(--pale)}
-.kind{color:var(--mute)}
-.lt{font:600 clamp(20px,1.9vw,26px)/1.1 var(--display);letter-spacing:-.025em}
-.ld{color:var(--mute);font-size:15px}
-.go{display:inline-flex;align-items:center;gap:10px;color:var(--acc);white-space:nowrap}
-.lrow:hover .lt{color:var(--acc)}
-.lrow:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
-.lrow:hover .arr,.td:hover .arr{transform:translateX(4px)}
+.console{--c-bg:#0E1013;--c-panel:#15181D;--c-line:#262A31;--c-ink:#ECEDEF;--c-mute:#9DA2AC;--c-cob:#3D63FF;
+  display:grid;grid-template-columns:minmax(0,1fr);border-radius:8px;background:var(--c-bg);color:var(--c-ink);border:1px solid #1E2127;overflow:hidden}
+:root[data-theme=dark] .console{border-color:var(--line-2)}
+.c-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:12px 18px;border-bottom:1px solid var(--c-line);color:var(--c-mute)}
+.c-bar b{font-weight:500;color:var(--c-ink)}
+.c-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1px;background:var(--c-line)}
+.c-col{background:var(--c-bg);padding:clamp(18px,2.4vw,30px)}
+.c-col h3{font:500 12.5px var(--mono);color:var(--c-mute);letter-spacing:0;margin-bottom:16px}
+.c-field{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--c-line);font-size:15px}
+.c-field span:first-child{color:var(--c-mute);font-size:13.5px}
+.c-val{display:flex;align-items:center;justify-content:space-between;min-height:36px;padding:0 12px;border:1px solid var(--c-line);border-radius:3px;background:var(--c-panel)}
+.c-score{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--c-line)}
+.c-score b{font:600 clamp(54px,6vw,84px)/.9 var(--display);letter-spacing:-.05em}
+.c-score b small{font-size:.32em;color:var(--c-mute);letter-spacing:0}
+.c-ok{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:2px;background:#0f7b4a;color:#fff;font:500 12.5px var(--mono)}
+.c-bars{display:grid;gap:9px;margin:16px 0}
+.c-bars div{display:grid;grid-template-columns:96px minmax(0,1fr) 56px;gap:12px;align-items:center;font-size:13.5px;color:var(--c-mute)}
+.c-bars i{display:block;height:6px;background:var(--c-line);position:relative}
+.c-bars i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--c-cob)}
+.c-bars em{font-style:normal;text-align:right;font-family:var(--mono);font-size:12.5px}
+.c-steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--c-line)}
+.c-steps li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--c-line);font-size:14.5px}
+.c-steps li::before{content:"";width:10px;height:10px;background:#1fa36a;margin-left:5px}
+.c-steps li span{color:var(--c-mute);font:12.5px var(--mono)}
+.c-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:16px 18px;border-top:1px solid var(--c-line);background:var(--c-panel)}
+.c-foot p{margin:0;color:var(--c-mute);font-size:14px;max-width:62ch}
+.console .btn{background:#fff;border-color:#fff;color:#0E1013}
+.console .btn:hover{background:var(--c-cob);border-color:var(--c-cob);color:#fff}
+.console .btn:focus-visible{outline-color:#fff}
+
+.lrows{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lrow{display:flex;flex-direction:column;gap:8px;height:100%;padding:18px;border:1px solid var(--line);border-radius:6px;background:var(--surface);text-decoration:none;transition:border-color .2s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.lrow:hover{border-color:var(--ink);transform:translateY(-2px)}
+.lrow .kind{color:var(--mute)}
+.lrow .lt{font:600 19px/1.15 var(--display);letter-spacing:-.025em}
+.lrow .ld{color:var(--mute);font-size:14.5px}
+.lrow .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;color:var(--acc);padding-top:6px}
+.lrow:hover .arr{transform:translateX(4px)}
 
 /* ---------- teardowns: spec sheets ---------- */
 .teardowns{padding-top:0}
-.tds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.tds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
 .tds li+li{border-left:1px solid var(--line)}
 .td{display:flex;flex-direction:column;gap:12px;height:100%;padding:20px clamp(14px,1.6vw,22px) 24px;text-decoration:none;transition:background .2s}
 .tds li:first-child .td{padding-left:0}
 .td:hover{background:var(--surface)}
-.td .lt{font-size:clamp(20px,1.8vw,24px)}
-.td .go{margin-top:auto;padding-top:8px}
+.kind{color:var(--mute)}
+.td .lt{font:600 clamp(20px,1.8vw,24px)/1.1 var(--display);letter-spacing:-.025em}
+.td .ld{color:var(--mute);font-size:15px}
+.td .go{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:10px;color:var(--acc)}
 .td:hover .lt{color:var(--acc)}
-.td:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-@media (max-width:1023px){
-  .lrow{grid-template-columns:minmax(0,1fr) auto;gap:6px 20px}
-  .lrow .kind{grid-column:1}.lrow .lt{grid-column:1}.lrow .ld{grid-column:1}
-  .lrow .go{grid-column:2;grid-row:1 / span 3;align-self:center}
-  .lrow .go .mono{display:none}
-  .tds{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tds li:nth-child(3){border-left:0}
-  .tds li:nth-child(n+3){border-top:1px solid var(--line)}
-  .tds li:nth-child(3) .td{padding-left:0}
-}
-@media (max-width:560px){
-  .tds{grid-template-columns:minmax(0,1fr)}
-  .tds li+li{border-left:0;border-top:1px solid var(--line)}
-  .tds .td{padding-left:0}
-}
+.td:hover .arr{transform:translateX(4px)}
 
 /* ---------- stack ---------- */
 .stack{background:var(--zone);border-block:1px solid var(--line)}
@@ -171,21 +204,25 @@ section{padding-block:clamp(64px,9vw,136px)}
 .cat+.cat{padding-left:18px;border-left:1px solid var(--line)}
 .cat h3{display:flex;justify-content:space-between;gap:8px;font:500 12.5px var(--mono);letter-spacing:0;color:var(--mute);margin-bottom:16px}
 .logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-.logo{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:12px;padding:9px 10px;border:1px solid var(--line);border-radius:3px;background:var(--surface);min-height:60px}
-.glyph{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line-2);border-radius:2px;font:600 15px var(--display);letter-spacing:-.03em;color:var(--ink);background:var(--bg)}
-.logo:first-child .glyph{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.logo{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:12px;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--surface);min-height:60px;transition:border-color .2s}
+.logo:hover{border-color:var(--line-2)}
+.glyph{position:relative;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line-2);border-radius:3px;font:600 15px var(--display);letter-spacing:-.03em;color:var(--ink);background:var(--bg);overflow:hidden}
+/* official logo files, if added to assets/logos/, replace the two-letter mark and render in one ink colour */
+.glyph img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:contain;background:var(--bg);filter:grayscale(1) brightness(0) opacity(.86)}
+:root[data-theme=dark] .glyph img{filter:grayscale(1) brightness(0) invert(1) opacity(.86)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .glyph img{filter:grayscale(1) brightness(0) invert(1) opacity(.86)}}
 .logo span{display:block;font-weight:500;font-size:14.5px;line-height:1.25}
 .logo i{display:block;font-style:normal;font-size:12.5px;color:var(--mute);line-height:1.3}
 
 /* ---------- background ---------- */
 .about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px);align-items:start}
 .portrait{margin:0;position:sticky;top:96px}
-.frame{position:relative;aspect-ratio:4/5;border:1px solid var(--line);border-radius:4px;overflow:hidden;background-color:var(--surface);background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:16px 16px;display:grid;place-items:center}
+.frame{position:relative;aspect-ratio:4/5;border:1px solid var(--line);border-radius:6px;overflow:hidden;background-color:var(--surface);background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:16px 16px;display:grid;place-items:center}
 .frame .mark{font:700 clamp(72px,11vw,150px)/1 var(--display);letter-spacing:-.07em;color:var(--ink)}
 .frame .mark span{color:var(--acc)}
 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .portrait figcaption{display:flex;justify-content:space-between;gap:8px;margin-top:10px;color:var(--mute)}
-.about h2{font-size:clamp(40px,6.4vw,92px);letter-spacing:-.045em;line-height:.92;margin-bottom:clamp(20px,3vw,32px)}
+.about h2{font-size:clamp(42px,6.6vw,96px);letter-spacing:-.05em;line-height:.9;margin-bottom:clamp(20px,3vw,32px)}
 .lead{font:500 clamp(22px,2.4vw,32px)/1.2 var(--display);letter-spacing:-.02em;max-width:24ch;margin:0 0 clamp(32px,4vw,52px)}
 .lead em{font-style:normal;color:var(--acc)}
 .timeline{list-style:none;margin:0;padding:0;position:relative}
@@ -207,44 +244,47 @@ section{padding-block:clamp(64px,9vw,136px)}
 .contact h2{font-size:clamp(68px,15vw,240px);letter-spacing:-.065em;line-height:.85;margin:0 0 clamp(28px,4vw,48px)}
 .contact h2 span{color:var(--acc)}
 .reach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
-.reach a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 18px 20px 0;text-decoration:none;font:500 clamp(17px,1.6vw,22px) var(--display);letter-spacing:-.01em;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.reach a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 18px 20px 0;text-decoration:none;font:500 clamp(17px,1.6vw,22px) var(--display);letter-spacing:-.01em;border-bottom:1px solid var(--line);overflow-wrap:anywhere;transition:color .2s}
 .reach a+a{padding-left:20px;border-left:1px solid var(--line)}
-.reach a span.mono{display:block;color:var(--mute);margin-bottom:4px;font-family:var(--mono)}
+.reach a span.mono{display:block;color:var(--mute);margin-bottom:4px}
 .reach a:hover{color:var(--acc)}
 
 /* ---------- responsive ---------- */
 @media (max-width:1023px){
   .bento{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:
-    "crm crm crm crm crm crm"
-    "life life life deal deal deal"
-    "terr terr terr terr terr terr"
-    "intent intent intent intent intent intent"
-    "ai ai ai ai ai ai"}
+    "p1 p1 p1 p1 p1 p1"
+    "p2 p2 p2 p3 p3 p3"
+    "p4 p4 p4 p4 p4 p4"}
+  .lrows{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tds li:nth-child(3){border-left:0}
+  .tds li:nth-child(n+3){border-top:1px solid var(--line)}
+  .tds li:nth-child(3) .td{padding-left:0}
   .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cat:nth-child(3){padding-left:0;border-left:0}
-  .logos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cat:nth-child(n+3){border-top:1px solid var(--line)}
+  .logos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about{grid-template-columns:minmax(0,1fr)}
   .portrait{position:static;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:end}
   .portrait figcaption{flex-direction:column}
 }
 @media (max-width:767px){
-  .bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"crm" "life" "deal" "terr" "intent" "ai"}
-  .t-crm,.t-ai{display:flex}
-  .t-crm .tag{order:-2}
-  .t-crm .copy{display:flex;flex-direction:column;align-items:stretch;padding-top:14px}
-  .t-crm .copy .more{align-self:flex-start}
-  .t-crm .copy h3{padding-top:14px;border-top:1px solid var(--rule)}
-  .t-crm .ill{order:-1;margin-bottom:6px}
+  .bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"p1" "p2" "p3" "p4"}
+  .p1 .tbody{display:flex}
   .hero-meta{grid-template-columns:minmax(0,1fr)}
   .shead{grid-template-columns:minmax(0,1fr)}
-  .shead .mono{padding-bottom:0}
+  .shead .mono{padding-bottom:0;text-align:left}
+  .c-body{grid-template-columns:minmax(0,1fr)}
   .reach{grid-template-columns:minmax(0,1fr)}
   .reach a+a{padding-left:0;border-left:0}
 }
 @media (max-width:560px){
+  .slab{border-radius:4px}
+  .lrows{grid-template-columns:minmax(0,1fr)}
+  .tds{grid-template-columns:minmax(0,1fr)}
+  .tds li+li{border-left:0;border-top:1px solid var(--line)}
+  .tds .td{padding-left:0}
   .cats{grid-template-columns:minmax(0,1fr)}
-  .logos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cat,.cat+.cat{padding-left:0;border-left:0}
   .cat+.cat{border-top:1px solid var(--line)}
   .portrait{grid-template-columns:minmax(0,150px) minmax(0,1fr)}
@@ -254,9 +294,13 @@ section{padding-block:clamp(64px,9vw,136px)}
   .tl .pt{grid-column:1;grid-row:1 / span 3;margin:5px 0 0 1px}
   .tl h3,.tl p{grid-column:2}
   .edu{grid-template-columns:minmax(0,1fr);row-gap:4px}
+  .c-field{grid-template-columns:minmax(0,1fr)}
+  .parts li{grid-template-columns:minmax(0,1fr) auto}
+  .parts .tag{grid-column:1 / -1}
+  .parts span.d{grid-column:1 / -1}
 }
 @media (max-width:420px){.logos{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){.tile:has(.more[href]):hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.tile:hover,.lrow:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -275,202 +319,246 @@ section{padding-block:clamp(64px,9vw,136px)}
 
 <main id="main">
 <header class="hero" id="top"><div class="wrap">
-  <h1>i build the GTM systems that turn <em>signals</em> into pipeline, and pipeline into <em>revenue.</em></h1>
-  <div class="hero-meta">
-    <p><strong>GTM engineer</strong> · HubSpot super admin · Dallas, TX</p>
-    <div class="ctas">
-      <a class="btn" href="#work">see the work <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
-      <a class="btn line" href="resume.pdf">résumé (PDF) <svg class="arr ne" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+  <div class="slab">
+    <div class="slab-top mono"><span>andrea braly</span><span>GTM engineering · Dallas, TX</span></div>
+    <h1>i build the GTM systems that turn <em>signals</em> into pipeline, and pipeline into <em>revenue.</em></h1>
+    <div class="hero-meta">
+      <p><strong>GTM engineer</strong> · HubSpot super admin · Dallas, TX</p>
+      <div class="ctas">
+        <a class="btn" href="#work">see the work <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+        <a class="btn line" href="resume.pdf">résumé (PDF) <svg class="arr ne" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+      </div>
     </div>
+    <figure class="schem">
+      <figcaption class="schem-head mono"><span>fig. 1: the system, roughly</span><span>schematic, not to scale</span></figcaption>
+      <div class="fig" id="fig"><svg id="sv" role="img" aria-label="Pipeline schematic: signals flow through enrichment, scoring and routing into qualified pipeline and closed revenue"></svg></div>
+    </figure>
   </div>
-  <figure class="schem" style="margin-inline:0;margin-bottom:0">
-    <figcaption class="schem-head mono"><span>fig. 1: the system, roughly</span><span>schematic, not to scale</span></figcaption>
-    <div class="fig" id="fig"><svg id="sv" role="img" aria-label="Pipeline schematic: signals flow through enrichment, scoring and routing into qualified pipeline and closed revenue"></svg></div>
-  </figure>
 </div></header>
 
 <section id="work"><div class="wrap">
-  <div class="shead"><h2>recent work</h2><span class="mono">six builds, one current role</span></div>
+  <div class="shead"><h2>recent work</h2><span class="mono">4 projects · P/01–P/04</span></div>
 
   <div class="bento">
 
-    <!-- featured: CRM rebuild -->
-    <article class="tile cob t-crm">
-      <span class="tag mono">featured case study</span>
-      <figure class="ill" style="margin-inline:0">
-        <svg viewBox="0 0 520 320" role="img" aria-label="Routing diagram: new company records pass through routing rules to one of four reps. Below, unowned new companies drop from 96% to 38%, drawn to scale.">
-          <!-- incoming records -->
-          <text x="0" y="14" font-size="13" class="m">new companies</text>
-          <g class="sf">
-            <rect x="0" y="30" width="16" height="16"/><rect x="24" y="30" width="16" height="16"/><rect x="48" y="30" width="16" height="16"/>
-            <rect x="0" y="54" width="16" height="16"/><rect x="24" y="54" width="16" height="16"/><rect x="48" y="54" width="16" height="16"/>
-            <rect x="0" y="78" width="16" height="16"/><rect x="24" y="78" width="16" height="16"/><rect x="48" y="78" width="16" height="16"/>
-            <rect x="0" y="102" width="16" height="16"/><rect x="24" y="102" width="16" height="16"/><rect x="48" y="102" width="16" height="16"/>
-          </g>
-          <rect x="48" y="102" width="16" height="16" class="f"/>
-          <path class="flow" d="M72 110 H190"/>
-          <!-- router -->
-          <rect x="190" y="84" width="52" height="52" class="s fb"/>
-          <rect x="207" y="101" width="18" height="18" class="f"/>
-          <text x="216" y="160" font-size="13" text-anchor="middle">routing rules</text>
-          <!-- lanes -->
-          <path class="sf" d="M242 110 H300 V38 H400 M300 110 V86 H400 M300 110 V134 H400 M300 110 V182 H400"/>
-          <path class="flow" d="M242 110 H300 V134 H400"/>
-          <g class="s fb"><rect x="400" y="28" width="20" height="20"/><rect x="400" y="76" width="20" height="20"/><rect x="400" y="124" width="20" height="20"/><rect x="400" y="172" width="20" height="20"/></g>
-          <rect x="405" y="129" width="10" height="10" class="f"/>
-          <text x="432" y="43" font-size="13">rep</text><text x="432" y="91" font-size="13">rep</text><text x="432" y="139" font-size="13">rep</text><text x="432" y="187" font-size="13">rep</text>
-          <!-- to-scale bars -->
-          <line x1="0" y1="226" x2="500" y2="226" class="sf"/>
-          <text x="0" y="250" font-size="13" class="m">no owner, before</text>
-          <rect x="0" y="258" width="422" height="12" class="f"/>
-          <rect x="422" y="258" width="18" height="12" class="sf"/>
-          <text x="500" y="269" font-size="13" text-anchor="end">96%</text>
-          <text x="0" y="294" font-size="13" class="m">no owner, after</text>
-          <rect x="0" y="302" width="167" height="12" class="f"/>
-          <rect x="167" y="302" width="273" height="12" class="sf"/>
-          <text x="500" y="313" font-size="13" text-anchor="end">38%</text>
-        </svg>
-        <figcaption class="mono">fig. 2: routing, and the share of new companies with no owner (bars to scale)</figcaption>
+    <!-- P/01 flagship: CRM rebuild, lifecycle and the pre-qualified stage -->
+    <article class="tile cob p1">
+      <div class="thead mono"><span class="pno">P/01</span><span>CRM architecture · RevOps · HubSpot</span></div>
+      <figure class="ill arch">
+        <div class="arch3">
+          <svg viewBox="-2 0 212 150" role="img" aria-label="A, ownership and routing: new company records pass routing rules and land with a rep. Schematic.">
+            <text x="0" y="12" font-size="11.5" class="m">a · ownership &amp; routing</text>
+            <g class="sf">
+              <rect x="0" y="36" width="12" height="12"/><rect x="18" y="36" width="12" height="12"/><rect x="36" y="36" width="12" height="12"/>
+              <rect x="0" y="54" width="12" height="12"/><rect x="18" y="54" width="12" height="12"/><rect x="36" y="54" width="12" height="12"/>
+              <rect x="0" y="72" width="12" height="12"/><rect x="18" y="72" width="12" height="12"/>
+            </g>
+            <rect x="36" y="72" width="12" height="12" class="f"/>
+            <path class="flow" d="M54 78 H92"/>
+            <rect x="92" y="60" width="36" height="36" class="s fb"/><rect x="104" y="72" width="12" height="12" class="f"/>
+            <path class="sf" d="M128 78 H150 V44 H178 M150 78 H178 M150 78 V112 H178"/>
+            <path class="flow" d="M128 78 H178"/>
+            <g class="s fb"><rect x="178" y="37" width="14" height="14"/><rect x="178" y="71" width="14" height="14"/><rect x="178" y="105" width="14" height="14"/></g>
+            <rect x="181" y="74" width="8" height="8" class="f"/>
+            <text x="0" y="140" font-size="11">new companies</text>
+            <text x="110" y="116" font-size="11" text-anchor="middle">rules</text>
+            <text x="185" y="140" font-size="11" text-anchor="middle">rep</text>
+          </svg>
+          <svg viewBox="232 0 212 150" role="img" aria-label="B, a lifecycle sales trusts: lead, qualified, sales-accepted. Sales-accepted leads drawn to scale, 79 then 1,409.">
+            <text x="236" y="12" font-size="11.5" class="m">b · a lifecycle sales trusts</text>
+            <path class="sf" d="M246 118 H292 V88 H338 V58 H404"/>
+            <path class="flow" d="M246 118 H292 V88 H338 V58 H404"/>
+            <g class="s fb"><rect x="240" y="112" width="12" height="12"/><rect x="286" y="82" width="12" height="12"/></g>
+            <rect x="332" y="52" width="12" height="12" class="f"/>
+            <text x="246" y="104" font-size="10.5" text-anchor="middle">lead</text><text x="292" y="74" font-size="10.5" text-anchor="middle">qualified</text><text x="338" y="44" font-size="10.5" text-anchor="middle">sales-accepted</text>
+            <rect x="240" y="134" width="160" height="5" class="fs" opacity=".5"/><rect x="240" y="134" width="9" height="5" class="f"/>
+            <rect x="240" y="144" width="160" height="5" class="f"/>
+            <text x="406" y="140" font-size="10">79</text><text x="406" y="150" font-size="10">1,409</text>
+          </svg>
+          <svg viewBox="452 0 212 150" role="img" aria-label="C, the pre-qualified stage: a stage at 1% sits between a booked meeting and discovery. From it a deal moves on, closes with one of three reasons, or times out after 30 quiet days. Schematic.">
+            <text x="458" y="12" font-size="11.5" class="m">c · pre-qualified stage</text>
+            <path class="sf" d="M458 52 H660"/>
+            <path class="flow" d="M458 52 H540"/>
+            <rect x="458" y="46" width="12" height="12" class="s fb"/>
+            <rect x="520" y="42" width="20" height="20" class="f"/>
+            <rect x="596" y="46" width="12" height="12" class="s fb"/>
+            <rect x="642" y="46" width="12" height="12" class="s fb"/>
+            <text x="464" y="80" font-size="10.5" text-anchor="middle">booked</text>
+            <text x="530" y="80" font-size="10.5" text-anchor="middle">1%</text>
+            <text x="602" y="80" font-size="10.5" text-anchor="middle">discovery</text>
+            <path class="sf" d="M530 62 V104 H560 M530 104 V128 H560" stroke-dasharray="2 3"/>
+            <text x="566" y="107" font-size="10.5">3 close reasons</text>
+            <text x="566" y="131" font-size="10.5">30-day timeout</text>
+          </svg>
+        </div>
+        <div class="cmp" role="img" aria-label="New companies with no owner: 96% before, 38% after. Drawn to scale.">
+          <span class="cmp-h mono">new companies with no owner, to scale</span>
+          <div class="cmp-row"><span class="mono">before</span><i style="--v:96%"></i><b>96%</b></div>
+          <div class="cmp-row"><span class="mono">after</span><i style="--v:38%"></i><b>38%</b></div>
+        </div>
+        <figcaption class="mono">fig. 2: one portal, three fixes. HubSpot, Sep–Dec 2026. bars and the 79 → 1,409 lines are to scale; the rest is schematic.</figcaption>
       </figure>
-      <div class="copy">
-        <div class="metric"><b>96% → 38%</b><span class="k">new companies with no owner</span></div>
-        <h3>rebuilt the CRM</h3>
-        <p>fixed dead routing, lifecycle and attribution in an inherited HubSpot portal.</p>
-        <a class="more" href="work/crm-rebuild.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+      <div class="tbody">
+        <div class="lead-copy">
+          <div class="metric"><b>96% → 38%</b><span class="k">new companies with no owner</span></div>
+          <h3>rebuilt the CRM</h3>
+          <p>fixed dead routing, lifecycle and attribution in an inherited HubSpot portal.</p>
+          <div class="links2">
+            <a class="more main" href="work/crm-rebuild.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+            <a class="more" href="work/prequal-stage.html">the pre-qualified stage <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+          </div>
+        </div>
+        <ul class="parts">
+          <li><span class="tag mono">a</span><strong>ownership and routing</strong><b>96% → 38%</b><span class="d">new companies with no owner</span></li>
+          <li><span class="tag mono">b</span><strong>a lifecycle sales trusts</strong><b>17.8×</b><span class="d">sales-accepted leads, 79 → 1,409. qualified leads land with a rep, accepted and owned.</span></li>
+          <li><span class="tag mono">c</span><strong>pre-qualified deal stage</strong><b>87%</b><span class="d">of new deals now start before the first call. booked meetings and no-shows became visible deals. live in a day.</span></li>
+        </ul>
       </div>
     </article>
 
-    <!-- lifecycle -->
-    <article class="tile pale t-life">
-      <figure class="ill" style="margin-inline:0">
-        <svg viewBox="0 0 360 150" role="img" aria-label="Schematic of lifecycle stages stepping up from lead to qualified, sales-accepted and owned by a rep.">
-          <path class="sf" d="M10 130 H90 V96 H170 V62 H250 V28 H350"/>
-          <path class="flow" d="M10 130 H90 V96 H170 V62 H250 V28 H350"/>
-          <g class="s fb"><rect x="4" y="124" width="12" height="12"/><rect x="84" y="90" width="12" height="12"/><rect x="164" y="56" width="12" height="12"/></g>
-          <rect x="244" y="22" width="12" height="12" class="f"/>
-          <text x="24" y="122" font-size="12">lead</text>
-          <text x="104" y="88" font-size="12">qualified</text>
-          <text x="184" y="54" font-size="12">sales-accepted</text>
-          <text x="264" y="20" font-size="12">owned</text>
+    <!-- P/02 territory prospecting engine -->
+    <article class="tile night p2">
+      <div class="thead mono"><span class="pno">P/02</span><span>Clay · outbound</span></div>
+      <figure class="ill">
+        <svg viewBox="0 0 300 330" role="img" aria-label="Schematic of the territory engine, top to bottom: build the account universe once, qualify on a missing leadership seat, screen out conflicts, score and rank, find two to four buyers per account, and drop 30 ranked accounts per rep.">
+          <path class="sf" d="M14 20 V300"/>
+          <path class="flow" d="M14 20 V300"/>
+          <!-- 1 universe -->
+          <rect x="6" y="12" width="16" height="16" class="s fb"/>
+          <text x="36" y="24" font-size="12">build the universe once</text>
+          <g id="uni"></g>
+          <!-- 2 absence -->
+          <rect x="6" y="82" width="16" height="16" class="s fb"/>
+          <text x="36" y="94" font-size="12">qualify on what's missing</text>
+          <g class="s fb"><rect x="36" y="104" width="14" height="14"/><rect x="54" y="104" width="14" height="14"/></g>
+          <rect x="72" y="104" width="14" height="14" class="sf" stroke-dasharray="2 2"/>
+          <text x="94" y="115" font-size="10" class="m">empty seat = signal</text>
+          <!-- 3 screen -->
+          <rect x="6" y="140" width="16" height="16" class="s fb"/>
+          <text x="36" y="152" font-size="12">screen</text>
+          <text x="36" y="168" font-size="10" class="m">deals · customers · partners · seen &lt; 8 wks</text>
+          <!-- 4 score -->
+          <rect x="6" y="190" width="16" height="16" class="s fb"/>
+          <text x="36" y="202" font-size="12">score and rank</text>
+          <g class="f"><rect x="36" y="210" width="90" height="4"/><rect x="36" y="218" width="64" height="4"/><rect x="36" y="226" width="40" height="4"/></g>
+          <!-- 5 people -->
+          <rect x="6" y="244" width="16" height="16" class="s fb"/>
+          <text x="36" y="256" font-size="12">find the people, 2–4 per account</text>
+          <!-- 6 drop -->
+          <rect x="6" y="292" width="16" height="16" class="f"/>
+          <text x="36" y="304" font-size="12">drop: 30 per rep</text>
+          <g id="drop"></g>
         </svg>
-        <figcaption class="mono">fig. 3: lifecycle stages (schematic)</figcaption>
+        <figcaption class="mono">fig. 3: the build, top to bottom (schematic)</figcaption>
       </figure>
-      <div class="metric"><b>17.8×</b><span class="k">sales-accepted leads, 79 → 1,409</span></div>
-      <h3>a lifecycle sales trusts</h3>
-      <p>lifecycle stages and routing rebuilt so qualified leads land with a rep, accepted and owned.</p>
-      <a class="more" href="work/crm-rebuild.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+      <div class="tbody">
+        <div class="metric"><b>27%</b><span class="k">duplicate company rows found merging the list pulls</span></div>
+        <h3>territory prospecting engine</h3>
+        <p>a Clay build keyed on a buying signal, drops of 30 accounts per rep.</p>
+        <a class="more main" href="work/territory-engine.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+      </div>
     </article>
 
-    <!-- pre-qualified deal stage -->
-    <article class="tile t-deal">
-      <figure class="ill" style="margin-inline:0">
-        <svg viewBox="0 0 360 150" role="img" aria-label="Schematic: before, a booked meeting goes straight to the first call with nothing visible in between. After, a pre-qualified deal stage sits between them.">
-          <text x="0" y="12" font-size="12" class="m">before</text>
-          <path class="sf" d="M22 40 H330"/>
-          <rect x="16" y="34" width="12" height="12" class="s fb"/><rect x="318" y="34" width="12" height="12" class="s fb"/>
-          <rect x="160" y="31" width="18" height="18" class="sf" stroke-dasharray="3 3"/>
-          <text x="0" y="68" font-size="12">booked</text><text x="330" y="68" font-size="12" text-anchor="end">first call</text>
-          <text x="0" y="96" font-size="12" class="m">after</text>
-          <path class="sf" d="M22 124 H330"/><path class="flow" d="M22 124 H160"/>
-          <rect x="16" y="118" width="12" height="12" class="s fb"/><rect x="318" y="118" width="12" height="12" class="s fb"/>
-          <rect x="160" y="115" width="18" height="18" class="f"/>
-          <text x="169" y="148" font-size="12" text-anchor="middle">pre-qualified</text>
-        </svg>
-        <figcaption class="mono">fig. 4: where the new stage sits (schematic)</figcaption>
-      </figure>
-      <div class="metric"><b>87%</b><span class="k">of new deals now start before the first call</span></div>
-      <h3>pre-qualified deal stage</h3>
-      <p>booked meetings and no-shows became visible deals. live in a day.</p>
-      <a class="more" href="work/prequal-stage.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
-    </article>
-
-    <!-- territory engine -->
-    <article class="tile night t-terr">
-      <figure class="ill" style="margin-inline:0">
-        <svg viewBox="0 0 360 170" role="img" aria-label="Schematic grid of accounts split into three territories, with one rep's drop of 30 accounts highlighted.">
-          <g id="terr-dots"></g>
-          <rect x="0" y="0" width="118" height="128" class="sf"/>
-          <rect x="122" y="0" width="118" height="128" class="sf"/>
-          <rect x="244" y="0" width="116" height="128" class="sf"/>
-          <text x="0" y="152" font-size="12" class="m">territory a</text>
-          <text x="122" y="152" font-size="12" class="m">territory b</text>
-          <text x="244" y="152" font-size="12" class="m">territory c</text>
-          <text x="0" y="168" font-size="12">■ one drop: 30 accounts per rep</text>
-        </svg>
-        <figcaption class="mono">fig. 5: territories and one drop (schematic)</figcaption>
-      </figure>
-      <div class="metric"><b>27%</b><span class="k">duplicate company rows found merging the list pulls</span></div>
-      <h3>territory prospecting engine</h3>
-      <p>a Clay build keyed on a buying signal, drops of 30 accounts per rep.</p>
-      <a class="more" href="work/territory-engine.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
-    </article>
-
-    <!-- intent signals -->
-    <article class="tile t-intent">
-      <figure class="ill" style="margin-inline:0">
-        <svg viewBox="0 0 460 160" role="img" aria-label="Illustrative filter: site visits pass through an ICP check and a geographic filter, then become a HubSpot record and a Slack alert. Dot counts are illustrative, not measured.">
+    <!-- P/03 intent signals -->
+    <article class="tile pale p3">
+      <div class="thead mono"><span class="pno">P/03</span><span>webhook · HubSpot · Slack</span></div>
+      <figure class="ill">
+        <svg viewBox="0 0 380 150" role="img" aria-label="Schematic: a site visit is identified, checked against the ICP, filtered by geography, written to HubSpot and sent to the territory owner in Slack. Dot counts are illustrative, not measured.">
           <g id="intent-dots"></g>
-          <path class="sf" d="M0 96 H460"/>
-          <path class="flow" d="M330 96 H460"/>
-          <g class="s fb"><rect x="122" y="88" width="16" height="16"/><rect x="222" y="88" width="16" height="16"/><rect x="322" y="88" width="16" height="16"/></g>
-          <rect x="422" y="88" width="16" height="16" class="f"/>
-          <text x="0" y="130" font-size="11">site visit</text>
-          <text x="130" y="130" font-size="11" text-anchor="middle">ICP check</text>
-          <text x="230" y="130" font-size="11" text-anchor="middle">geo filter</text>
-          <text x="330" y="130" font-size="11" text-anchor="middle">HubSpot</text>
-          <text x="460" y="130" font-size="11" text-anchor="end">Slack alert</text>
-          <text x="0" y="156" font-size="11" class="m">dot counts illustrative, not measured</text>
+          <path class="sf" d="M0 92 H380"/>
+          <path class="flow" d="M270 92 H380"/>
+          <g class="s fb"><rect x="92" y="84" width="16" height="16"/><rect x="178" y="84" width="16" height="16"/><rect x="264" y="84" width="16" height="16"/></g>
+          <rect x="356" y="84" width="16" height="16" class="f"/>
+          <text x="0" y="124" font-size="11">visit</text>
+          <text x="100" y="124" font-size="11" text-anchor="middle">ICP</text>
+          <text x="186" y="124" font-size="11" text-anchor="middle">geo</text>
+          <text x="272" y="124" font-size="11" text-anchor="middle">HubSpot</text>
+          <text x="380" y="124" font-size="11" text-anchor="end">Slack</text>
+          <text x="0" y="148" font-size="10" class="m">dot counts illustrative, not measured</text>
         </svg>
-        <figcaption class="mono">fig. 6: how a visit becomes an alert</figcaption>
+        <figcaption class="mono">fig. 4: how a visit becomes an alert</figcaption>
       </figure>
-      <div class="metric"><b>201</b><span class="k">ICP visitors surfaced to reps</span></div>
-      <h3>intent signals in Slack</h3>
-      <p>a bot that flags in-market ICP accounts so sales reaches out first.</p>
-      <a class="more" href="work/intent-signals.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
-    </article>
-
-    <!-- AI layer -->
-    <article class="tile pale t-ai">
-      <figure class="ill" style="margin-inline:0">
-        <svg viewBox="0 0 440 150" role="img" aria-label="Schematic: four tools, Claude Team, a company-brain repo, a sales-skills plugin and a design system, all connected to every rep.">
-          <path class="sf" d="M110 30 H190 V62 M110 120 H190 V88 M330 30 H250 V62 M330 120 H250 V88"/>
-          <path class="flow" d="M110 30 H190 V62"/>
-          <rect x="190" y="62" width="60" height="26" class="f"/>
-          <text x="220" y="80" font-size="12" text-anchor="middle" style="fill:var(--pale)">rep</text>
-          <g class="s fb"><rect x="94" y="22" width="16" height="16"/><rect x="94" y="112" width="16" height="16"/><rect x="330" y="22" width="16" height="16"/><rect x="330" y="112" width="16" height="16"/></g>
-          <text x="84" y="35" font-size="12" text-anchor="end">Claude Team</text>
-          <text x="84" y="125" font-size="12" text-anchor="end">company brain</text>
-          <text x="356" y="35" font-size="12">skills plugin</text>
-          <text x="356" y="125" font-size="12">design system</text>
-        </svg>
-        <figcaption class="mono">fig. 7: four tools around every rep (schematic)</figcaption>
-      </figure>
-      <div class="copy">
-      <div class="metric"><b>4 tools</b><span class="k">live for every rep on day one</span></div>
-      <h3>AI layer for sales</h3>
-      <p>Claude Team, a sales-skills plugin, a company-brain repo and a design system for collateral.</p>
-      <a class="more" href="work/ai-layer.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+      <div class="tbody">
+        <div class="metric"><b>201</b><span class="k">ICP visitors surfaced to reps</span></div>
+        <h3>intent signals in Slack</h3>
+        <p>a bot that flags in-market ICP accounts so sales reaches out first.</p>
+        <a class="more main" href="work/intent-signals.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
       </div>
     </article>
 
+    <!-- P/04 AI layer -->
+    <article class="tile p4">
+      <div class="thead mono"><span class="pno">P/04</span><span>AI enablement · internal tooling</span></div>
+      <figure class="ill">
+        <svg viewBox="0 0 520 150" role="img" aria-label="Schematic: four tools connected to every rep. Claude Team, a company-brain repo, a sales-skills plugin and a design system for collateral.">
+          <path class="sf" d="M150 30 H230 V62 M150 120 H230 V88 M370 30 H290 V62 M370 120 H290 V88"/>
+          <path class="flow" d="M150 30 H230 V62"/>
+          <rect x="230" y="62" width="60" height="26" class="f"/>
+          <text x="260" y="80" font-size="12" text-anchor="middle" style="fill:var(--plate)">rep</text>
+          <g class="s fb"><rect x="134" y="22" width="16" height="16"/><rect x="134" y="112" width="16" height="16"/><rect x="370" y="22" width="16" height="16"/><rect x="370" y="112" width="16" height="16"/></g>
+          <text x="124" y="35" font-size="12" text-anchor="end">Claude Team</text>
+          <text x="124" y="125" font-size="12" text-anchor="end">company brain</text>
+          <text x="396" y="35" font-size="12">skills plugin</text>
+          <text x="396" y="125" font-size="12">design system</text>
+        </svg>
+        <figcaption class="mono">fig. 5: four tools around every rep (schematic)</figcaption>
+      </figure>
+      <div class="tbody">
+        <div class="metric"><b>4 tools</b><span class="k">live for every rep on day one</span></div>
+        <h3>AI layer for sales</h3>
+        <p>Claude Team, a sales-skills plugin, a company-brain repo and a design system for collateral.</p>
+        <a class="more main" href="work/ai-layer.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+      </div>
+    </article>
   </div>
   <p class="note mono">current-role figures come from HubSpot, September–December 2026. dollar figures are left out on purpose. figures marked schematic or illustrative show how a system works, not measured data.</p>
 </div></section>
 
 <section class="lab" id="lab"><div class="wrap">
-  <div class="shead"><h2>the lab</h2><span class="mono">5 demos, made-up data</span></div>
+  <div class="shead"><h2>the lab</h2><span class="mono">5 demos · made-up data</span></div>
   <p class="intro">working demos of the logic behind the builds. sample rules, made-up data, nothing sent anywhere.</p>
+
+  <div class="console">
+    <div class="c-bar mono"><span><b>lab / icp-demo</b> · scoring</span><span>preview of the demo's sample account</span></div>
+    <div class="c-body" aria-hidden="true">
+      <div class="c-col">
+        <h3>incoming account</h3>
+        <div class="c-field"><span>company location</span><span class="c-val">United States</span></div>
+        <div class="c-field"><span>industry</span><span class="c-val">Cybersecurity</span></div>
+        <div class="c-field"><span>company headcount</span><span class="c-val">150</span></div>
+        <div class="c-field"><span>buying signal</span><span class="c-val">hiring for IT leadership</span></div>
+      </div>
+      <div class="c-col">
+        <div class="c-score"><div><h3 style="margin-bottom:8px">ICP fit score</h3><b>100<small> / 100</small></b></div><span class="c-ok">qualified</span></div>
+        <div class="c-bars">
+          <div><span>industry</span><i style="--w:100%"></i><em>35 / 35</em></div>
+          <div><span>headcount</span><i style="--w:100%"></i><em>35 / 35</em></div>
+          <div><span>signal</span><i style="--w:100%"></i><em>30 / 30</em></div>
+        </div>
+        <ul class="c-steps">
+          <li>geographic validation<span>passed</span></li>
+          <li>ICP scoring<span>passed</span></li>
+          <li>create HubSpot record<span>passed</span></li>
+          <li>notify owner in Slack<span>passed</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="c-foot">
+      <p><strong style="color:var(--c-ink);font-weight:600">ICP qualification.</strong> change a sample account and watch it get scored, checked and routed.</p>
+      <a class="btn" href="lab/icp-demo.html">open the demo <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+    </div>
+  </div>
+
   <ul class="lrows">
-      <li><a class="lrow" href="lab/icp-demo.html"><span class="mono kind">scoring</span><span class="lt">ICP qualification</span><span class="ld">change a sample account and watch it get scored, checked and routed.</span><span class="go"><span class="mono">open the demo</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
-      <li><a class="lrow" href="lab/routing-sim.html"><span class="mono kind">routing</span><span class="lt">lead routing simulator</span><span class="ld">change a sample lead and watch the ladder decide who owns it.</span><span class="go"><span class="mono">open the demo</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
-      <li><a class="lrow" href="lab/lifecycle-map.html"><span class="mono kind">lifecycle</span><span class="lt">lifecycle stage map</span><span class="ld">click through first touch to closed, by channel. who owns it, where it breaks.</span><span class="go"><span class="mono">open the demo</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
-      <li><a class="lrow" href="lab/clean-deal.html"><span class="mono kind">hygiene</span><span class="lt">clean-deal checker</span><span class="ld">toggle a deal's fields and see what the rep gets pinged about.</span><span class="go"><span class="mono">open the demo</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
-      <li><a class="lrow" href="lab/drop-builder.html"><span class="mono kind">list building</span><span class="lt">territory drop builder</span><span class="ld">filter a made-up account pool into one rep's list. see what's held back.</span><span class="go"><span class="mono">open the demo</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
+    <li><a class="lrow" href="lab/routing-sim.html"><span class="mono kind">routing</span><span class="lt">lead routing simulator</span><span class="ld">change a sample lead and watch the ladder decide who owns it.</span><span class="go mono">open the demo <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
+    <li><a class="lrow" href="lab/lifecycle-map.html"><span class="mono kind">lifecycle</span><span class="lt">lifecycle stage map</span><span class="ld">click through first touch to closed, by channel. who owns it, where it breaks.</span><span class="go mono">open the demo <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
+    <li><a class="lrow" href="lab/clean-deal.html"><span class="mono kind">hygiene</span><span class="lt">clean-deal checker</span><span class="ld">toggle a deal's fields and see what the rep gets pinged about.</span><span class="go mono">open the demo <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
+    <li><a class="lrow" href="lab/drop-builder.html"><span class="mono kind">list building</span><span class="lt">territory drop builder</span><span class="ld">filter a made-up account pool into one rep's list. see what's held back.</span><span class="go mono">open the demo <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
   </ul>
 </div></section>
 
 <section class="teardowns" id="teardowns"><div class="wrap">
-  <div class="shead"><h2>teardowns</h2><span class="mono">4 builds, opened up</span></div>
+  <div class="shead"><h2>teardowns</h2><span class="mono">4 builds · opened up</span></div>
   <p class="intro">how the builds work, and what broke on the way. names, IDs and thresholds removed.</p>
   <ul class="tds">
       <li><a class="td" href="teardown/intent-bot.html"><span class="mono kind">RB2B · Clay · Slack</span><span class="lt">the intent signals bot</span><span class="ld">identity, enrichment, a scoring gate, tiers. and six bugs that shaped it.</span><span class="go"><span class="mono">read the teardown</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
@@ -481,32 +569,32 @@ section{padding-block:clamp(64px,9vw,136px)}
 </div></section>
 
 <section class="stack" id="stack"><div class="wrap">
-  <div class="shead"><h2>the stack i run</h2><span class="mono">17 tools, 4 jobs</span></div>
+  <div class="shead"><h2>the stack i run</h2><span class="mono">17 tools · 4 jobs</span></div>
   <div class="cats">
     <div class="cat"><h3><span>crm &amp; data</span><span>04</span></h3><ul class="logos">
-      <li class="logo"><b class="glyph" aria-hidden="true">Hs</b><div><span>HubSpot</span><i>super admin</i></div></li>
-      <li class="logo"><b class="glyph" aria-hidden="true">Cl</b><div><span>Clay</span></div></li>
-      <li class="logo"><b class="glyph" aria-hidden="true">Mo</b><div><span>Moltsets</span></div></li>
-      <li class="logo"><b class="glyph" aria-hidden="true">Su</b><div><span>Surfe</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Hs<img src="assets/logos/hubspot.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>HubSpot</span><i>super admin</i></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Cl<img src="assets/logos/clay.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Clay</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Mo<img src="assets/logos/moltsets.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Moltsets</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Su<img src="assets/logos/surfe.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Surfe</span></div></li>
     </ul></div>
     <div class="cat"><h3><span>signals &amp; analytics</span><span>04</span></h3><ul class="logos">
-      <li class="logo"><b class="glyph" aria-hidden="true">Rb</b><div><span>RB2B</span></div></li>
-      <li class="logo"><b class="glyph" aria-hidden="true">Li</b><div><span>LISN</span></div></li>
-      <li class="logo"><b class="glyph" aria-hidden="true">G4</b><div><span>GA4</span></div></li>
-      <li class="logo"><b class="glyph" aria-hidden="true">Tm</b><div><span>Google Tag Manager</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Rb<img src="assets/logos/rb2b.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>RB2B</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Li<img src="assets/logos/lisn.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>LISN</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">G4<img src="assets/logos/google-analytics.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>GA4</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Tm<img src="assets/logos/google-tag-manager.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Google Tag Manager</span></div></li>
     </ul></div>
     <div class="cat"><h3><span>outbound &amp; automation</span><span>04</span></h3><ul class="logos">
-      <li class="logo"><b class="glyph" aria-hidden="true">Ft</b><div><span>First Touch</span><i>LinkedIn automation</i></div></li>
-      <li class="logo"><b class="glyph" aria-hidden="true">Pb</b><div><span>PhantomBuster</span></div></li>
-      <li class="logo"><b class="glyph" aria-hidden="true">Fc</b><div><span>Firecrawl</span></div></li>
-      <li class="logo"><b class="glyph" aria-hidden="true">Sb</b><div><span>Slack bots</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Ft<img src="assets/logos/first-touch.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>First Touch</span><i>LinkedIn automation</i></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Pb<img src="assets/logos/phantombuster.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>PhantomBuster</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Fc<img src="assets/logos/firecrawl.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Firecrawl</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Sb<img src="assets/logos/slack.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Slack bots</span></div></li>
     </ul></div>
     <div class="cat"><h3><span>ai, code &amp; capture</span><span>05</span></h3><ul class="logos">
-      <li class="logo"><b class="glyph" aria-hidden="true">Cd</b><div><span>Claude</span></div></li>
-      <li class="logo"><b class="glyph" aria-hidden="true">Gh</b><div><span>GitHub</span></div></li>
-      <li class="logo"><b class="glyph" aria-hidden="true">Py</b><div><span>Python</span></div></li>
-      <li class="logo"><b class="glyph" aria-hidden="true">Fa</b><div><span>Fathom</span></div></li>
-      <li class="logo"><b class="glyph" aria-hidden="true">Wf</b><div><span>Wispr Flow</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Cd<img src="assets/logos/claude.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Claude</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Gh<img src="assets/logos/github.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>GitHub</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Py<img src="assets/logos/python.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Python</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Fa<img src="assets/logos/fathom.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Fathom</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Wf<img src="assets/logos/wispr-flow.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Wispr Flow</span></div></li>
     </ul></div>
   </div>
 </div></section>
@@ -565,7 +653,7 @@ const draw=()=>{
   const pts=[];
   let out='';
   if(!narrow){
-    const m=Math.max(64,W*0.07),y=Math.round(H*0.40),step=(W-m*2)/(st.length-1);
+    const m=Math.max(96,W*0.09),y=Math.round(H*0.40),step=(W-m*2)/(st.length-1);
     st.forEach((_,i)=>pts.push([m+i*step,y]));
     for(let i=0;i<pts.length-1;i++){
       const [a]=pts[i],[b]=pts[i+1];
@@ -610,19 +698,16 @@ size();
 const ro=new ResizeObserver(()=>{size();draw()});
 ro.observe(fig);
 
-/* fig. 5 and fig. 6: dot fields, built once */
+/* dot fields, built once */
 const NS='http://www.w3.org/2000/svg';
 const sq=(g,x,y,w,cls)=>{const r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',w);r.setAttribute('class',cls);g.appendChild(r)};
-const td=document.getElementById('terr-dots');
-if(td){ /* 3 territories × 7 cols × 8 rows; one rep's drop of 30 filled in territory a */
-  let k=0;
-  [0,122,244].forEach((ox,t)=>{for(let r=0;r<8;r++)for(let c=0;c<7;c++){const fill=t===0&&k<30;sq(td,ox+8+c*15.5,8+r*15,7,fill?'f':'fs');if(t===0)k++}});
-}
+const uni=document.getElementById('uni');   /* the account universe: a block of accounts */
+if(uni){for(let r=0;r<3;r++)for(let c=0;c<16;c++)sq(uni,36+c*14,34+r*12,7,(r*16+c)%5===0?'f':'fs')}
+const drop=document.getElementById('drop'); /* one drop: a short ranked list */
+if(drop){for(let c=0;c<10;c++)sq(drop,160+c*12,297,7,'f')}
 const idt=document.getElementById('intent-dots');
-if(idt){ /* columns of dots that thin out at each gate */
-  /* visits before the ICP check, survivors after each gate (counts are illustrative) */
-  const cols=[[20,12,'fs'],[150,6,'fs'],[250,4,'fs'],[350,4,'f']];
-  cols.forEach(([x,count,cls])=>{for(let j=0;j<count;j++)sq(idt,x+(j%3)*14,74-Math.floor(j/3)*14-7,7,cls)});
+if(idt){ /* visits before the ICP check, survivors after each gate (counts illustrative) */
+  [[6,12,'fs'],[118,6,'fs'],[204,4,'fs'],[294,4,'f']].forEach(([x,count,cls])=>{for(let j=0;j<count;j++)sq(idt,x+(j%3)*14,70-Math.floor(j/3)*14-7,7,cls)});
 }
 }
 </script>

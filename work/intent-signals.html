@@ -16,6 +16,7 @@
 <meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script src="../theme.js"></script>
+<script src="../fig.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -36,13 +37,16 @@
 </div></nav>
 <main id="main">
 <header class="hero band"><div class="wrap">
-  <p class="eyebrow">case study · automation · buyer signals</p>
+  <p class="eyebrow"><span class="pno">P/03</span> · case study · automation · buyer signals</p>
   <h1>intent signals in Slack</h1>
   <p class="lede">reps were finding out an account was interested after a competitor already had. I built a system that catches in-market ICP accounts on the website and puts them in front of the right rep, so sales reaches out first.</p>
   <div class="stats"><div class="stat"><b>201</b><span>ICP visitors surfaced to reps</span></div></div>
 </div></header>
+<section class="band figband"><div class="wrap wide">
+  <figure class="arch-fig" data-arch="#steps"><figcaption class="mono">fig. 1: the build in the order it runs. schematic, drawn from the steps listed below</figcaption></figure>
+</div></section>
 <section class="band"><div class="wrap"><h2>the problem</h2><p>website visits are one of the strongest buying signals there is, but on their own they're noise: students, vendors, existing customers and companies outside the ICP. the signal only helps if it's filtered, tied to the CRM and delivered where reps already work.</p></div></section>
-<section class="band"><div class="wrap"><h2>how it works</h2><ol class="flow"><li><h3>a visit is identified</h3><p>a visitor-identification webhook fires when a known company or person hits the site.</p></li><li><h3>ICP check</h3><p>the account is scored against the ICP, so only companies sales would actually sell to go further.</p></li><li><h3>geographic filter</h3><p>accounts outside the markets sales covers are dropped.</p></li><li><h3>CRM record</h3><p>the company and contact are created or updated in HubSpot automatically, so nothing is typed by hand.</p></li><li><h3>Slack alert</h3><p>the territory owner gets a message in Slack with who visited and why it matters.</p></li></ol></div></section>
+<section class="band"><div class="wrap"><h2>how it works</h2><ol class="flow" id="steps"><li><h3>a visit is identified</h3><p>a visitor-identification webhook fires when a known company or person hits the site.</p></li><li><h3>ICP check</h3><p>the account is scored against the ICP, so only companies sales would actually sell to go further.</p></li><li><h3>geographic filter</h3><p>accounts outside the markets sales covers are dropped.</p></li><li><h3>CRM record</h3><p>the company and contact are created or updated in HubSpot automatically, so nothing is typed by hand.</p></li><li><h3>Slack alert</h3><p>the territory owner gets a message in Slack with who visited and why it matters.</p></li></ol></div></section>
 <section class="band"><div class="wrap"><h2>results</h2><p><strong>201</strong> in-market ICP visitors surfaced to reps, each one already in the CRM with an owner.</p><p class="mute">want to see the scoring idea in action? the <a href="../lab/icp-demo.html">ICP qualification demo</a> runs a sample version of this logic.</p></div></section>
 <section class="band"><div class="wrap"><h2>more work</h2><div class="next"><a href="crm-rebuild.html">rebuilding an inherited CRM</a><a href="ai-layer.html">an AI layer for sales</a><a href="../#work">all work</a></div></div></section>
 </main>

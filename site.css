@@ -105,3 +105,16 @@ a:hover .arr.ne,a:focus-visible .arr.ne{transform:rotate(-45deg) translateX(3px)
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   a:hover .arr,a:focus-visible .arr,.tile:hover .arr{transform:none}
 }
+
+/* .cmp — to-scale comparison bars (real numbers only). Inherits --fg/--soft inside tiles. */
+.cmp{--cmp-fg:var(--fg,var(--acc));--cmp-track:var(--soft,var(--line-2));display:grid;gap:10px;color:var(--cmp-fg)}
+.cmp-h{color:var(--tmute,var(--mute))}
+.cmp-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center}
+.cmp-row span{color:var(--tmute,var(--mute))}
+.cmp-row i{display:block;position:relative;height:12px;border:1px solid var(--cmp-track)}
+.cmp-row i::after{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:var(--v);background:var(--cmp-fg)}
+.cmp-row b{font:600 clamp(16px,1.4vw,20px)/1 var(--display);letter-spacing:-.02em;min-width:3.6em;text-align:right}
+@media (prefers-reduced-motion:no-preference){
+  .cmp-row i::after{transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes grow{from{transform:scaleX(0)}}
+}
