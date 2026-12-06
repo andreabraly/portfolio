@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Andrea Braly GTM</title>
+<title>Andrea Braly | GTM Engineering & Revenue Operations</title>
+<meta name="description" content="Andrea Braly builds the GTM systems that turn signals into pipeline, and pipeline into revenue: CRM architecture, Clay, intent signals and AI for sales teams. Dallas, TX.">
+<link rel="canonical" href="https://andreabraly.github.io/portfolio/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andreabraly.github.io/portfolio/">
+<meta property="og:title" content="Andrea Braly | GTM Engineering & Revenue Operations">
+<meta property="og:description" content="I build the GTM systems that turn signals into pipeline, and pipeline into revenue.">
+<meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,7 +43,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .hero{background:var(--cob);color:#fff;padding-bottom:0}
-.hero h1{font-size:clamp(38px,5.6vw,68px);font-weight:700;max-width:16ch}
+.hero h1{font-size:clamp(38px,5.6vw,68px);font-weight:700;max-width:20ch}
 .sub{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:22px}
 .sub p{margin:0;font-size:17px;opacity:.95}
 .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:#fff;color:#0b0d14;font-weight:600;text-decoration:none}
@@ -49,6 +60,16 @@ h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:28px}
 .card .k{font-size:14px;color:var(--mute);margin-top:-4px}
 .card h3{font-size:20px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
 .card p{margin:0;color:var(--mute);font-size:15px}
+.card .more{min-height:1.6em;font-weight:600;font-size:15px;color:var(--acc);text-underline-offset:4px}
+.note{margin:18px 0 0;font-size:14px;color:var(--mute)}
+.lab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px;border:1px solid var(--line);border-radius:10px;padding:24px;background:var(--bg)}
+.lab h2{margin-bottom:8px}
+.lab p{margin:0;color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:var(--cob);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#0d32b8}
+.cta.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
+.cta.ghost:hover{background:rgba(255,255,255,.12)}
+.row .when{display:block;font-size:14px;color:var(--mute);margin-top:4px;font-family:Inter,system-ui,sans-serif;font-weight:400;letter-spacing:0}
 .zone{background:var(--zone)}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:600}
@@ -70,27 +91,32 @@ footer{font-size:14px;color:var(--mute);padding-block:24px!important}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="mark" href="#top">andrea braly</a><div class="links"><a href="#work">work</a><a href="#stack">stack</a><a href="#path">background</a><a href="#contact">contact</a></div></div></nav>
+<nav><div class="wrap"><a class="mark" href="#top">andrea braly</a><div class="links"><a href="#work">work</a><a href="#stack">stack</a><a href="#path">background</a><a href="resume.pdf">résumé</a><a href="#contact">contact</a></div></div></nav>
 
 <header class="hero band" id="top"><div class="wrap">
-  <h1>i build the GTM systems that turn signals into pipeline.</h1>
-  <div class="sub"><p>GTM engineer · HubSpot super admin · Dallas, TX</p><a class="cta" href="#work">see the work</a></div>
+  <h1>i build the GTM systems that turn signals into pipeline, and pipeline into revenue.</h1>
+  <div class="sub"><p>GTM engineer · HubSpot super admin · Dallas, TX</p><a class="cta" href="#work">see the work</a><a class="cta ghost" href="resume.pdf">résumé (PDF)</a></div>
   <div class="schem">
-    <div class="schem-head"><span>fig. 1: the system, roughly</span><span>clay → scoring → hubspot → pipeline</span></div>
-    <div class="fig" id="fig"><svg id="sv" role="img" aria-label="Pipeline schematic: signals flow through enrichment, scoring and routing into qualified pipeline"></svg></div>
+    <div class="schem-head"><span>fig. 1: the system, roughly</span></div>
+    <div class="fig" id="fig"><svg id="sv" role="img" aria-label="Pipeline schematic: signals flow through enrichment, scoring and routing into qualified pipeline and closed revenue"></svg></div>
   </div>
 </div></header>
 
 <section class="band" id="work"><div class="wrap">
   <h2>recent work</h2>
   <div class="cards">
-    <article class="card"><b>96% → 38%</b><span class="k">new companies with no owner</span><h3>rebuilt the CRM</h3><p>fixed dead routing, lifecycle and attribution in an inherited HubSpot portal.</p></article>
-    <article class="card"><b>68</b><span class="k">deals tracked before the first call</span><h3>pre-qualified deal stage</h3><p>booked meetings and no-shows became visible deals. live in a day.</p></article>
-    <article class="card"><b>701</b><span class="k">ICP companies, 1,291 verified contacts</span><h3>territory prospecting engine</h3><p>a Clay build keyed on a buying signal, drops of 30 accounts per rep.</p></article>
-    <article class="card"><b>every rep</b><span class="k">live on day one</span><h3>AI layer for sales</h3><p>Claude Team, a sales-skills plugin, a company-brain repo and a design system for collateral.</p></article>
-    <article class="card"><b>201</b><span class="k">ICP visitors surfaced to reps</span><h3>intent signals in Slack</h3><p>a bot that flags in-market ICP accounts so sales reaches out first.</p></article>
-    <article class="card"><b>SDRs + AEs</b><span class="k">evaluated, rolled out, trained</span><h3>sales execution platform</h3><p>picked the tool, onboarded the team, made it stick.</p></article>
+    <article class="card"><b>96% → 38%</b><span class="k">new companies with no owner</span><h3>rebuilt the CRM</h3><p>fixed dead routing, lifecycle and attribution in an inherited HubSpot portal.</p><a class="more" href="work/crm-rebuild.html">read the build →</a></article>
+    <article class="card"><b>17.8×</b><span class="k">sales-accepted leads, 79 → 1,409</span><h3>a lifecycle sales trusts</h3><p>lifecycle stages and routing rebuilt so qualified leads land with a rep, accepted and owned.</p><a class="more" href="work/crm-rebuild.html">read the build →</a></article>
+    <article class="card"><b>701</b><span class="k">ICP companies, 1,291 verified contacts</span><h3>territory prospecting engine</h3><p>a Clay build keyed on a buying signal, drops of 30 accounts per rep.</p><span class="more" aria-hidden="true"></span></article>
+    <article class="card"><b>201</b><span class="k">ICP visitors surfaced to reps</span><h3>intent signals in Slack</h3><p>a bot that flags in-market ICP accounts so sales reaches out first.</p><a class="more" href="work/intent-signals.html">read the build →</a></article>
+    <article class="card"><b>4 tools</b><span class="k">live for every rep on day one</span><h3>AI layer for sales</h3><p>Claude Team, a sales-skills plugin, a company-brain repo and a design system for collateral.</p><a class="more" href="work/ai-layer.html">read the build →</a></article>
+    <article class="card"><b>68</b><span class="k">deals tracked before the first call</span><h3>pre-qualified deal stage</h3><p>booked meetings and no-shows became visible deals. live in a day.</p><span class="more" aria-hidden="true"></span></article>
   </div>
+  <p class="note">current-role figures come from HubSpot, September–December 2026. dollar figures are left out on purpose.</p>
+</div></section>
+
+<section class="band" id="lab" style="padding-top:0"><div class="wrap">
+  <div class="lab"><div><h2>try it: ICP qualification demo</h2><p>change a sample account and watch it get scored, checked and routed, the way the systems above work. sample logic, no real data.</p></div><a class="btn" href="lab/icp-demo.html">open the demo →</a></div>
 </div></section>
 
 <section class="band zone" id="stack"><div class="wrap">
@@ -103,11 +129,12 @@ footer{font-size:14px;color:var(--mute);padding-block:24px!important}
 <section class="band" id="path"><div class="wrap">
   <h2>background</h2>
   <div class="rows">
-    <div class="row"><h3>AI-native security startup</h3><p>GTM systems, RevOps and demand. now.</p></div>
-    <div class="row"><h3>Runway Financial</h3><p>founding GTM hire. $1M+ pipeline from zero.</p></div>
-    <div class="row"><h3>HubSpot</h3><p>corporate BDR. learned the CRM as a daily user.</p></div>
-    <div class="row"><h3>Manhattan Project Beer Co.</h3><p>territory sales, 300+ Texas accounts.</p></div>
+    <div class="row"><h3>AI-native security startup<span class="when">Jun 2026 – now</span></h3><p>RevOps & GTM systems lead: CRM architecture, quote-to-cash, demand.</p></div>
+    <div class="row"><h3>Runway Financial<span class="when">Aug 2025 – May 2026</span></h3><p>founding SDR. $1M+ qualified pipeline from zero in 6 months.</p></div>
+    <div class="row"><h3>HubSpot<span class="when">Feb 2025 – Aug 2025</span></h3><p>corporate BDR. learned the CRM as a daily user.</p></div>
+    <div class="row"><h3>Manhattan Project Beer Co.<span class="when">Aug 2020 – Feb 2025</span></h3><p>territory sales, 300+ Texas accounts, 35%+ sales growth.</p></div>
     <div class="row"><h3>Gartner</h3><p>intern.</p></div>
+    <div class="row"><h3>UT Arlington<span class="when">2024</span></h3><p>BBA, management & marketing. minor in professional sales.</p></div>
   </div>
 </div></section>
 
@@ -129,7 +156,8 @@ const st=[
   {t:'enrich',d:'Clay waterfalls'},
   {t:'score',d:'multi-factor model'},
   {t:'route',d:'HubSpot + SLAs'},
-  {t:'pipeline',d:'attributed, qualified'}
+  {t:'pipeline',d:'attributed, qualified'},
+  {t:'revenue',d:'quote-to-cash, renewals'}
 ];
 const draw=()=>{
   const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
