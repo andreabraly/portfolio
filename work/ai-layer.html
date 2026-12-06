@@ -16,6 +16,7 @@
 <meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script src="../theme.js"></script>
+<script src="../fig.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -36,13 +37,16 @@
 </div></nav>
 <main id="main">
 <header class="hero band"><div class="wrap">
-  <p class="eyebrow">case study · AI enablement · internal tooling</p>
+  <p class="eyebrow"><span class="pno">P/04</span> · case study · AI enablement · internal tooling</p>
   <h1>an AI layer for sales</h1>
   <p class="lede">I stood up Claude for the GTM team and built the pieces that make it useful for selling: shared knowledge, repeatable skills and on-brand collateral. every rep was live on day one.</p>
   <div class="stats"><div class="stat"><b>4 tools</b><span>live for every rep on day one</span></div></div>
 </div></header>
+<section class="band figband"><div class="wrap wide">
+  <figure class="arch-fig" data-arch="#steps"><figcaption class="mono">fig. 1: the build in the order it runs. schematic, drawn from the steps listed below</figcaption></figure>
+</div></section>
 <section class="band"><div class="wrap"><h2>the problem</h2><p>giving a sales team an AI tool isn't the same as giving them leverage. without company context it gives generic answers, every rep prompts differently, and anything it makes looks off-brand.</p></div></section>
-<section class="band"><div class="wrap"><h2>what I built</h2><ol class="flow"><li><h3>Claude Team</h3><p>rolled out and onboarded for the GTM team.</p></li><li><h3>a company-brain repo</h3><p>a GitHub repo of company knowledge, so answers come from how the company actually sells.</p></li><li><h3>a sales-skills plugin</h3><p>repeatable sales tasks packaged as skills, so every rep gets the same quality of output.</p></li><li><h3>a design system for collateral</h3><p>reps make custom, on-brand sales collateral on demand.</p></li></ol><p class="mute">I also wrote the GTM handbook, so new reps ramp faster with guided support and can query it on demand.</p></div></section>
+<section class="band"><div class="wrap"><h2>what I built</h2><ol class="flow" id="steps"><li><h3>Claude Team</h3><p>rolled out and onboarded for the GTM team.</p></li><li><h3>a company-brain repo</h3><p>a GitHub repo of company knowledge, so answers come from how the company actually sells.</p></li><li><h3>a sales-skills plugin</h3><p>repeatable sales tasks packaged as skills, so every rep gets the same quality of output.</p></li><li><h3>a design system for collateral</h3><p>reps make custom, on-brand sales collateral on demand.</p></li></ol><p class="mute">I also wrote the GTM handbook, so new reps ramp faster with guided support and can query it on demand.</p></div></section>
 <section class="band"><div class="wrap"><h2>results</h2><p>every rep had all four tools on day one, with no waiting on marketing for collateral and no starting from a blank prompt.</p></div></section>
 <section class="band"><div class="wrap"><h2>more work</h2><div class="next"><a href="crm-rebuild.html">rebuilding an inherited CRM</a><a href="intent-signals.html">intent signals in Slack</a><a href="../#work">all work</a></div></div></section>
 </main>

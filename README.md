@@ -11,6 +11,8 @@ The site covers recent GTM systems work, the tools I run day to day, my backgrou
 | `index.html` | The homepage: markup, homepage styles and the schematic script |
 | `site.css` | Shared design tokens (colours, type), nav, buttons and footer for every page |
 | `theme.js` | The light/dark toggle. Remembers the choice; otherwise follows the system setting |
+| `fig.js` | Draws each case study's architecture diagram from the steps listed on that page |
+| `assets/logos/` | *Optional.* Official tool logos (SVG). Any file added here replaces that tool's two-letter mark in one ink colour; see the README inside |
 | `work/*.html` | Case studies: CRM rebuild, intent signals, AI layer for sales, territory prospecting engine, pre-qualified deal stage |
 | `lab/*.html` | Interactive demos on made-up data: ICP qualification, lead routing, lifecycle map, clean-deal checker, territory drop builder |
 | `teardown/*.html` | Sanitized teardowns: intent signals bot, Clay territory engine, Claude skills for sales, HubSpot routing workflows |
@@ -31,11 +33,11 @@ Every figure is labelled. Bars marked "to scale" use the real numbers; anything 
 
 ## Sections
 
-- **Hero:** oversized headline, role line, résumé button and fig. 1, an animated schematic of the GTM pipeline (signals → enrich → score → route → pipeline → revenue)
-- **Recent work:** a bento grid of six projects, each with its own technical drawing; the CRM rebuild is featured
-- **The lab:** five interactive demos, as an index list
+- **Hero:** an inset cobalt panel with the oversized headline, role line, résumé button and fig. 1, an animated schematic of the GTM pipeline (signals → enrich → score → route → pipeline → revenue)
+- **Recent work:** four numbered projects (P/01–P/04) in an asymmetric grid, each with an architecture drawing. P/01 is the flagship: the CRM rebuild, the lifecycle and the pre-qualified stage in one card
+- **The lab:** a dark preview of the ICP qualification demo, then the other four demos
 - **Teardowns:** four build teardowns
-- **The stack I run:** 17 tools in four categories. The squares are typographic marks, not the companies' logos
+- **The stack I run:** 17 tools in four categories. Two-letter marks by default; add official logos to `assets/logos/` to replace them
 - **Background:** optional headshot, a short introduction and a career timeline, plus education
 - **Contact:** email, LinkedIn and résumé
 
@@ -66,9 +68,13 @@ Most edits happen in `index.html`. Search for these to find each part of the sit
 | To change | Search for |
 |---|---|
 | Headline and role line | `<h1>` and `class="hero-meta"` (cobalt words are wrapped in `<em>`) |
-| Project tiles | `<article class="tile` (each has a figure `.ill`, a number `<b>`, a label `.k`, a title `<h3>`, one sentence `<p>` and a `.more` link) |
+| Project tiles | `<article class="tile` (`.p1`–`.p4`; each has a project number `.pno`, a figure `.ill`, a number `<b>`, a label `.k`, a title `<h3>`, one sentence `<p>` and a `.more` link) |
+| Flagship parts | `class="parts"` inside `.p1` |
+| Lab preview | `class="console"` (it shows the demo's default sample account; update it if the demo's defaults change) |
+| Case-study diagram | the `<ol class="flow" id="steps">` list on each case study; `fig.js` draws from it |
+| Case-study comparisons | `class="cmp"`; set each bar's length with `--v` (to scale, real numbers only) |
 | Tile layout | `grid-template-areas` in the `.bento` rule (desktop, tablet and phone versions) |
-| Lab demos | `class="lrow"` |
+| Other lab demos | `class="lrow"` |
 | Teardowns | `class="td"` |
 | Link preview text | `og:` and `description` tags in `<head>` (each page has its own) |
 | Case studies | `work/*.html` |
