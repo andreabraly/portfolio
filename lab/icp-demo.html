@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <title>ICP qualification demo | Andrea Braly</title>
 <meta name="description" content="An interactive demo of an ICP qualification workflow: change a sample account and watch it get scored, checked and routed to a rep.">
 <link rel="canonical" href="https://andreabraly.github.io/portfolio/lab/icp-demo.html">
@@ -13,28 +15,30 @@
 <meta property="og:description" content="Change a sample account and watch it get scored, checked and routed to a rep.">
 <meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<script src="../theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../page.css">
 <style>
 .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
-.panel{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--bg)}
+.panel{border:1px solid var(--line);border-radius:4px;padding:22px;background:var(--bg)}
 .panel h2{font-size:22px;margin-bottom:16px}
-label,legend{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+label,legend{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
 .field{margin-bottom:18px}
 fieldset{border:0;padding:0;margin:0 0 18px}
-select,input[type=number]{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+select,input[type=number]{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);font:inherit}
 input[type=range]{width:100%;accent-color:var(--cob)}
 .hc{display:flex;gap:12px;align-items:center}
 .hc input[type=number]{width:110px;flex:none}
 .opt{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:400}
 .opt input{accent-color:var(--cob);width:18px;height:18px}
 .score{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.score b{font:700 clamp(40px,5vw,56px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;color:var(--acc)}
+.score b{font:600 clamp(44px,5vw,64px)/1 var(--display);letter-spacing:-.045em;color:var(--acc)}
 .score b small{font-size:.45em;color:var(--mute)}
-.verdict{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;font-weight:600;font-size:15px}
-.v-q{background:#0f7b4a;color:#fff}.v-n{background:#b25e00;color:#fff}.v-d{background:#b3261e;color:#fff}
+.verdict{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:2px;font:500 13px var(--mono)}
+.v-q{background:#0f7b4a;color:#fff}.v-n{background:#9a5200;color:#fff}.v-d{background:#b3261e;color:#fff}
 .bars{margin:14px 0 4px;display:grid;gap:8px}
 .bar{display:grid;grid-template-columns:120px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px}
 .bar .t{height:10px;border-radius:5px;background:var(--zone);overflow:hidden}
@@ -42,11 +46,11 @@ input[type=range]{width:100%;accent-color:var(--cob)}
 .bar .n{text-align:right;color:var(--mute)}
 .steps{list-style:none;padding:0;margin:16px 0 0}
 .steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.steps .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff}
+.steps .dot{width:26px;height:26px;border-radius:2px;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff}
 .ok .dot{background:#0f7b4a}.no .dot{background:#b3261e}.skip .dot{background:var(--line);color:var(--mute)}
 .steps h3{font-size:17px;margin:2px 0 2px}
 .steps p{margin:0;font-size:14px;color:var(--mute)}
-.slack{margin-top:14px;border-left:4px solid var(--cob);background:var(--zone);border-radius:0 8px 8px 0;padding:12px 14px;font-size:14px}
+.slack{margin-top:14px;border-left:2px solid var(--cob);background:var(--pale);color:var(--pale-ink);border-radius:0 8px 8px 0;padding:12px 14px;font-size:14px}
 .slack strong{display:block;margin-bottom:4px}
 .disclaim{font-size:14px;color:var(--mute);margin-top:18px}
 @media(max-width:800px){.demo{grid-template-columns:minmax(0,1fr)}}
@@ -54,7 +58,18 @@ input[type=range]{width:100%;accent-color:var(--cob)}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="mark" href="../">andrea braly</a><div class="links"><a href="../#work">work</a><a href="../lab/icp-demo.html">demo</a><a href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div></div></nav>
+<a class="skiplink" href="#main">skip to content</a>
+<nav class="nav" aria-label="primary"><div class="wrap">
+  <a class="wordmark" href="../" aria-label="andrea braly, home">ab<span>.</span></a>
+  <div class="navr">
+    <div class="links"><a href="../#work">work</a><a href="../#lab">lab</a><a class="hide-sm" href="../#teardowns">teardowns</a><a class="hide-sm" href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
+    </button>
+  </div>
+</div></nav>
+<main id="main">
 <header class="hero band"><div class="wrap wide">
   <p class="eyebrow">lab · live demo</p>
   <h1>ICP qualification engine</h1>
@@ -89,7 +104,8 @@ input[type=range]{width:100%;accent-color:var(--cob)}
   <p class="disclaim">a working illustration. the weights, thresholds and routing rules here are made up for the demo and are not any employer's real qualification logic. nothing is sent anywhere and no records are created.</p>
 </div></section>
 
-<footer><div class="wrap wide">andrea braly · GTM engineering · Dallas, TX · <a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a></div></footer>
+</main>
+<footer class="foot"><div class="wrap mono"><span>andrea braly · GTM engineering · Dallas, TX</span><a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a></div></footer>
 
 <script>
 {

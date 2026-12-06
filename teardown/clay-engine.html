@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>Teardown: Clay territory engine | Andrea Braly</title>
+<meta name="description" content="The table design behind the territory drops: absence filtering, screens, scoring bands, a second-source check and the dedupe keys.">
+<link rel="canonical" href="https://andreabraly.github.io/portfolio/teardown/clay-engine.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://andreabraly.github.io/portfolio/teardown/clay-engine.html">
+<meta property="og:title" content="Teardown: Clay territory engine | Andrea Braly">
+<meta property="og:description" content="The table design behind the territory drops: absence filtering, screens, scoring bands, a second-source check and the dedupe keys.">
+<meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<a class="skiplink" href="#main">skip to content</a>
+<nav class="nav" aria-label="primary"><div class="wrap">
+  <a class="wordmark" href="../" aria-label="andrea braly, home">ab<span>.</span></a>
+  <div class="navr">
+    <div class="links"><a href="../#work">work</a><a href="../#lab">lab</a><a class="hide-sm" href="../#teardowns">teardowns</a><a class="hide-sm" href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
+    </button>
+  </div>
+</div></nav>
+<main id="main">
+<header class="hero band"><div class="wrap">
+  <p class="eyebrow">teardown · Clay · list building</p>
+  <h1>teardown: the Clay territory engine</h1>
+  <p class="lede">the whole thing rests on one idea. the best accounts are defined by something they DON'T have, and most tools can't search for that.</p>
+  
+</div></header>
+<section class="band"><div class="wrap"><h2>the absence filter</h2><p>the qualifying signal is a missing role. a company of the right size with nobody above a certain level in one function. in Clay that's a filter on people not existing:</p><div class="code"><pre>company.headcount in CORE_BAND
+and not people.exists(
+      job_title contains &lt;FUNCTION&gt;
+      and seniority &gt;= &lt;LEVEL&gt;
+    )</pre></div><p>I ran the universe build on search alone, with no enrichment, so it cost almost nothing to find out how big the market was.</p><p class="san">sanitized: company, people, channel names, IDs and exact thresholds are changed or removed. the shape is real.</p></div></section>
+<section class="band"><div class="wrap"><h2>the tables</h2><table class="spec"><tr><th>table</th><th>job</th></tr><tr><td>universe</td><td>every company that passes the absence filter, nationwide</td></tr><tr><td>screens</td><td>CRM lookups: open deal, customer, partner, competitor, owner, last dropped date</td></tr><tr><td>scoring</td><td>headcount band, signals, vertical lanes</td></tr><tr><td>people</td><td>2 to 4 buyers per account, with a second-source employment check</td></tr><tr><td>drop</td><td>the ranked output per territory, plus a held-back tab with the reason</td></tr></table></div></section>
+<section class="band"><div class="wrap"><h2>scoring bands</h2><ol class="flow"><li><h3>core band</h3><p>full points. this is who the list is for.</p></li><li><h3>just outside, either side</h3><p>only with a live signal. a compliance deadline, a new site, a hire.</p></li><li><h3>small</h3><p>only when the signal is hot and there's a street address to walk into. capped per list so reps don't sink time there.</p></li><li><h3>tiny</h3><p>out.</p></li></ol><p>the floor gets re-applied after enrichment, because the headcount you searched on and the headcount you enriched are rarely the same number.</p></div></section>
+<section class="band"><div class="wrap"><h2>dedupe keys</h2><div class="code"><pre>contacts:   email  →  else name + company
+companies:  domain →  else name (+ email-domain aliases)
+conflicts:  latest pull wins for title, owner, score
+            email and LinkedIn fill from ANY pull</pre></div><p>held-back accounts stay on a separate tab. reps don't need to see them. I do.</p></div></section>
+<section class="band"><div class="wrap"><h2>what broke</h2><ul class="tidy"><li><strong>stale employment.</strong> the “current job” field said people still worked at companies they'd left. every contact gets a second source now.</li><li><strong>two headcounts.</strong> one tool said 10 employees, another said 146 for the same company. one of those is in the ICP. pick ONE field as the authority.</li><li><strong>a filter that was too clever.</strong> a good-fit software company got screened out because its industry label read like government. I check the screened pile every drop.</li><li><strong>HQ vs office.</strong> a list said a company was in my metro. it was 200 miles away. HQ gets checked before a rep gets sent to the door.</li><li><strong>lanes eat lists.</strong> a new vertical book showed up and would have filled every drop. lanes are capped per rep so the list stays mixed.</li></ul></div></section>
+<section class="band"><div class="wrap"><h2>keep going</h2><div class="next"><a href="../work/territory-engine.html">the case study</a><a href="../lab/drop-builder.html">demo: build a drop</a><a href="../#teardowns">all teardowns</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap mono"><span>andrea braly · GTM engineering · Dallas, TX</span><a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a></div></footer>
+</body>
+</html>

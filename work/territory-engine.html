@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>Territory prospecting engine | Andrea Braly</title>
+<meta name="description" content="A Clay build that turns a messy pile of list pulls into one deduped account universe and a ranked drop of accounts per rep.">
+<link rel="canonical" href="https://andreabraly.github.io/portfolio/work/territory-engine.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://andreabraly.github.io/portfolio/work/territory-engine.html">
+<meta property="og:title" content="Territory prospecting engine | Andrea Braly">
+<meta property="og:description" content="A Clay build that turns a messy pile of list pulls into one deduped account universe and a ranked drop of accounts per rep.">
+<meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<a class="skiplink" href="#main">skip to content</a>
+<nav class="nav" aria-label="primary"><div class="wrap">
+  <a class="wordmark" href="../" aria-label="andrea braly, home">ab<span>.</span></a>
+  <div class="navr">
+    <div class="links"><a href="../#work">work</a><a href="../#lab">lab</a><a class="hide-sm" href="../#teardowns">teardowns</a><a class="hide-sm" href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
+    </button>
+  </div>
+</div></nav>
+<main id="main">
+<header class="hero band"><div class="wrap">
+  <p class="eyebrow">case study · Clay · outbound</p>
+  <h1>territory prospecting engine</h1>
+  <p class="lede">reps were getting lists from everywhere. old pulls, event scans, one-off imports, a spreadsheet somebody made in July. I built one account universe in Clay and a repeatable drop: 30 ranked accounts per rep, every two weeks, with a reason to call on each one.</p>
+  <div class="stats"><div class="stat"><b>27%</b><span>of company rows were duplicates once the lists were merged</span></div><div class="stat"><b>1.8</b><span>verified contacts per account</span></div><div class="stat"><b>64%</b><span>of dropped accounts inside the core headcount band</span></div></div>
+</div></header>
+<section class="band"><div class="wrap"><h2>the problem</h2><p>nobody could answer “who are we going after this week?” without opening four files. the same company showed up under three spellings with three owners. reps burned mornings building their own lists, and the ones they built skipped half the rules.</p></div></section>
+<section class="band"><div class="wrap"><h2>how it works</h2><ol class="flow"><li><h3>build the universe once</h3><p>search-only pass in Clay to find every company that fits, before spending anything on enrichment.</p></li><li><h3>qualify on what's missing</h3><p>the signal is an absence: a company with nobody in a specific leadership seat. most tools can only filter on what exists. Clay can filter on what doesn't.</p></li><li><h3>screen</h3><p>open deals, customers, partners, competitors and anything a rep saw in the last 8 weeks come out before scoring.</p></li><li><h3>score and rank</h3><p>headcount band first, then live signals. accounts outside the core band only get in when a signal carries them.</p></li><li><h3>find the people</h3><p>2 to 4 buyers per account. no email, no row. every contact is checked against a second source because job data goes stale fast.</p></li><li><h3>drop</h3><p>one sheet per territory, each account with its trigger written out, loaded to HubSpot with owner and attribution already set.</p></li></ol></div></section>
+<section class="band"><div class="wrap"><h2>results</h2><ul class="tidy"><li><strong>18 list sources became one master.</strong> on the first merge, 27% of company rows and 18% of contact rows turned out to be duplicates.</li><li><strong>1.8 verified contacts per account</strong>, so a rep has a second door to knock on.</li><li><strong>64% of dropped accounts</strong> sat inside the core headcount band. the rest earned their spot with a signal.</li><li><strong>zero list-building</strong> for reps. they open the sheet and go.</li></ul><p class="mute">ratios come from the list master and a September drop. counts and dollar figures are left out on purpose.</p></div></section>
+<section class="band"><div class="wrap"><h2>what I'd tell you over coffee</h2><p>the dedupe rule matters more than the scoring model. email first, then name plus company for people. domain first, then name for companies. latest pull wins on title and owner. get that wrong and reps stop trusting the list by week two.</p><p>and some territories just run out of accounts. two of mine needed net-new sourcing on EVERY drop. better to know that in week one than to keep recycling the same forty companies.</p></div></section>
+<section class="band"><div class="wrap"><h2>keep going</h2><div class="next"><a href="../teardown/clay-engine.html">teardown: how the Clay build works</a><a href="../lab/drop-builder.html">demo: build a drop</a><a href="../#work">all work</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap mono"><span>andrea braly · GTM engineering · Dallas, TX</span><a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a></div></footer>
+</body>
+</html>

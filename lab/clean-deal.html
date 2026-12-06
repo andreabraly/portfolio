@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>Clean-deal checker | Andrea Braly</title>
+<meta name="description" content="Toggle a sample deal's fields and see whether it passes the hygiene rule, and what the rep gets pinged about.">
+<link rel="canonical" href="https://andreabraly.github.io/portfolio/lab/clean-deal.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andreabraly.github.io/portfolio/lab/clean-deal.html">
+<meta property="og:title" content="Clean-deal checker | Andrea Braly">
+<meta property="og:description" content="Toggle a sample deal's fields and see whether it passes the hygiene rule, and what the rep gets pinged about.">
+<meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<a class="skiplink" href="#main">skip to content</a>
+<nav class="nav" aria-label="primary"><div class="wrap">
+  <a class="wordmark" href="../" aria-label="andrea braly, home">ab<span>.</span></a>
+  <div class="navr">
+    <div class="links"><a href="../#work">work</a><a href="../#lab">lab</a><a class="hide-sm" href="../#teardowns">teardowns</a><a class="hide-sm" href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
+    </button>
+  </div>
+</div></nav>
+<main id="main">
+<header class="hero band"><div class="wrap wide">
+  <p class="eyebrow">lab · live demo</p>
+  <h1>clean-deal checker</h1>
+  <p class="lede">a deal is clean or it isn't. toggle the fields and see what the rep gets pinged about at 5pm.</p>
+</div></header>
+<section class="band"><div class="wrap wide">
+<div class="demo">
+<form class="panel" id="f" onsubmit="return false">
+<h2>sample deal</h2>
+<div class="field"><label for="stg">stage</label><select id="stg"><option value="0">pre-qualified</option><option value="1" selected>discovery</option><option value="2">proposal</option><option value="3">negotiation</option></select></div>
+<fieldset><legend>on the record</legend>
+<label class="opt"><input type="checkbox" id="c1" checked> a contact is attached</label>
+<label class="opt"><input type="checkbox" id="c2" checked> a company is attached</label>
+<label class="opt"><input type="checkbox" id="c3" checked> it has an owner</label>
+<label class="opt"><input type="checkbox" id="c4"> acquisition channel is filled in</label>
+<label class="opt"><input type="checkbox" id="c5"> amount is filled in</label>
+<label class="opt"><input type="checkbox" id="c6" checked> an activity has been logged</label>
+<label class="opt"><input type="checkbox" id="c7"> a next activity is scheduled</label>
+</fieldset>
+<fieldset><legend>close date</legend>
+<label class="opt"><input type="radio" name="cd" value="f" checked> in the future</label>
+<label class="opt"><input type="radio" name="cd" value="p"> in the past</label>
+<label class="opt"><input type="radio" name="cd" value="b"> blank</label>
+</fieldset>
+<div class="field"><label for="dis">days in this stage</label><input type="number" id="dis" min="0" max="400" value="12"></div>
+</form>
+<div class="panel" aria-live="polite">
+<div class="score"><div><div class="mute" style="font-size:14px">things to fix</div><b id="n">0</b></div><span class="verdict" id="vd"></span></div>
+<ol class="steps" id="steps"></ol>
+<div class="slack" id="slack"></div>
+</div>
+</div>
+<p class="disclaim">a working illustration. the names, rules and thresholds are made up for the demo and are not any employer's real logic or data. nothing is sent anywhere.</p>
+</div></section>
+<section class="band"><div class="wrap wide"><h2>keep going</h2><div class="next"><a href="../work/prequal-stage.html">case study: pre-qualified stage</a><a href="lifecycle-map.html">demo: lifecycle map</a><a href="../#lab">all demos</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap mono"><span>andrea braly · GTM engineering · Dallas, TX</span><a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stepsHtml=a=>a.map(([c,h,p])=>`<li class="${c}"><span class="dot" aria-hidden="true">${c==='ok'?'✓':c==='no'?'✕':'–'}</span><div><h3>${esc(h)} <span class="mute" style="font-weight:400;font-size:14px">· ${c==='ok'?'matched':c==='no'?'stopped':'skipped'}</span></h3><p>${esc(p)}</p></div></li>`).join('');
+const NAMES=['pre-qualified','discovery','proposal','negotiation'];
+function run(){
+  const st=+$('stg').value,c=i=>$('c'+i).checked,cd=document.querySelector('input[name=cd]:checked').value,d=Math.max(0,parseInt($('dis').value,10)||0);
+  const R=[];const add=(ok,h,p,na)=>R.push([na?'skip':ok?'ok':'no',h,p]);
+  add(c(1),'contact',c(1)?'attached.':'no contact. emails and calls can\'t sync to a deal with nobody on it.');
+  add(c(2),'company',c(2)?'attached.':'no company. the deal can\'t inherit an owner or a territory.');
+  add(c(3),'owner',c(3)?'owned.':'nobody owns this.');
+  add(c(4),'acquisition channel',c(4)?'filled in.':'blank. this deal shows up as “(no value)” on every source report.');
+  add(c(5),'amount',st===0?'not required yet. the first call hasn\'t happened.':c(5)?'filled in.':'blank. required once the deal is past pre-qualified.',st===0);
+  add(c(6),'activity logged',st===0?'not required yet.':c(6)?'logged.':'nothing logged. either nothing happened or the contact isn\'t attached.',st===0);
+  add(c(7),'next activity',c(7)?'scheduled.':'nothing scheduled. this is how deals go quiet.');
+  add(cd==='f','close date',cd==='f'?'in the future.':cd==='p'?'in the past. move it or close the deal.':'blank.');
+  const bad=R.filter(r=>r[0]==='no');
+  $('n').textContent=bad.length;
+  $('vd').textContent=bad.length?'not clean':'clean';$('vd').className='verdict '+(bad.length?'v-d':'v-q');
+  let html=R.map(([cl,h,p])=>`<li class="${cl}"><span class="dot" aria-hidden="true">${cl==='ok'?'✓':cl==='no'?'✕':'–'}</span><div><h3>${h}</h3><p>${esc(p)}</p></div></li>`).join('');
+  if(d>60)html+=`<li class="skip"><span class="dot" aria-hidden="true">i</span><div><h3>${d} days in stage</h3><p>a note, not a failure. slow deals aren't dirty deals. an AE taught me that one.</p></div></li>`;
+  $('steps').innerHTML=html;
+  const s=$('slack');
+  s.innerHTML=bad.length?`<strong>5:00 pm · DM to the deal owner</strong>Deal Hygiene. Please fix what's below.<br>Sample Co · ${NAMES[st]} · ${bad.map(b=>esc(b[1])).join(', ')}`:`<strong>5:00 pm</strong>no message. clean deals don't get pinged.`;
+}
+$('f').addEventListener('input',run);run();
+}
+</script>
+</body>
+</html>

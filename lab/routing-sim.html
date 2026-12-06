@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>Lead routing simulator | Andrea Braly</title>
+<meta name="description" content="Change a sample lead and watch a routing ladder decide who owns it, and why.">
+<link rel="canonical" href="https://andreabraly.github.io/portfolio/lab/routing-sim.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andreabraly.github.io/portfolio/lab/routing-sim.html">
+<meta property="og:title" content="Lead routing simulator | Andrea Braly">
+<meta property="og:description" content="Change a sample lead and watch a routing ladder decide who owns it, and why.">
+<meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<a class="skiplink" href="#main">skip to content</a>
+<nav class="nav" aria-label="primary"><div class="wrap">
+  <a class="wordmark" href="../" aria-label="andrea braly, home">ab<span>.</span></a>
+  <div class="navr">
+    <div class="links"><a href="../#work">work</a><a href="../#lab">lab</a><a class="hide-sm" href="../#teardowns">teardowns</a><a class="hide-sm" href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
+    </button>
+  </div>
+</div></nav>
+<main id="main">
+<header class="hero band"><div class="wrap wide">
+  <p class="eyebrow">lab · live demo</p>
+  <h1>lead routing simulator</h1>
+  <p class="lede">change the sample lead and watch the ladder decide who owns it. same shape as the <a href="../teardown/routing-workflows.html">routing workflows</a> I run in production.</p>
+</div></header>
+<section class="band"><div class="wrap wide">
+<div class="demo">
+<form class="panel" id="f" onsubmit="return false">
+<h2>incoming lead</h2>
+<div class="field"><label for="src">how it came in</label><select id="src"><option value="form">form fill</option><option value="meet">booked meeting</option><option value="visit">website visit</option><option value="list">list import</option></select></div>
+<div class="field"><label for="intent">what they asked for</label><select id="intent"><option value="sales">talk to sales</option><option value="partner">partnerships</option><option value="careers">careers</option><option value="other">something else</option></select><p class="hint" id="ih"></p></div>
+<div class="field"><label for="metro">where they are</label><select id="metro"><option>Austin</option><option>Denver</option><option>Los Angeles</option><option>San Diego</option><option>Chicago</option><option value="">unknown (no location data)</option></select></div>
+<fieldset><legend>what the CRM already knows</legend>
+<label class="opt"><input type="checkbox" id="own"> the company already has an owner</label>
+<label class="opt"><input type="checkbox" id="deal"> the company has an open deal</label>
+</fieldset>
+</form>
+<div class="panel" aria-live="polite">
+<div class="score"><div><div class="mute" style="font-size:14px">owner</div><b id="who" class="sm"></b></div><span class="verdict" id="vd"></span></div>
+<ol class="steps" id="steps"></ol>
+<div class="slack" id="slack"></div>
+</div>
+</div>
+<p class="disclaim">a working illustration. the names, rules and thresholds are made up for the demo and are not any employer's real logic or data. nothing is sent anywhere.</p>
+</div></section>
+<section class="band"><div class="wrap wide"><h2>keep going</h2><div class="next"><a href="../teardown/routing-workflows.html">teardown: routing workflows</a><a href="lifecycle-map.html">demo: lifecycle map</a><a href="../#lab">all demos</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap mono"><span>andrea braly · GTM engineering · Dallas, TX</span><a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stepsHtml=a=>a.map(([c,h,p])=>`<li class="${c}"><span class="dot" aria-hidden="true">${c==='ok'?'✓':c==='no'?'✕':'–'}</span><div><h3>${esc(h)} <span class="mute" style="font-weight:400;font-size:14px">· ${c==='ok'?'matched':c==='no'?'stopped':'skipped'}</span></h3><p>${esc(p)}</p></div></li>`).join('');
+const COVER={'Austin':'austin','Denver':'denver','Los Angeles':'la','San Diego':'san diego'};
+function run(){
+  const src=$('src').value,active=src==='form'||src==='meet';
+  const intent=active?$('intent').value:'sales';
+  $('intent').disabled=!active;$('ih').textContent=active?'':'only forms and bookings carry an intent.';
+  const metro=$('metro').value,own=$('own').checked,deal=$('deal').checked;
+  const role=active?'account exec':'growth rep';
+  let who=null,v=['routed','v-q'],s=[],done=false;
+  const stop=(w,c)=>{who=w;done=true;if(c)v=c};
+  // 1 intent
+  if(intent==='partner'){s.push(['ok','form intent','partnerships goes to the partnerships lead. never to a rep.']);stop('partnerships lead')}
+  else if(intent==='careers'){s.push(['ok','form intent','careers goes to the people team. no sales owner.']);stop('people team',['not a lead','v-n'])}
+  else if(intent==='other'){s.push(['ok','form intent','“something else” goes to the ops inbox to be sorted by a human.']);stop('ops inbox',['needs a human','v-n'])}
+  else s.push(['skip','form intent',active?'sales intent. keep going.':'no form, no intent. keep going.']);
+  // 2 open deal
+  if(!done&&deal){s.push(['ok','open deal','someone is already working this account. it goes to them, flagged.']);stop('deal owner')}
+  else s.push(['skip','open deal',done?'not checked.':'no open deal.']);
+  // 3 company owner
+  if(!done&&own){s.push(['ok','company owner','the contact inherits the company owner.']);stop('company owner')}
+  else s.push(['skip','company owner',done?'not checked.':'company has no owner yet.']);
+  // 4 territory
+  if(!done&&COVER[metro]){s.push(['ok','territory',`${metro} is a covered market. ${active?'active inbound goes to the account exec':'passive signals go to the growth rep'}.`]);stop(`${role} · ${COVER[metro]}`)}
+  else s.push(['skip','territory',done?'not checked.':metro?`${metro} is outside covered markets.`:'no location on the record.']);
+  // 5 round robin / unowned
+  if(!done){
+    if(!metro){s.push(['no','fallback','no location means no territory. usually an enrichment gap. stays unowned and ops gets an alert.']);stop('unowned',['unowned + alert','v-d'])}
+    else if(active){s.push(['ok','fallback','a real hand-raiser outside the map. round robin across account execs.']);stop('round robin · account execs')}
+    else{s.push(['no','fallback','passive signal, no coverage. stays unowned on purpose. a wrong owner is worse than none.']);stop('unowned',['unowned + alert','v-d'])}
+  }else s.push(['skip','fallback','not needed.']);
+  $('who').textContent=who;$('vd').textContent=v[0];$('vd').className='verdict '+v[1];
+  $('steps').innerHTML=stepsHtml(s);
+  $('slack').innerHTML=`<strong>what gets written</strong>contact owner: ${esc(who==='unowned'?'left blank':who)}.<br>company owner: not touched. only the territory workflow writes that field.`;
+}
+$('f').addEventListener('change',run);run();
+}
+</script>
+</body>
+</html>

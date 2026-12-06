@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>Teardown: intent signals bot | Andrea Braly</title>
+<meta name="description" content="How a website visit becomes a Slack card with an owner: identity, enrichment, a scoring gate, tiers and the bugs that shaped it.">
+<link rel="canonical" href="https://andreabraly.github.io/portfolio/teardown/intent-bot.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://andreabraly.github.io/portfolio/teardown/intent-bot.html">
+<meta property="og:title" content="Teardown: intent signals bot | Andrea Braly">
+<meta property="og:description" content="How a website visit becomes a Slack card with an owner: identity, enrichment, a scoring gate, tiers and the bugs that shaped it.">
+<meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<a class="skiplink" href="#main">skip to content</a>
+<nav class="nav" aria-label="primary"><div class="wrap">
+  <a class="wordmark" href="../" aria-label="andrea braly, home">ab<span>.</span></a>
+  <div class="navr">
+    <div class="links"><a href="../#work">work</a><a href="../#lab">lab</a><a class="hide-sm" href="../#teardowns">teardowns</a><a class="hide-sm" href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
+    </button>
+  </div>
+</div></nav>
+<main id="main">
+<header class="hero band"><div class="wrap">
+  <p class="eyebrow">teardown · RB2B · Clay · HubSpot · Slack</p>
+  <h1>teardown: the intent signals bot</h1>
+  <p class="lede">version one posted every identified visitor into a channel. nobody acted on it. this is the current one, and most of what's in it exists because something broke.</p>
+  
+</div></header>
+<section class="band"><div class="wrap"><h2>the pipeline</h2><ol class="flow"><li><h3>identity</h3><p>a visitor-identification tool fires a webhook with a person or a company. personal-email and no-company visitors are dropped here and logged to a sheet.</p></li><li><h3>enrich</h3><p>Clay fills headcount, HQ, industry and whether the company has the leadership seat I care about. skip it if the record was enriched in the last 30 days. never overwrite a value with a blank.</p></li><li><h3>gate</h3><p>drop rules, then a company check, then “is this person a buyer or do I need to find one,” then conflicts: customer, partner, competitor, open deal.</p></li><li><h3>score</h3><p>fit 50, persona 30, signal 20. evidence for each part gets written down so a rep can see WHY.</p></li><li><h3>write</h3><p>contact owner is set. company owner is never touched here. one workflow owns that field and this isn't it.</p></li><li><h3>post</h3><p>one bot, one card format, tiered by score.</p></li></ol><p class="san">sanitized: company, people, channel names, IDs and exact thresholds are changed or removed. the shape is real.</p></div></section>
+<section class="band"><div class="wrap"><h2>the tiers</h2><table class="spec"><tr><th>tier</th><th>what happens</th></tr><tr><td>A</td><td>full card to the leadership-visible channel and the rep channel, owner tagged</td></tr><tr><td>B</td><td>full card to the rep channel, owner tagged, one business day to act</td></tr><tr><td>low fit</td><td>one line, prefixed “low ICP fit, posting for visibility.” reps can claim it</td></tr><tr><td>dropped</td><td>logged to a sheet. I get a daily count</td></tr><tr><td>open deal</td><td>card goes to the deal owner with OPEN DEAL at the top</td></tr></table><p>no territory owner? round robin. reactions close the loop: 👀 working, ✅ done, ❌ pass with a reason. miss the SLA and the bot nudges in the thread.</p></div></section>
+<section class="band"><div class="wrap"><h2>the card</h2><div class="code"><pre>🟡 WEBSITE VISIT · Sample Robotics · Austin, TX · 140 ppl · Tier B
+Who: Jordan Lee, VP Operations · linkedin.com/in/…
+Viewed: /pricing, /compliance (2 visits this week)
+Company: robotics · series B · leadership seat: empty
+Owner: @territory-rep
+Know anyone at Sample Robotics? 👇</pre></div><p class="mute">every line answers a question a rep asked me. “who was it?” was the first one, and v1 couldn't answer it.</p></div></section>
+<section class="band"><div class="wrap"><h2>what broke, and what it changed</h2><ul class="tidy"><li><strong>company-only cards.</strong> “someone from X visited” isn't actionable. person-level identity went in first.</li><li><strong>a feed with no owner.</strong> a channel post is addressed to nobody. every card now names one person.</li><li><strong>label vs internal value.</strong> the enrichment step wrote “Champion” to a field that only accepts CHAMPION. the whole run failed quietly. there's a normalizer in front of every enum write now.</li><li><strong>blank cards.</strong> a booking with no company attached posted a card full of empty slots. those are held and sent to me to fix first.</li><li><strong>waiting on enrichment.</strong> a HubSpot delay can't watch a property on an associated record. so it's a fixed 3-minute wait. enrichment lands in about 20 seconds.</li><li><strong>reps scroll past channels.</strong> the card lives in the channel. the owner also gets a one-line DM pointing at it.</li></ul></div></section>
+<section class="band"><div class="wrap"><h2>keep going</h2><div class="next"><a href="../work/intent-signals.html">the case study</a><a href="../lab/icp-demo.html">demo: the scoring gate</a><a href="../#teardowns">all teardowns</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap mono"><span>andrea braly · GTM engineering · Dallas, TX</span><a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a></div></footer>
+</body>
+</html>

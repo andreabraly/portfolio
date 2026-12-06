@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>Lifecycle stage map | Andrea Braly</title>
+<meta name="description" content="A clickable map of a lead moving from first touch to closed, by channel: who owns each stage, what fires and where it breaks.">
+<link rel="canonical" href="https://andreabraly.github.io/portfolio/lab/lifecycle-map.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andreabraly.github.io/portfolio/lab/lifecycle-map.html">
+<meta property="og:title" content="Lifecycle stage map | Andrea Braly">
+<meta property="og:description" content="A clickable map of a lead moving from first touch to closed, by channel: who owns each stage, what fires and where it breaks.">
+<meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<a class="skiplink" href="#main">skip to content</a>
+<nav class="nav" aria-label="primary"><div class="wrap">
+  <a class="wordmark" href="../" aria-label="andrea braly, home">ab<span>.</span></a>
+  <div class="navr">
+    <div class="links"><a href="../#work">work</a><a href="../#lab">lab</a><a class="hide-sm" href="../#teardowns">teardowns</a><a class="hide-sm" href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
+    </button>
+  </div>
+</div></nav>
+<main id="main">
+<header class="hero band"><div class="wrap wide">
+  <p class="eyebrow">lab · live demo</p>
+  <h1>lifecycle stage map</h1>
+  <p class="lede">pick how a lead shows up, then click through the stages. each one has an owner, an entry rule and a place it usually breaks.</p>
+</div></header>
+<section class="band"><div class="wrap wide">
+<div class="demo">
+<form class="panel" id="f" onsubmit="return false">
+<h2>how the lead shows up</h2>
+<div class="field"><label for="ch">channel</label><select id="ch"><option value="form">inbound form fill</option><option value="meet">booked meeting</option><option value="visit">website visit</option><option value="list">outbound list</option><option value="event">event</option><option value="ref">referral</option></select></div>
+<p class="hint" id="chn"></p>
+<h2 style="margin-top:22px">stages</h2>
+<div class="stages" id="stages" role="tablist" aria-label="lifecycle stages"></div>
+</form>
+<div class="panel" aria-live="polite">
+<div class="score"><div><div class="mute" style="font-size:14px">stage</div><b id="sn" class="sm"></b></div><span class="verdict v-q" id="so"></span></div>
+<dl class="kv" id="kv"></dl>
+</div>
+</div>
+<p class="disclaim">a working illustration. the names, rules and thresholds are made up for the demo and are not any employer's real logic or data. nothing is sent anywhere.</p>
+</div></section>
+<section class="band"><div class="wrap wide"><h2>keep going</h2><div class="next"><a href="routing-sim.html">demo: routing simulator</a><a href="../work/prequal-stage.html">case study: pre-qualified stage</a><a href="../#lab">all demos</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap mono"><span>andrea braly · GTM engineering · Dallas, TX</span><a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stepsHtml=a=>a.map(([c,h,p])=>`<li class="${c}"><span class="dot" aria-hidden="true">${c==='ok'?'✓':c==='no'?'✕':'–'}</span><div><h3>${esc(h)} <span class="mute" style="font-weight:400;font-size:14px">· ${c==='ok'?'matched':c==='no'?'stopped':'skipped'}</span></h3><p>${esc(p)}</p></div></li>`).join('');
+const ST=[
+ {k:'prospect',n:'prospect',o:'marketing',in:'a record exists and fits the basic profile.',fire:'owner assigned by the routing ladder. attribution stamped once and never overwritten.',out:'it gets marketing-sourced and clears the fit gate.',brk:'blank headcount. the fit gate can\'t score what it can\'t see, so good leads sit here.'},
+ {k:'mql',n:'MQL',o:'marketing',in:'marketing-sourced and inside the fit gate.',fire:'lands on a rep\'s list with a reason to call.',out:'a rep attempts contact.',brk:'nobody agrees what “marketing-sourced” means. write it down first.'},
+ {k:'sal',n:'SAL',o:'growth rep',in:'a rep has attempted contact. an attempt counts, not only a connect.',fire:'status moves to attempted. the clock starts.',out:'a first call gets booked.',brk:'reps work the lead in another tool and the status never moves.'},
+ {k:'preq',n:'pre-qualified',o:'whoever booked',in:'a first call is booked and nobody has vetted it yet.',fire:'deal created at 1%. card posted in Slack.',out:'call held and qualified → discovery. otherwise closed with a reason.',brk:'no-shows. rebook once, then close.'},
+ {k:'disc',n:'discovery',o:'account exec',in:'qualified on the first call, next call on the calendar.',fire:'territory account exec takes the deal. win rate starts counting HERE.',out:'scope is understood and a proposal is worth writing.',brk:'deals with no contact attached. activity doesn\'t sync without one.'},
+ {k:'prop',n:'proposal',o:'account exec',in:'a proposal exists.',fire:'amount becomes required.',out:'signed, or lost with a reason.',brk:'close dates in the past that nobody updates.'},
+ {k:'won',n:'closed won',o:'account exec → delivery',in:'signed.',fire:'company becomes a customer and goes on the suppression list so prospecting stops.',out:'expansion is a new deal.',brk:'the company stays a “prospect” and shows up on next month\'s outbound list.'},
+ {k:'lost',n:'closed lost',o:'marketing',in:'lost, disqualified, no response or timed out.',fire:'reason required. owner gets a task if it timed out.',out:'a trigger fires later and it gets recycled as a NEW deal.',brk:'reopening old deals. it wrecks every time-in-stage number you have.'}
+];
+const CH={
+ form:['prospect','a form fill is active inbound. it goes to an account exec, and a high-intent form can open a deal on the spot.',['prospect','mql','sal','preq','disc','prop','won','lost']],
+ meet:['preq','a booking skips the queue. the deal is created the moment the meeting is.',['prospect','preq','disc','prop','won','lost']],
+ visit:['prospect','a visit is passive. it goes to a growth rep whose only job is to get a reply.',['prospect','mql','sal','preq','disc','prop','won','lost']],
+ list:['mql','list contacts are loaded already vetted, so they start as MQLs. outbound motion, marketing-sourced.',['mql','sal','preq','disc','prop','won','lost']],
+ event:['prospect','event scans are loaded with an owner and a follow-up task. the task is the point.',['prospect','mql','sal','preq','disc','prop','won','lost']],
+ ref:['preq','a warm intro usually arrives with a call attached. account exec keeps it from the start.',['preq','disc','prop','won','lost']]
+};
+let cur='prospect';
+function draw(){
+  const [start,note,path]=CH[$('ch').value];
+  $('chn').textContent=note;
+  $('stages').innerHTML=ST.map(s=>`<button type="button" role="tab" data-k="${s.k}" aria-selected="${s.k===cur}" class="stage${path.includes(s.k)?'':' off'}${s.k===start?' start':''}">${esc(s.n)}</button>`).join('');
+  const s=ST.find(x=>x.k===cur);
+  $('sn').textContent=s.n;$('so').textContent='owner: '+s.o;
+  $('kv').innerHTML=[['enters when',s.in],['what fires',s.fire],['leaves when',s.out],['where it breaks',s.brk]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')+(path.includes(cur)?'':'<dt>this channel</dt><dd>skips this stage.</dd>');
+}
+$('stages').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;draw();const n=$('stages').querySelector(`[data-k="${cur}"]`);if(n)n.focus()}});
+$('ch').addEventListener('change',()=>{cur=CH[$('ch').value][0];draw()});
+draw();
+}
+</script>
+</body>
+</html>
