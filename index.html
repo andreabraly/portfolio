@@ -40,6 +40,8 @@ section{padding-block:clamp(72px,10vw,148px)}
 .hero-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px 32px;margin-top:clamp(28px,4vw,48px)}
 .hero-meta p{margin:0;font-size:clamp(16px,1.4vw,19px);color:rgba(255,255,255,.86)}
 .hero-meta p strong{color:#fff;font-weight:500}
+.hero-copy{display:flex;flex-direction:column;gap:10px;max-width:60ch}
+.hero-meta .plain-hero{font:500 clamp(18px,1.7vw,23px)/1.35 var(--display);letter-spacing:-.015em;color:#fff}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .slab .btn{background:#fff;border-color:#fff;color:var(--cob)}
 .slab .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -108,6 +110,8 @@ section{padding-block:clamp(72px,10vw,148px)}
 .metric .k{font-size:14px;color:var(--tmute)}
 .tile h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.03em}
 .tile p{margin:0;color:var(--tmute);font-size:15px;max-width:54ch}
+.plain{margin:0;padding:12px 14px;border-left:2px solid var(--hi);background:color-mix(in srgb,var(--fg) 6%,transparent);font-size:15px;line-height:1.5;color:var(--fg)}
+.plain .mono{display:block;color:var(--tmute);margin-bottom:3px}
 .tbody{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--rule)}
 .more{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px;color:var(--hi);text-decoration:none;align-self:flex-start}
 .more.main::after{content:"";position:absolute;inset:0;border-radius:6px}
@@ -323,7 +327,10 @@ section{padding-block:clamp(72px,10vw,148px)}
     <div class="slab-top mono"><span>andrea braly</span><span>GTM engineering · Dallas, TX</span></div>
     <h1>i build the GTM systems that turn <em>signals</em> into pipeline, and pipeline into <em>revenue.</em></h1>
     <div class="hero-meta">
-      <p><strong>GTM engineer</strong> · HubSpot super admin · Dallas, TX</p>
+      <div class="hero-copy">
+        <p class="plain-hero">in plain terms: I build the systems that get the right sales rep to the right customer at the right time, and show leadership what's actually working.</p>
+        <p><strong>GTM engineer</strong> · HubSpot super admin · Dallas, TX</p>
+      </div>
       <div class="ctas">
         <a class="btn" href="#work">see the work <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
         <a class="btn line" href="resume.pdf">résumé (PDF) <svg class="arr ne" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
@@ -402,6 +409,7 @@ section{padding-block:clamp(72px,10vw,148px)}
         <div class="lead-copy">
           <div class="metric"><b>96% → 38%</b><span class="k">new companies with no owner</span></div>
           <h3>rebuilt the CRM</h3>
+          <p class="plain"><span class="mono">in plain terms</span>the company's sales database had no one responsible for almost every new account. now most have an owner, and 17.8× more leads reach sales ready to work.</p>
           <p>fixed dead routing, lifecycle and attribution in an inherited HubSpot portal.</p>
           <div class="links2">
             <a class="more main" href="work/crm-rebuild.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
@@ -409,7 +417,7 @@ section{padding-block:clamp(72px,10vw,148px)}
           </div>
         </div>
         <ul class="parts">
-          <li><span class="tag mono">a</span><strong>ownership and routing</strong><b>96% → 38%</b><span class="d">new companies with no owner</span></li>
+          <li><span class="tag mono">a</span><strong>ownership and routing</strong><b>96% → 38%</b><span class="d">new companies with no owner. records land with a rep instead of a queue nobody watches.</span></li>
           <li><span class="tag mono">b</span><strong>a lifecycle sales trusts</strong><b>17.8×</b><span class="d">sales-accepted leads, 79 → 1,409. qualified leads land with a rep, accepted and owned.</span></li>
           <li><span class="tag mono">c</span><strong>pre-qualified deal stage</strong><b>87%</b><span class="d">of new deals now start before the first call. booked meetings and no-shows became visible deals. live in a day.</span></li>
         </ul>
@@ -452,9 +460,10 @@ section{padding-block:clamp(72px,10vw,148px)}
         <figcaption class="mono">fig. 3: the build, top to bottom (schematic)</figcaption>
       </figure>
       <div class="tbody">
-        <div class="metric"><b>27%</b><span class="k">duplicate company rows found merging the list pulls</span></div>
+        <div class="metric"><b>18 → 1</b><span class="k">prospect list sources merged into one master</span></div>
         <h3>territory prospecting engine</h3>
-        <p>a Clay build keyed on a buying signal, drops of 30 accounts per rep.</p>
+        <p class="plain"><span class="mono">in plain terms</span>reps stopped building their own call lists. every two weeks each one gets 30 ranked accounts, with a reason to call on each.</p>
+        <p>a Clay build keyed on a buying signal, drops of 30 accounts per rep. 27% of rows were duplicates on the first merge.</p>
         <a class="more main" href="work/territory-engine.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
       </div>
     </article>
@@ -479,8 +488,9 @@ section{padding-block:clamp(72px,10vw,148px)}
         <figcaption class="mono">fig. 4: how a visit becomes an alert</figcaption>
       </figure>
       <div class="tbody">
-        <div class="metric"><b>201</b><span class="k">ICP visitors surfaced to reps</span></div>
+        <div class="metric"><b>201</b><span class="k">in-market target accounts surfaced to reps, each already owned in the CRM</span></div>
         <h3>intent signals in Slack</h3>
+        <p class="plain"><span class="mono">in plain terms</span>when a company we want to sell to visits the website, the right rep hears about it in Slack, so they can reach out first.</p>
         <p>a bot that flags in-market ICP accounts so sales reaches out first.</p>
         <a class="more main" href="work/intent-signals.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
       </div>
@@ -504,8 +514,9 @@ section{padding-block:clamp(72px,10vw,148px)}
         <figcaption class="mono">fig. 5: four tools around every rep (schematic)</figcaption>
       </figure>
       <div class="tbody">
-        <div class="metric"><b>4 tools</b><span class="k">live for every rep on day one</span></div>
+        <div class="metric"><b>day 1</b><span class="k">every rep live with all four tools</span></div>
         <h3>AI layer for sales</h3>
+        <p class="plain"><span class="mono">in plain terms</span>every rep got an AI assistant that knows how the company sells, and can make on-brand sales material without waiting on marketing.</p>
         <p>Claude Team, a sales-skills plugin, a company-brain repo and a design system for collateral.</p>
         <a class="more main" href="work/ai-layer.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
       </div>
@@ -571,25 +582,25 @@ section{padding-block:clamp(72px,10vw,148px)}
 <section class="stack" id="stack"><div class="wrap">
   <div class="shead"><h2>the stack i run</h2><span class="mono">17 tools · 4 jobs</span></div>
   <div class="cats">
-    <div class="cat"><h3><span>crm &amp; data</span><span>04</span></h3><ul class="logos">
+    <div class="cat"><h3><span>crm &amp; data · customer records</span><span>04</span></h3><ul class="logos">
       <li class="logo"><span class="glyph" aria-hidden="true">Hs<img src="assets/logos/hubspot.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>HubSpot</span><i>super admin</i></div></li>
       <li class="logo"><span class="glyph" aria-hidden="true">Cl<img src="assets/logos/clay.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Clay</span></div></li>
       <li class="logo"><span class="glyph" aria-hidden="true">Mo<img src="assets/logos/moltsets.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Moltsets</span></div></li>
       <li class="logo"><span class="glyph" aria-hidden="true">Su<img src="assets/logos/surfe.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Surfe</span></div></li>
     </ul></div>
-    <div class="cat"><h3><span>signals &amp; analytics</span><span>04</span></h3><ul class="logos">
+    <div class="cat"><h3><span>signals · who is interested</span><span>04</span></h3><ul class="logos">
       <li class="logo"><span class="glyph" aria-hidden="true">Rb<img src="assets/logos/rb2b.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>RB2B</span></div></li>
       <li class="logo"><span class="glyph" aria-hidden="true">Li<img src="assets/logos/lisn.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>LISN</span></div></li>
       <li class="logo"><span class="glyph" aria-hidden="true">G4<img src="assets/logos/google-analytics.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>GA4</span></div></li>
       <li class="logo"><span class="glyph" aria-hidden="true">Tm<img src="assets/logos/google-tag-manager.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Google Tag Manager</span></div></li>
     </ul></div>
-    <div class="cat"><h3><span>outbound &amp; automation</span><span>04</span></h3><ul class="logos">
+    <div class="cat"><h3><span>outbound · reaching out at scale</span><span>04</span></h3><ul class="logos">
       <li class="logo"><span class="glyph" aria-hidden="true">Ft<img src="assets/logos/first-touch.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>First Touch</span><i>LinkedIn automation</i></div></li>
       <li class="logo"><span class="glyph" aria-hidden="true">Pb<img src="assets/logos/phantombuster.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>PhantomBuster</span></div></li>
       <li class="logo"><span class="glyph" aria-hidden="true">Fc<img src="assets/logos/firecrawl.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Firecrawl</span></div></li>
       <li class="logo"><span class="glyph" aria-hidden="true">Sb<img src="assets/logos/slack.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Slack bots</span></div></li>
     </ul></div>
-    <div class="cat"><h3><span>ai, code &amp; capture</span><span>05</span></h3><ul class="logos">
+    <div class="cat"><h3><span>ai &amp; code · building it</span><span>05</span></h3><ul class="logos">
       <li class="logo"><span class="glyph" aria-hidden="true">Cd<img src="assets/logos/claude.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Claude</span></div></li>
       <li class="logo"><span class="glyph" aria-hidden="true">Gh<img src="assets/logos/github.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>GitHub</span></div></li>
       <li class="logo"><span class="glyph" aria-hidden="true">Py<img src="assets/logos/python.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Python</span></div></li>
@@ -614,9 +625,8 @@ section{padding-block:clamp(72px,10vw,148px)}
     <ol class="timeline">
       <li class="tl"><span class="when mono">Jun 2026 – now</span><span class="pt" aria-hidden="true"></span><div><h3>AI-native security startup</h3><p>RevOps & GTM systems lead: CRM architecture, quote-to-cash, demand.</p></div></li>
       <li class="tl"><span class="when mono">Aug 2025 – May 2026</span><span class="pt" aria-hidden="true"></span><div><h3>Runway Financial</h3><p>founding SDR. $1M+ qualified pipeline from zero in 6 months.</p></div></li>
-      <li class="tl"><span class="when mono">Feb 2025 – Aug 2025</span><span class="pt" aria-hidden="true"></span><div><h3>HubSpot</h3><p>corporate BDR. learned the CRM as a daily user.</p></div></li>
+      <li class="tl"><span class="when mono">Feb 2025 – Aug 2025</span><span class="pt" aria-hidden="true"></span><div><h3>HubSpot</h3><p>corporate BDR. prospected for HubSpot, inside HubSpot, every day.</p></div></li>
       <li class="tl"><span class="when mono">Aug 2020 – Feb 2025</span><span class="pt" aria-hidden="true"></span><div><h3>Manhattan Project Beer Co.</h3><p>territory sales, 300+ Texas accounts, 35%+ sales growth.</p></div></li>
-      <li class="tl"><span class="when mono">earlier</span><span class="pt" aria-hidden="true"></span><div><h3>Gartner</h3><p>intern.</p></div></li>
     </ol>
     <div class="edu"><span class="when mono">2024</span><div><h3>UT Arlington</h3><p>BBA, management & marketing. minor in professional sales.</p></div></div>
   </div>
