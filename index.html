@@ -212,10 +212,11 @@ section{padding-block:clamp(72px,10vw,148px)}
 .logo:hover{border-color:var(--line-2)}
 .glyph{position:relative;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line-2);border-radius:3px;font:600 15px var(--display);letter-spacing:-.03em;color:var(--ink);background:var(--bg);overflow:hidden}
 /* official logo files, if added to assets/logos/, replace the two-letter mark and render in one ink colour */
-.glyph img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:contain;background:var(--bg);filter:grayscale(1) brightness(0) opacity(.86)}
+.glyph img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);object-fit:contain;filter:grayscale(1) brightness(0) opacity(.86)}
+.logo .glyph.has-logo{color:transparent}
 :root[data-theme=dark] .glyph img{filter:grayscale(1) brightness(0) invert(1) opacity(.86)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .glyph img{filter:grayscale(1) brightness(0) invert(1) opacity(.86)}}
-.logo span{display:block;font-weight:500;font-size:14.5px;line-height:1.25}
+.logo div>span{display:block;font-weight:500;font-size:14.5px;line-height:1.25}
 .logo i{display:block;font-style:normal;font-size:12.5px;color:var(--mute);line-height:1.3}
 
 /* ---------- background ---------- */
@@ -583,29 +584,29 @@ section{padding-block:clamp(72px,10vw,148px)}
   <div class="shead"><h2>the stack i run</h2><span class="mono">17 tools · 4 jobs</span></div>
   <div class="cats">
     <div class="cat"><h3><span>crm &amp; data · customer records</span><span>04</span></h3><ul class="logos">
-      <li class="logo"><span class="glyph" aria-hidden="true">Hs<img src="assets/logos/hubspot.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>HubSpot</span><i>super admin</i></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Cl<img src="assets/logos/clay.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Clay</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Mo<img src="assets/logos/moltsets.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Moltsets</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Su<img src="assets/logos/surfe.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Surfe</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Hs<img src="assets/logos/hubspot.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>HubSpot</span><i>super admin</i></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Cl<img src="assets/logos/clay.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Clay</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Mo<img src="assets/logos/moltsets.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Moltsets</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Su<img src="assets/logos/surfe.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Surfe</span></div></li>
     </ul></div>
     <div class="cat"><h3><span>signals · who is interested</span><span>04</span></h3><ul class="logos">
-      <li class="logo"><span class="glyph" aria-hidden="true">Rb<img src="assets/logos/rb2b.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>RB2B</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Li<img src="assets/logos/lisn.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>LISN</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">G4<img src="assets/logos/google-analytics.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>GA4</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Tm<img src="assets/logos/google-tag-manager.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Google Tag Manager</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Rb<img src="assets/logos/rb2b.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>RB2B</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Li<img src="assets/logos/lisn.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>LISN</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">G4<img src="assets/logos/google-analytics.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>GA4</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Tm<img src="assets/logos/google-tag-manager.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Google Tag Manager</span></div></li>
     </ul></div>
     <div class="cat"><h3><span>outbound · reaching out at scale</span><span>04</span></h3><ul class="logos">
-      <li class="logo"><span class="glyph" aria-hidden="true">Ft<img src="assets/logos/first-touch.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>First Touch</span><i>LinkedIn automation</i></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Pb<img src="assets/logos/phantombuster.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>PhantomBuster</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Fc<img src="assets/logos/firecrawl.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Firecrawl</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Sb<img src="assets/logos/slack.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Slack bots</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Ft<img src="assets/logos/first-touch.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>First Touch</span><i>LinkedIn automation</i></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Pb<img src="assets/logos/phantombuster.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>PhantomBuster</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Fc<img src="assets/logos/firecrawl.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Firecrawl</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Sb<img src="assets/logos/slack.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Slack bots</span></div></li>
     </ul></div>
     <div class="cat"><h3><span>ai &amp; code · building it</span><span>05</span></h3><ul class="logos">
-      <li class="logo"><span class="glyph" aria-hidden="true">Cd<img src="assets/logos/claude.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Claude</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Gh<img src="assets/logos/github.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>GitHub</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Py<img src="assets/logos/python.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Python</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Fa<img src="assets/logos/fathom.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Fathom</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Wf<img src="assets/logos/wispr-flow.svg" alt="" loading="lazy" onerror="this.remove()"></span><div><span>Wispr Flow</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Cd<img src="assets/logos/claude.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Claude</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Gh<img src="assets/logos/github.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>GitHub</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Py<img src="assets/logos/python.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Python</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Fa<img src="assets/logos/fathom.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Fathom</span></div></li>
+      <li class="logo"><span class="glyph" aria-hidden="true">Wf<img src="assets/logos/wispr-flow.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Wispr Flow</span></div></li>
     </ul></div>
   </div>
 </div></section>
@@ -615,7 +616,7 @@ section{padding-block:clamp(72px,10vw,148px)}
     <div class="frame">
       <span class="mark" aria-hidden="true">ab<span>.</span></span>
       <!-- optional headshot: add headshot.jpg next to index.html and it replaces the monogram -->
-      <img src="headshot.jpg" alt="Andrea Braly" width="800" height="1000" loading="lazy" onerror="this.remove()">
+      <img src="headshot.jpg" alt="Andrea Braly" width="800" height="1000" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()">
     </div>
     <figcaption class="mono"><span>andrea braly</span><span>Dallas, TX</span></figcaption>
   </figure>
