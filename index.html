@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="site.css">
 <style>
 /* homepage only — tokens, nav, footer, buttons, figures and arrows live in site.css */
-section{padding-block:clamp(72px,10vw,148px)}
+section{padding-block:clamp(84px,11vw,164px)}
 .shead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 32px;margin-bottom:clamp(28px,4vw,52px)}
 .shead h2{font-size:clamp(42px,6.6vw,96px);letter-spacing:-.05em;line-height:.9}
 .shead .mono{color:var(--mute);padding-bottom:.7em;text-align:right}
@@ -35,7 +35,7 @@ section{padding-block:clamp(72px,10vw,148px)}
 .slab{position:relative;background:var(--cob);color:#fff;border-radius:6px;padding:clamp(22px,3.4vw,48px);overflow:hidden;
   background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.2px);background-size:18px 18px;background-position:9px 9px}
 .slab-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;color:rgba(255,255,255,.82);padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.26)}
-.hero h1{font-size:clamp(46px,8.6vw,140px);font-weight:600;letter-spacing:-.055em;line-height:.88;max-width:14ch;margin:clamp(40px,7vw,104px) 0 0}
+.hero h1{font-size:clamp(44px,7.4vw,118px);font-weight:600;letter-spacing:-.055em;line-height:.9;max-width:13ch;margin:clamp(28px,4.4vw,64px) 0 0}
 .hero h1 em{font-style:normal;color:#C6D2FF}
 .hero-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px 32px;margin-top:clamp(28px,4vw,48px)}
 .hero-meta p{margin:0;font-size:clamp(16px,1.4vw,19px);color:rgba(255,255,255,.86)}
@@ -105,9 +105,6 @@ section{padding-block:clamp(72px,10vw,148px)}
   @keyframes march{to{stroke-dashoffset:-16}}
 }
 
-.metric{display:flex;flex-direction:column;gap:6px}
-.metric b{font:600 clamp(40px,4.6vw,64px)/.95 var(--display);letter-spacing:-.045em;color:var(--hi);white-space:nowrap}
-.metric .k{font-size:14px;color:var(--tmute)}
 .tile h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.03em}
 .tile p{margin:0;color:var(--tmute);font-size:15px;max-width:54ch}
 .plain{margin:0;padding:12px 14px;border-left:2px solid var(--hi);background:color-mix(in srgb,var(--fg) 6%,transparent);font-size:15px;line-height:1.5;color:var(--fg)}
@@ -254,6 +251,46 @@ section{padding-block:clamp(72px,10vw,148px)}
 .reach a span.mono{display:block;color:var(--mute);margin-bottom:4px}
 .reach a:hover{color:var(--acc)}
 
+
+/* review pass: methodology note, figure tags, outcomes, action buttons, CTA band */
+.method{margin:calc(clamp(28px,4vw,52px) * -.5) 0 clamp(26px,3vw,40px);color:var(--mute);max-width:78ch}
+.method span{border:1px solid var(--line-2);padding:0 5px;border-radius:2px}
+.ill .ftag{margin-top:10px;color:var(--tmute);font-size:11.5px;text-align:right}
+.outcomes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:1px solid var(--rule)}
+.outcomes .olabel{grid-column:1 / -1;color:var(--tmute);padding:10px 0 2px}
+.outcomes .o{display:flex;flex-direction:column;gap:6px;padding:10px 16px 12px 0}
+.outcomes b{font:600 clamp(30px,3vw,44px)/.95 var(--display);letter-spacing:-.045em;color:var(--hi);white-space:nowrap}
+.outcomes .o span{font-size:13.5px;line-height:1.35;color:var(--tmute)}
+.outcomes.one{grid-template-columns:minmax(0,1fr)}
+.outcomes.one .o span{max-width:34ch}
+.outcomes.one b{font-size:clamp(44px,4.8vw,68px)}
+.p1 .outcomes{grid-template-columns:minmax(0,1fr);align-content:start}
+.p1 .outcomes .o{gap:6px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.p1 .outcomes b{font-size:clamp(30px,3.2vw,46px)}
+.p2 .outcomes{grid-template-columns:minmax(0,1fr)}
+.p2 .outcomes .o{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:baseline;gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.p2 .outcomes b{font-size:clamp(26px,2.4vw,34px)}
+.more{min-height:40px;padding:0 14px;border:1px solid color-mix(in srgb,var(--hi) 45%,transparent);border-radius:3px;transition:background .2s,border-color .2s,color .2s}
+.more:hover,.tile:hover .more.main{border-color:var(--hi);background:color-mix(in srgb,var(--hi) 10%,transparent)}
+.tile.cob .more.main{background:#fff;border-color:#fff;color:var(--cob)}
+.tile.cob .more.main:hover{background:color-mix(in srgb,#fff 88%,var(--cob))}
+.cta-band .wrap{padding-block:0}
+.cta-band{margin-top:calc(clamp(84px,11vw,164px) * -.45)}
+.cta-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;padding:clamp(24px,3vw,36px) clamp(22px,3vw,40px);border-radius:6px;background:var(--night);color:var(--on-night)}
+.cta-q{margin:0;font:600 clamp(24px,2.8vw,38px)/1.1 var(--display);letter-spacing:-.035em;max-width:22ch}
+.cta-in .btn{background:var(--on-night);border-color:var(--on-night);color:var(--night)}
+.cta-in .btn:hover{background:var(--cob);border-color:var(--cob);color:#fff}
+.cta-in .btn.line{background:transparent;color:var(--on-night);border-color:color-mix(in srgb,var(--on-night) 45%,transparent)}
+.cta-in .btn.line:hover{border-color:var(--on-night);background:transparent;color:var(--on-night)}
+.cta-in a:focus-visible{outline-color:var(--on-night)}
+.cta-band+.lab{padding-top:clamp(84px,11vw,164px)}
+.td .hook{font:500 16px/1.35 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.c-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;margin:0 0 clamp(28px,4vw,48px)}
+.c-head h2{margin:0}
+.btn.big{min-height:56px;padding:0 24px;font-size:17px;background:var(--cob);border-color:var(--cob);color:#fff}
+.btn.big:hover{background:var(--ink);border-color:var(--ink)}
+.foot .flinks{display:flex;flex-wrap:wrap;gap:8px 20px}
+
 /* ---------- responsive ---------- */
 @media (max-width:1023px){
   .bento{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:
@@ -276,6 +313,7 @@ section{padding-block:clamp(72px,10vw,148px)}
 @media (max-width:767px){
   .bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"p1" "p2" "p3" "p4"}
   .p1 .tbody{display:flex}
+  .p1 .outcomes{width:100%}
   .hero-meta{grid-template-columns:minmax(0,1fr)}
   .shead{grid-template-columns:minmax(0,1fr)}
   .shead .mono{padding-bottom:0;text-align:left}
@@ -326,7 +364,7 @@ section{padding-block:clamp(72px,10vw,148px)}
 <header class="hero" id="top"><div class="wrap">
   <div class="slab">
     <div class="slab-top mono"><span>andrea braly</span><span>GTM engineering · Dallas, TX</span></div>
-    <h1>i build the GTM systems that turn <em>signals</em> into pipeline, and pipeline into <em>revenue.</em></h1>
+    <h1>i build the GTM systems that turn <em>signals</em> into <em>revenue.</em></h1>
     <div class="hero-meta">
       <div class="hero-copy">
         <p class="plain-hero">in plain terms: I build the systems that get the right sales rep to the right customer at the right time, and show leadership what's actually working.</p>
@@ -334,6 +372,7 @@ section{padding-block:clamp(72px,10vw,148px)}
       </div>
       <div class="ctas">
         <a class="btn" href="#work">see the work <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+        <a class="btn line" href="#contact">let's talk</a>
         <a class="btn line" href="resume.pdf">résumé (PDF) <svg class="arr ne" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
       </div>
     </div>
@@ -346,6 +385,7 @@ section{padding-block:clamp(72px,10vw,148px)}
 
 <section id="work"><div class="wrap">
   <div class="shead"><h2>recent work</h2><span class="mono">4 projects · P/01–P/04</span></div>
+  <p class="method mono">figures from the current HubSpot portal, September–December 2026. dollar amounts are left out on purpose. diagrams tagged <span>schematic</span> show how a system is shaped, not measured data.</p>
 
   <div class="bento">
 
@@ -404,24 +444,24 @@ section{padding-block:clamp(72px,10vw,148px)}
           <div class="cmp-row"><span class="mono">before</span><i style="--v:96%"></i><b>96%</b></div>
           <div class="cmp-row"><span class="mono">after</span><i style="--v:38%"></i><b>38%</b></div>
         </div>
-        <figcaption class="mono">fig. 2: one portal, three fixes. HubSpot, Sep–Dec 2026. bars and the 79 → 1,409 lines are to scale; the rest is schematic.</figcaption>
+        <figcaption class="ftag mono">fig. 2 · bars to scale · panels schematic</figcaption>
       </figure>
       <div class="tbody">
         <div class="lead-copy">
-          <div class="metric"><b>96% → 38%</b><span class="k">new companies with no owner</span></div>
           <h3>rebuilt the CRM</h3>
           <p class="plain"><span class="mono">in plain terms</span>the company's sales database had no one responsible for almost every new account. now most have an owner, and 17.8× more leads reach sales ready to work.</p>
-          <p>fixed dead routing, lifecycle and attribution in an inherited HubSpot portal.</p>
+          <p>rebuilt ownership, routing, lifecycle and attribution in an inherited HubSpot portal, so qualified leads land with a rep and booked meetings become visible deals.</p>
           <div class="links2">
             <a class="more main" href="work/crm-rebuild.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
             <a class="more" href="work/prequal-stage.html">the pre-qualified stage <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
           </div>
         </div>
-        <ul class="parts">
-          <li><span class="tag mono">a</span><strong>ownership and routing</strong><b>96% → 38%</b><span class="d">new companies with no owner. records land with a rep instead of a queue nobody watches.</span></li>
-          <li><span class="tag mono">b</span><strong>a lifecycle sales trusts</strong><b>17.8×</b><span class="d">sales-accepted leads, 79 → 1,409. qualified leads land with a rep, accepted and owned.</span></li>
-          <li><span class="tag mono">c</span><strong>pre-qualified deal stage</strong><b>87%</b><span class="d">of new deals now start before the first call. booked meetings and no-shows became visible deals. live in a day.</span></li>
-        </ul>
+        <div class="outcomes">
+          <span class="olabel mono">outcomes</span>
+          <div class="o"><b>96% → 38%</b><span>new companies with no owner</span></div>
+          <div class="o"><b>17.8×</b><span>sales-accepted leads, 79 → 1,409</span></div>
+          <div class="o"><b>87%</b><span>of new deals start before the first call</span></div>
+        </div>
       </div>
     </article>
 
@@ -458,13 +498,17 @@ section{padding-block:clamp(72px,10vw,148px)}
           <text x="36" y="304" font-size="12">drop: 30 per rep</text>
           <g id="drop"></g>
         </svg>
-        <figcaption class="mono">fig. 3: the build, top to bottom (schematic)</figcaption>
+        <figcaption class="ftag mono">fig. 3 · schematic</figcaption>
       </figure>
       <div class="tbody">
-        <div class="metric"><b>18 → 1</b><span class="k">prospect list sources merged into one master</span></div>
         <h3>territory prospecting engine</h3>
+        <div class="outcomes">
+          <span class="olabel mono">outcomes</span>
+          <div class="o"><b>18 → 1</b><span>prospect list sources merged into one master</span></div>
+          <div class="o"><b>1.8</b><span>verified contacts per account</span></div>
+          <div class="o"><b>64%</b><span>of dropped accounts inside the core headcount band</span></div>
+        </div>
         <p class="plain"><span class="mono">in plain terms</span>reps stopped building their own call lists. every two weeks each one gets 30 ranked accounts, with a reason to call on each.</p>
-        <p>a Clay build keyed on a buying signal, drops of 30 accounts per rep. 27% of rows were duplicates on the first merge.</p>
         <a class="more main" href="work/territory-engine.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
       </div>
     </article>
@@ -484,15 +528,18 @@ section{padding-block:clamp(72px,10vw,148px)}
           <text x="186" y="124" font-size="11" text-anchor="middle">geo</text>
           <text x="272" y="124" font-size="11" text-anchor="middle">HubSpot</text>
           <text x="380" y="124" font-size="11" text-anchor="end">Slack</text>
-          <text x="0" y="148" font-size="10" class="m">dot counts illustrative, not measured</text>
+          
         </svg>
-        <figcaption class="mono">fig. 4: how a visit becomes an alert</figcaption>
+        <figcaption class="ftag mono">fig. 4 · schematic</figcaption>
       </figure>
       <div class="tbody">
-        <div class="metric"><b>201</b><span class="k">in-market target accounts surfaced to reps, each already owned in the CRM</span></div>
         <h3>intent signals in Slack</h3>
+        <div class="outcomes one">
+          <span class="olabel mono">outcome</span>
+          <div class="o"><b>201</b><span>in-market target accounts surfaced to reps, each already owned in the CRM</span></div>
+        </div>
         <p class="plain"><span class="mono">in plain terms</span>when a company we want to sell to visits the website, the right rep hears about it in Slack, so they can reach out first.</p>
-        <p>a bot that flags in-market ICP accounts so sales reaches out first.</p>
+        <p>a bot that turns website visits into owner-tagged Slack alerts, so sales reaches out first.</p>
         <a class="more main" href="work/intent-signals.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
       </div>
     </article>
@@ -512,19 +559,30 @@ section{padding-block:clamp(72px,10vw,148px)}
           <text x="396" y="35" font-size="12">skills plugin</text>
           <text x="396" y="125" font-size="12">design system</text>
         </svg>
-        <figcaption class="mono">fig. 5: four tools around every rep (schematic)</figcaption>
+        <figcaption class="ftag mono">fig. 5 · schematic</figcaption>
       </figure>
       <div class="tbody">
-        <div class="metric"><b>day 1</b><span class="k">every rep live with all four tools</span></div>
         <h3>AI layer for sales</h3>
+        <div class="outcomes one">
+          <span class="olabel mono">outcome</span>
+          <div class="o"><b>day 1</b><span>every rep live with all four tools</span></div>
+        </div>
         <p class="plain"><span class="mono">in plain terms</span>every rep got an AI assistant that knows how the company sells, and can make on-brand sales material without waiting on marketing.</p>
         <p>Claude Team, a sales-skills plugin, a company-brain repo and a design system for collateral.</p>
         <a class="more main" href="work/ai-layer.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
       </div>
     </article>
   </div>
-  <p class="note mono">current-role figures come from HubSpot, September–December 2026. dollar figures are left out on purpose. figures marked schematic or illustrative show how a system works, not measured data.</p>
 </div></section>
+
+<aside class="cta-band" aria-label="get in touch"><div class="wrap"><div class="cta-in">
+  <p class="cta-q">want systems like these on your team?</p>
+  <div class="ctas">
+    <a class="btn" href="mailto:andreabraly@gmail.com">email me <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+    <a class="btn line" href="https://www.linkedin.com/in/andreabraly">LinkedIn</a>
+    <a class="btn line" href="resume.pdf">résumé (PDF)</a>
+  </div>
+</div></div></aside>
 
 <section class="lab" id="lab"><div class="wrap">
   <div class="shead"><h2>the lab</h2><span class="mono">5 demos · made-up data</span></div>
@@ -573,10 +631,10 @@ section{padding-block:clamp(72px,10vw,148px)}
   <div class="shead"><h2>teardowns</h2><span class="mono">4 builds · opened up</span></div>
   <p class="intro">how the builds work, and what broke on the way. names, IDs and thresholds removed.</p>
   <ul class="tds">
-      <li><a class="td" href="teardown/intent-bot.html"><span class="mono kind">RB2B · Clay · Slack</span><span class="lt">the intent signals bot</span><span class="ld">identity, enrichment, a scoring gate, tiers. and six bugs that shaped it.</span><span class="go"><span class="mono">read the teardown</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
-      <li><a class="td" href="teardown/clay-engine.html"><span class="mono kind">Clay</span><span class="lt">the Clay territory engine</span><span class="ld">filtering on what a company DOESN'T have, plus the dedupe keys.</span><span class="go"><span class="mono">read the teardown</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
-      <li><a class="td" href="teardown/claude-skills.html"><span class="mono kind">Claude</span><span class="lt">Claude skills for sales</span><span class="ld">two layers of skills, a skill file you can read, a rollout that almost flopped.</span><span class="go"><span class="mono">read the teardown</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
-      <li><a class="td" href="teardown/routing-workflows.html"><span class="mono kind">HubSpot</span><span class="lt">HubSpot routing workflows</span><span class="ld">63 workflows audited. one writer per field. a fallback ladder.</span><span class="go"><span class="mono">read the teardown</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
+      <li><a class="td" href="teardown/intent-bot.html"><span class="mono kind">RB2B · Clay · Slack</span><span class="lt">the intent signals bot</span><span class="hook">the bugs that shaped the final design</span><span class="ld">identity, enrichment, a scoring gate, tiers. and six bugs that shaped it.</span><span class="go"><span class="mono">read the teardown</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
+      <li><a class="td" href="teardown/clay-engine.html"><span class="mono kind">Clay</span><span class="lt">the Clay territory engine</span><span class="hook">filtering on what a company doesn't have</span><span class="ld">filtering on what a company DOESN'T have, plus the dedupe keys.</span><span class="go"><span class="mono">read the teardown</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
+      <li><a class="td" href="teardown/claude-skills.html"><span class="mono kind">Claude</span><span class="lt">Claude skills for sales</span><span class="hook">what I got wrong first, and the rollout that worked</span><span class="ld">two layers of skills, a skill file you can read, a rollout that almost flopped.</span><span class="go"><span class="mono">read the teardown</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
+      <li><a class="td" href="teardown/routing-workflows.html"><span class="mono kind">HubSpot</span><span class="lt">HubSpot routing workflows</span><span class="hook">63 workflows audited, one writer per field</span><span class="ld">63 workflows audited. one writer per field. a fallback ladder.</span><span class="go"><span class="mono">read the teardown</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
   </ul>
 </div></section>
 
@@ -634,7 +692,7 @@ section{padding-block:clamp(72px,10vw,148px)}
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
-  <h2>let's talk<span>.</span></h2>
+  <div class="c-head"><h2>let's talk</h2><a class="btn big" href="mailto:andreabraly@gmail.com">email me <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a></div>
   <div class="reach">
     <a href="mailto:andreabraly@gmail.com"><span><span class="mono">email</span>andreabraly@gmail.com</span><svg class="arr ne" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
     <a href="https://www.linkedin.com/in/andreabraly"><span><span class="mono">linkedin</span>linkedin.com/in/andreabraly</span><svg class="arr ne" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
@@ -643,7 +701,7 @@ section{padding-block:clamp(72px,10vw,148px)}
 </div></section>
 </main>
 
-<footer class="foot"><div class="wrap mono"><span>andrea braly · GTM engineering · Dallas, TX</span><a href="#top">back to top</a></div></footer>
+<footer class="foot"><div class="wrap mono"><span>andrea braly · GTM engineering · Dallas, TX</span><span class="flinks"><a href="mailto:andreabraly@gmail.com">email</a><a href="https://www.linkedin.com/in/andreabraly">LinkedIn</a><a href="resume.pdf">résumé</a><a href="#top">back to top</a></span></div></footer>
 
 <script>
 {
