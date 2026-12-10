@@ -37,7 +37,8 @@ section{padding-block:clamp(84px,11vw,164px)}
 .slab-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;color:rgba(255,255,255,.82);padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.26)}
 .hero h1{font-size:clamp(44px,7.4vw,118px);font-weight:600;letter-spacing:-.055em;line-height:.9;max-width:13ch;margin:clamp(28px,4.4vw,64px) 0 0}
 .hero h1 em{font-style:normal;color:#C6D2FF}
-.hero-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px 32px;margin-top:clamp(28px,4vw,48px)}
+.hero-meta{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:clamp(22px,2.6vw,32px);margin-top:clamp(28px,4vw,48px)}
+.hero-meta .ctas{justify-content:flex-start}
 .hero-meta p{margin:0;font-size:clamp(16px,1.4vw,19px);color:rgba(255,255,255,.86)}
 .hero-meta p strong{color:#fff;font-weight:500}
 .hero-copy{display:flex;flex-direction:column;gap:10px;max-width:60ch}
@@ -294,10 +295,10 @@ section{padding-block:clamp(84px,11vw,164px)}
 
 /* senior reframe: hero proof, quotes, roadmap */
 .tile[id]{scroll-margin-top:84px}
-.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid rgba(255,255,255,.28);max-width:640px}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid rgba(255,255,255,.28);max-width:1000px}
 .proof div{display:flex;flex-direction:column;gap:6px;padding:14px 20px 0 0}
 .proof div+div{padding-left:20px;border-left:1px solid rgba(255,255,255,.28)}
-.proof b{font:600 clamp(40px,4.6vw,64px)/.95 var(--display);letter-spacing:-.045em;color:#fff}
+.proof b{font:600 clamp(34px,4.2vw,60px)/.95 var(--display);letter-spacing:-.045em;color:#fff}
 .proof span{font-size:clamp(14px,1.15vw,16px);line-height:1.4;color:rgba(255,255,255,.86);max-width:30ch}
 .praise .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,72px)}
 .q{margin:0;display:flex;flex-direction:column;gap:20px}
@@ -306,20 +307,26 @@ section{padding-block:clamp(84px,11vw,164px)}
 .q blockquote p::before{content:"\201C"}.q blockquote p::after{content:"\201D"}
 .q figcaption{display:flex;flex-direction:column;gap:2px;padding-top:14px;border-top:2px solid var(--cob);font-size:15px}
 .q figcaption span{color:var(--mute)}
-.rm-intro{font:500 clamp(19px,1.8vw,24px)/1.35 var(--display);letter-spacing:-.015em;max-width:46ch;margin:0 0 clamp(28px,4vw,48px)}
-.rm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
-.rm li{display:flex;flex-direction:column;gap:12px;padding:20px clamp(16px,2vw,28px) 4px 0}
-.rm li+li{padding-left:clamp(16px,2vw,28px);border-left:1px solid var(--line)}
-.rm-n{color:var(--cob)}
-.rm h3{margin:0;font:600 clamp(22px,2.1vw,30px)/1.05 var(--display);letter-spacing:-.03em}
-.rm-why{margin:0;font-size:15.5px;line-height:1.5}
-.rm-what{margin:0;font-size:14.5px;line-height:1.5;color:var(--mute)}
-.rm-proof{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:8px;font:500 14px/1.3 var(--text);color:var(--cob);text-decoration:none}
+.rm-intro{font:500 clamp(19px,1.8vw,24px)/1.4 var(--display);letter-spacing:-.015em;max-width:52ch;margin:0 0 clamp(28px,4vw,48px)}
+.rm{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.rm>li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.25fr) minmax(0,.9fr);gap:12px clamp(20px,3vw,44px);padding:clamp(22px,2.6vw,32px) 0;border-bottom:1px solid var(--line)}
+.rm-n{color:var(--cob);padding-top:6px}
+.rm h3{margin:0 0 12px;font:600 clamp(22px,2.1vw,30px)/1.05 var(--display);letter-spacing:-.03em}
+.rm-gap{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+.rm-gap .mono{display:block;color:var(--ink);margin-bottom:2px}
+.rm-what{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.rm-what li{position:relative;padding-left:18px;font-size:15px;line-height:1.5}
+.rm-what li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--cob)}
+.rm-res{display:flex;flex-direction:column;gap:12px}
+.rm-r{display:flex;flex-direction:column;gap:3px}
+.rm-r b{font:600 clamp(28px,2.6vw,38px)/1 var(--display);letter-spacing:-.04em;color:var(--cob)}
+.rm-r span{font-size:13.5px;line-height:1.35;color:var(--mute)}
+.rm-proof{display:inline-flex;align-items:center;gap:8px;font:500 14px/1.3 var(--text);color:var(--cob);text-decoration:none}
 .rm-proof:hover{text-decoration:underline;text-underline-offset:3px}
 .roadmap+#work,.praise:not([hidden])+.roadmap{padding-top:0}
 .p1 .ill.arch{flex:1;display:flex;flex-direction:column;justify-content:center}
-@media (max-width:1000px){.rm{grid-template-columns:repeat(2,minmax(0,1fr))}.rm li:nth-child(3){padding-left:0;border-left:0}.rm li:nth-child(n+3){border-top:1px solid var(--line);margin-top:20px}}
-@media (max-width:560px){.rm{grid-template-columns:minmax(0,1fr)}.rm li,.rm li+li{padding-left:0;border-left:0}.rm li+li{border-top:1px solid var(--line);margin-top:16px}.proof{grid-template-columns:minmax(0,1fr)}.proof div+div{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.28);margin-top:14px}}
+@media (max-width:1000px){.rm>li{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr)}.rm-res{grid-column:2 / -1;flex-direction:row;flex-wrap:wrap;gap:12px 32px;align-items:flex-end}}
+@media (max-width:640px){.rm>li{grid-template-columns:minmax(0,1fr)}.rm-res{grid-column:auto}.proof{grid-template-columns:minmax(0,1fr)}.proof div+div{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.28);margin-top:14px}}
 
 /* ---------- responsive ---------- */
 @media (max-width:1023px){
@@ -398,8 +405,9 @@ section{padding-block:clamp(84px,11vw,164px)}
     <div class="hero-meta">
       <div class="hero-copy">
         <div class="proof">
-          <div><b>$700K</b><span>qualified pipeline in 2 months from a first multi-channel campaign, run on systems I built</span></div>
-          <div><b>$1M+</b><span>qualified pipeline from zero in 6 months as a founding GTM hire</span></div>
+          <div><b>$2.2M</b><span>marketing-sourced pipeline since July, tracked by source for the first time</span></div>
+          <div><b>$700K</b><span>qualified pipeline in 2 months from the company's first multi-channel campaign</span></div>
+          <div><b>$1M+</b><span>qualified pipeline from zero in 6 months as a founding GTM hire at Runway</span></div>
         </div>
       </div>
       <div class="ctas">
@@ -428,36 +436,38 @@ section{padding-block:clamp(84px,11vw,164px)}
 </div></section>
 
 <section class="roadmap" id="roadmap"><div class="wrap">
-  <div class="shead"><h2>the roadmap</h2><span class="mono">the order i build a GTM engine in</span></div>
-  <p class="rm-intro">tools change. the order doesn't. each step makes the next one pay off, and each has already been built and shipped.</p>
+  <div class="shead"><h2>the roadmap</h2><span class="mono">what i owned, and how i shipped it</span></div>
+  <p class="rm-intro">when I joined, the CRO handed me the go-to-market system end to end, and I took over RevOps soon after. I audited it, found core gaps in activity logging, HubSpot adoption, automation and visibility for leadership, and turned them into five workstreams shipped in project cycles.</p>
   <ol class="rm">
     <li>
       <span class="rm-n mono">01</span>
-      <h3>make the data trustworthy</h3>
-      <p class="rm-why">leadership can't fund what it can't see. if accounts have no owner and revenue can't be traced to a source, every later investment is a guess.</p>
-      <p class="rm-what">ownership and routing, a lifecycle sales agrees with, marketing attribution.</p>
-      <a class="rm-proof" href="#p1">proof · P/01 rebuilt the CRM <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+      <div class="rm-head"><h3>a CRM people actually use</h3><p class="rm-gap"><span class="mono">the gap</span>HubSpot was hard to navigate, adoption was low, and records had no clear source of truth.</p></div>
+      <ul class="rm-what"><li>redesigned the HubSpot setup: retired the lead object and made the company record the source of truth</li><li>rebuilt the sales pipeline stages, and built a pipeline from scratch for the expansion market</li><li>mapped the full customer revenue lifecycle, from first touch through renewal</li><li>workflows, stages and navigation that make the portal easier to work in</li></ul>
+      <div class="rm-res"><div class="rm-r"><b>96% → 38%</b><span>new companies with no owner</span></div><div class="rm-r"><b>17.8×</b><span>sales-accepted leads</span></div><a class="rm-proof" href="#p1">P/01 the CRM rebuild <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a></div>
     </li>
     <li>
       <span class="rm-n mono">02</span>
-      <h3>know who's buying, first</h3>
-      <p class="rm-why">the team that reaches an in-market account first usually sets the terms. reps shouldn't learn about interest a week late.</p>
-      <p class="rm-what">website intent checked against the ICP and sent to the account's owner in Slack.</p>
-      <a class="rm-proof" href="#p3">proof · P/03 intent signals <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+      <div class="rm-head"><h3>visibility for leadership</h3><p class="rm-gap"><span class="mono">the gap</span>leadership couldn't see where pipeline came from or what reps were doing each week.</p></div>
+      <ul class="rm-what"><li>rep activity dashboards</li><li>dashboards by acquisition channel, so activity and pipeline tie back to their source</li><li>marketing attribution built on custom properties, fields and workflows</li></ul>
+      <div class="rm-res"><div class="rm-r"><b>$2.2M</b><span>marketing-sourced pipeline since July, now measurable</span></div><div class="rm-r"><b>−90%</b><span>closed-won revenue with no traceable source</span></div></div>
     </li>
     <li>
       <span class="rm-n mono">03</span>
-      <h3>turn signals into pipeline</h3>
-      <p class="rm-why">rep hours spent building lists are hours not spent selling. targeting should be built once, centrally, and handed out ranked.</p>
-      <p class="rm-what">one account universe, signal-based scoring, ranked drops per rep, multi-channel campaigns.</p>
-      <a class="rm-proof" href="#p2">proof · P/02 territory engine <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+      <div class="rm-head"><h3>faster reps</h3><p class="rm-gap"><span class="mono">the gap</span>reps spent their hours on manual research and list building instead of selling.</p></div>
+      <ul class="rm-what"><li>evaluated, onboarded and rolled out First Touch, a sales execution platform with LinkedIn automation</li><li>built a Claude Team library and onboarded every rep onto it</li><li>intent alerts that route in-market accounts to their owner in Slack</li></ul>
+      <div class="rm-res"><div class="rm-r"><b>day 1</b><span>every rep live on the AI layer</span></div><div class="rm-r"><b>201</b><span>in-market target accounts surfaced to owners</span></div><a class="rm-proof" href="#p4">P/04 AI layer <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a><a class="rm-proof" href="#p3">P/03 intent signals <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a></div>
     </li>
     <li>
       <span class="rm-n mono">04</span>
-      <h3>give every rep leverage</h3>
-      <p class="rm-why">a small team has to sell like a bigger one. the company's knowledge should be one prompt away for every rep.</p>
-      <p class="rm-what">an AI layer that knows how the company sells and makes on-brand material on demand.</p>
-      <a class="rm-proof" href="#p4">proof · P/04 AI layer <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+      <div class="rm-head"><h3>pipeline programs as playbooks</h3><p class="rm-gap"><span class="mono">the gap</span>campaigns were one-off pushes that couldn't be measured or run again.</p></div>
+      <ul class="rm-what"><li>enriched lists and scored them against the ICP, routed each lead to its owner, and tracked meetings through to deals</li><li>a defense campaign playbook, a warm referral pilot, and fixed inbound routing</li><li>the systems behind the first multi-channel campaign</li></ul>
+      <div class="rm-res"><div class="rm-r"><b>$700K</b><span>qualified pipeline in 2 months</span></div><div class="rm-r"><b>17</b><span>meetings booked from one defense playbook</span></div><a class="rm-proof" href="#p2">P/02 territory engine <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a></div>
+    </li>
+    <li>
+      <span class="rm-n mono">05</span>
+      <div class="rm-head"><h3>one way of working</h3><p class="rm-gap"><span class="mono">the gap</span>sales and marketing used different definitions, and acquired companies brought their own HubSpot setups.</p></div>
+      <ul class="rm-what"><li>sales trainings, office hours and standard operating procedures that align sales and marketing</li><li>shared definitions for stages, ownership and handoffs</li><li>a multi-account HubSpot plan for the acquired companies</li></ul>
+      <div class="rm-res"></div>
     </li>
   </ol>
 </div></section>
@@ -523,7 +533,7 @@ section{padding-block:clamp(84px,11vw,164px)}
       <div class="tbody">
         <div class="lead-copy">
           <h3>rebuilt the CRM</h3>
-          <p>an agency handed over a HubSpot portal where almost no new account had an owner and revenue couldn't be traced to where it came from. I rebuilt ownership, routing and lifecycle, and set up <strong>marketing attribution</strong>: custom properties, fields and workflows that show leadership where pipeline comes from and how deals move.</p>
+          <p>an agency handed over a HubSpot portal where almost no new account had an owner and revenue couldn't be traced to where it came from. I made the company record the source of truth, retired the lead object, rebuilt ownership, routing and lifecycle, and set up <strong>marketing attribution</strong>: custom properties, fields and workflows that show leadership where pipeline comes from and how deals move.</p>
           <div class="links2">
             <a class="more main" href="work/crm-rebuild.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
             <a class="more" href="work/prequal-stage.html">the pre-qualified stage <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
@@ -754,7 +764,7 @@ section{padding-block:clamp(84px,11vw,164px)}
     <h2>background</h2>
     <p class="lead">from a 300+ account sales territory to the <em>systems</em> sales teams run on.</p>
     <ol class="timeline">
-      <li class="tl"><span class="when mono">Jun 2026 – now</span><span class="pt" aria-hidden="true"></span><div><h3>AI-native security startup</h3><p>RevOps & GTM systems lead: CRM architecture, quote-to-cash, demand.</p></div></li>
+      <li class="tl"><span class="when mono">Jun 2026 – now</span><span class="pt" aria-hidden="true"></span><div><h3>AI-native security startup</h3><p>owned the GTM system end to end, then RevOps. CRM architecture, attribution, sales tooling, quote-to-cash.</p></div></li>
       <li class="tl"><span class="when mono">Aug 2025 – May 2026</span><span class="pt" aria-hidden="true"></span><div><h3>Runway Financial</h3><p>founding SDR. $1M+ qualified pipeline from zero in 6 months.</p></div></li>
       <li class="tl"><span class="when mono">Feb 2025 – Aug 2025</span><span class="pt" aria-hidden="true"></span><div><h3>HubSpot</h3><p>corporate BDR. prospected for HubSpot, inside HubSpot, every day.</p></div></li>
       <li class="tl"><span class="when mono">Aug 2020 – Feb 2025</span><span class="pt" aria-hidden="true"></span><div><h3>Manhattan Project Beer Co.</h3><p>territory sales, 300+ Texas accounts, 35%+ sales growth.</p></div></li>
