@@ -120,3 +120,13 @@ table.spec th{font:500 12.5px var(--mono);color:var(--mute);border-bottom-color:
 .cmps figcaption{margin-top:12px;color:var(--mute)}
 .cmps .cmp-h{color:var(--ink);font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:-.01em;margin-bottom:2px}
 .cmps .cmp-row{grid-template-columns:84px minmax(0,1fr) auto}
+
+/* the short version — plain-language summary for non-technical readers */
+.tldr{margin-top:clamp(24px,3vw,36px);border:1px solid var(--line-2);border-radius:6px;background:var(--bg);max-width:880px}
+.tldr>p{margin:0;padding:10px 16px;border-bottom:1px solid var(--line);color:var(--mute)}
+.tldr dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tldr dl>div{padding:14px 16px 16px}
+.tldr dl>div+div{border-left:1px solid var(--line)}
+.tldr dt{font:500 12.5px var(--mono);color:var(--acc);margin-bottom:6px}
+.tldr dd{margin:0;font-size:15.5px;line-height:1.5}
+@media (max-width:760px){.tldr dl{grid-template-columns:minmax(0,1fr)}.tldr dl>div+div{border-left:0;border-top:1px solid var(--line)}}
