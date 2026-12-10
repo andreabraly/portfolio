@@ -291,6 +291,36 @@ section{padding-block:clamp(84px,11vw,164px)}
 .btn.big:hover{background:var(--ink);border-color:var(--ink)}
 .foot .flinks{display:flex;flex-wrap:wrap;gap:8px 20px}
 
+
+/* senior reframe: hero proof, quotes, roadmap */
+.tile[id]{scroll-margin-top:84px}
+.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid rgba(255,255,255,.28);max-width:640px}
+.proof div{display:flex;flex-direction:column;gap:6px;padding:14px 20px 0 0}
+.proof div+div{padding-left:20px;border-left:1px solid rgba(255,255,255,.28)}
+.proof b{font:600 clamp(40px,4.6vw,64px)/.95 var(--display);letter-spacing:-.045em;color:#fff}
+.proof span{font-size:clamp(14px,1.15vw,16px);line-height:1.4;color:rgba(255,255,255,.86);max-width:30ch}
+.praise .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,72px)}
+.q{margin:0;display:flex;flex-direction:column;gap:20px}
+.q blockquote{margin:0}
+.q blockquote p{margin:0;font:600 clamp(26px,2.9vw,42px)/1.12 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.q blockquote p::before{content:"\201C"}.q blockquote p::after{content:"\201D"}
+.q figcaption{display:flex;flex-direction:column;gap:2px;padding-top:14px;border-top:2px solid var(--cob);font-size:15px}
+.q figcaption span{color:var(--mute)}
+.rm-intro{font:500 clamp(19px,1.8vw,24px)/1.35 var(--display);letter-spacing:-.015em;max-width:46ch;margin:0 0 clamp(28px,4vw,48px)}
+.rm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.rm li{display:flex;flex-direction:column;gap:12px;padding:20px clamp(16px,2vw,28px) 4px 0}
+.rm li+li{padding-left:clamp(16px,2vw,28px);border-left:1px solid var(--line)}
+.rm-n{color:var(--cob)}
+.rm h3{margin:0;font:600 clamp(22px,2.1vw,30px)/1.05 var(--display);letter-spacing:-.03em}
+.rm-why{margin:0;font-size:15.5px;line-height:1.5}
+.rm-what{margin:0;font-size:14.5px;line-height:1.5;color:var(--mute)}
+.rm-proof{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:8px;font:500 14px/1.3 var(--text);color:var(--cob);text-decoration:none}
+.rm-proof:hover{text-decoration:underline;text-underline-offset:3px}
+.roadmap+#work,.praise:not([hidden])+.roadmap{padding-top:0}
+.p1 .ill.arch{flex:1;display:flex;flex-direction:column;justify-content:center}
+@media (max-width:1000px){.rm{grid-template-columns:repeat(2,minmax(0,1fr))}.rm li:nth-child(3){padding-left:0;border-left:0}.rm li:nth-child(n+3){border-top:1px solid var(--line);margin-top:20px}}
+@media (max-width:560px){.rm{grid-template-columns:minmax(0,1fr)}.rm li,.rm li+li{padding-left:0;border-left:0}.rm li+li{border-top:1px solid var(--line);margin-top:16px}.proof{grid-template-columns:minmax(0,1fr)}.proof div+div{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.28);margin-top:14px}}
+
 /* ---------- responsive ---------- */
 @media (max-width:1023px){
   .bento{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:
@@ -367,8 +397,10 @@ section{padding-block:clamp(84px,11vw,164px)}
     <h1>i build the GTM systems that turn <em>signals</em> into <em>revenue.</em></h1>
     <div class="hero-meta">
       <div class="hero-copy">
-        <p class="plain-hero">in plain terms: I build the systems that get the right sales rep to the right customer at the right time, and show leadership what's actually working.</p>
-        <p><strong>GTM engineer</strong> · HubSpot super admin · Dallas, TX</p>
+        <div class="proof">
+          <div><b>$700K</b><span>qualified pipeline in 2 months from a first multi-channel campaign, run on systems I built</span></div>
+          <div><b>$1M+</b><span>qualified pipeline from zero in 6 months as a founding GTM hire</span></div>
+        </div>
       </div>
       <div class="ctas">
         <a class="btn" href="#work">see the work <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
@@ -383,14 +415,61 @@ section{padding-block:clamp(84px,11vw,164px)}
   </div>
 </div></header>
 
+<!-- Leadership quotes. Hidden until approved: paste each quote and name, then delete the hidden attribute. -->
+<section class="praise" id="praise" aria-label="what leaders say" hidden><div class="wrap">
+  <figure class="q">
+    <blockquote><p>QUOTE FROM JEFF</p></blockquote>
+    <figcaption><b>Jeff LASTNAME</b><span>title, AI-native security startup</span></figcaption>
+  </figure>
+  <figure class="q">
+    <blockquote><p>QUOTE FROM MICHELLE</p></blockquote>
+    <figcaption><b>Michelle Kim</b><span>head of marketing, AI-native security startup</span></figcaption>
+  </figure>
+</div></section>
+
+<section class="roadmap" id="roadmap"><div class="wrap">
+  <div class="shead"><h2>the roadmap</h2><span class="mono">the order i build a GTM engine in</span></div>
+  <p class="rm-intro">tools change. the order doesn't. each step makes the next one pay off, and each has already been built and shipped.</p>
+  <ol class="rm">
+    <li>
+      <span class="rm-n mono">01</span>
+      <h3>make the data trustworthy</h3>
+      <p class="rm-why">leadership can't fund what it can't see. if accounts have no owner and revenue can't be traced to a source, every later investment is a guess.</p>
+      <p class="rm-what">ownership and routing, a lifecycle sales agrees with, marketing attribution.</p>
+      <a class="rm-proof" href="#p1">proof · P/01 rebuilt the CRM <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+    </li>
+    <li>
+      <span class="rm-n mono">02</span>
+      <h3>know who's buying, first</h3>
+      <p class="rm-why">the team that reaches an in-market account first usually sets the terms. reps shouldn't learn about interest a week late.</p>
+      <p class="rm-what">website intent checked against the ICP and sent to the account's owner in Slack.</p>
+      <a class="rm-proof" href="#p3">proof · P/03 intent signals <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+    </li>
+    <li>
+      <span class="rm-n mono">03</span>
+      <h3>turn signals into pipeline</h3>
+      <p class="rm-why">rep hours spent building lists are hours not spent selling. targeting should be built once, centrally, and handed out ranked.</p>
+      <p class="rm-what">one account universe, signal-based scoring, ranked drops per rep, multi-channel campaigns.</p>
+      <a class="rm-proof" href="#p2">proof · P/02 territory engine <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+    </li>
+    <li>
+      <span class="rm-n mono">04</span>
+      <h3>give every rep leverage</h3>
+      <p class="rm-why">a small team has to sell like a bigger one. the company's knowledge should be one prompt away for every rep.</p>
+      <p class="rm-what">an AI layer that knows how the company sells and makes on-brand material on demand.</p>
+      <a class="rm-proof" href="#p4">proof · P/04 AI layer <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+    </li>
+  </ol>
+</div></section>
+
 <section id="work"><div class="wrap">
-  <div class="shead"><h2>recent work</h2><span class="mono">4 projects · P/01–P/04</span></div>
-  <p class="method mono">figures from the current HubSpot portal, September–December 2026. dollar amounts are left out on purpose. diagrams tagged <span>schematic</span> show how a system is shaped, not measured data.</p>
+  <div class="shead"><h2>the work</h2><span class="mono">4 projects · P/01–P/04</span></div>
+  <p class="method mono">project figures come from the current HubSpot portal, September–December 2026. diagrams tagged <span>schematic</span> show how a system is shaped, not measured data.</p>
 
   <div class="bento">
 
     <!-- P/01 flagship: CRM rebuild, lifecycle and the pre-qualified stage -->
-    <article class="tile cob p1">
+    <article class="tile cob p1" id="p1">
       <div class="thead mono"><span class="pno">P/01</span><span>CRM architecture · RevOps · HubSpot</span></div>
       <figure class="ill arch">
         <div class="arch3">
@@ -439,18 +518,12 @@ section{padding-block:clamp(84px,11vw,164px)}
             <text x="566" y="131" font-size="10.5">30-day timeout</text>
           </svg>
         </div>
-        <div class="cmp" role="img" aria-label="New companies with no owner: 96% before, 38% after. Drawn to scale.">
-          <span class="cmp-h mono">new companies with no owner, to scale</span>
-          <div class="cmp-row"><span class="mono">before</span><i style="--v:96%"></i><b>96%</b></div>
-          <div class="cmp-row"><span class="mono">after</span><i style="--v:38%"></i><b>38%</b></div>
-        </div>
-        <figcaption class="ftag mono">fig. 2 · bars to scale · panels schematic</figcaption>
+        <figcaption class="ftag mono">fig. 2 · schematic, except the 79 → 1,409 bars</figcaption>
       </figure>
       <div class="tbody">
         <div class="lead-copy">
           <h3>rebuilt the CRM</h3>
-          <p class="plain"><span class="mono">in plain terms</span>the company's sales database had no one responsible for almost every new account. now most have an owner, and 17.8× more leads reach sales ready to work.</p>
-          <p>rebuilt ownership, routing, lifecycle and attribution in an inherited HubSpot portal, so qualified leads land with a rep and booked meetings become visible deals.</p>
+          <p>an agency handed over a HubSpot portal where almost no new account had an owner and revenue couldn't be traced to where it came from. I rebuilt ownership, routing and lifecycle, and set up <strong>marketing attribution</strong>: custom properties, fields and workflows that show leadership where pipeline comes from and how deals move.</p>
           <div class="links2">
             <a class="more main" href="work/crm-rebuild.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
             <a class="more" href="work/prequal-stage.html">the pre-qualified stage <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
@@ -460,13 +533,14 @@ section{padding-block:clamp(84px,11vw,164px)}
           <span class="olabel mono">outcomes</span>
           <div class="o"><b>96% → 38%</b><span>new companies with no owner</span></div>
           <div class="o"><b>17.8×</b><span>sales-accepted leads, 79 → 1,409</span></div>
+          <div class="o"><b>−90%</b><span>closed-won revenue with no traceable source</span></div>
           <div class="o"><b>87%</b><span>of new deals start before the first call</span></div>
         </div>
       </div>
     </article>
 
     <!-- P/02 territory prospecting engine -->
-    <article class="tile night p2">
+    <article class="tile night p2" id="p2">
       <div class="thead mono"><span class="pno">P/02</span><span>Clay · outbound</span></div>
       <figure class="ill">
         <svg viewBox="0 0 300 330" role="img" aria-label="Schematic of the territory engine, top to bottom: build the account universe once, qualify on a missing leadership seat, screen out conflicts, score and rank, find two to four buyers per account, and drop 30 ranked accounts per rep.">
@@ -508,13 +582,13 @@ section{padding-block:clamp(84px,11vw,164px)}
           <div class="o"><b>1.8</b><span>verified contacts per account</span></div>
           <div class="o"><b>64%</b><span>of dropped accounts inside the core headcount band</span></div>
         </div>
-        <p class="plain"><span class="mono">in plain terms</span>reps stopped building their own call lists. every two weeks each one gets 30 ranked accounts, with a reason to call on each.</p>
+        <p>reps stopped building their own call lists. every two weeks each one gets 30 ranked accounts, with a reason to call on each.</p>
         <a class="more main" href="work/territory-engine.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
       </div>
     </article>
 
     <!-- P/03 intent signals -->
-    <article class="tile pale p3">
+    <article class="tile pale p3" id="p3">
       <div class="thead mono"><span class="pno">P/03</span><span>webhook · HubSpot · Slack</span></div>
       <figure class="ill">
         <svg viewBox="0 0 380 150" role="img" aria-label="Schematic: a site visit is identified, checked against the ICP, filtered by geography, written to HubSpot and sent to the territory owner in Slack. Dot counts are illustrative, not measured.">
@@ -538,14 +612,13 @@ section{padding-block:clamp(84px,11vw,164px)}
           <span class="olabel mono">outcome</span>
           <div class="o"><b>201</b><span>in-market target accounts surfaced to reps, each already owned in the CRM</span></div>
         </div>
-        <p class="plain"><span class="mono">in plain terms</span>when a company we want to sell to visits the website, the right rep hears about it in Slack, so they can reach out first.</p>
-        <p>a bot that turns website visits into owner-tagged Slack alerts, so sales reaches out first.</p>
+        <p>when a target company visits the website, its owner hears about it in Slack, so sales reaches out first.</p>
         <a class="more main" href="work/intent-signals.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
       </div>
     </article>
 
     <!-- P/04 AI layer -->
-    <article class="tile p4">
+    <article class="tile p4" id="p4">
       <div class="thead mono"><span class="pno">P/04</span><span>AI enablement · internal tooling</span></div>
       <figure class="ill">
         <svg viewBox="0 0 520 150" role="img" aria-label="Schematic: four tools connected to every rep. Claude Team, a company-brain repo, a sales-skills plugin and a design system for collateral.">
@@ -567,8 +640,7 @@ section{padding-block:clamp(84px,11vw,164px)}
           <span class="olabel mono">outcome</span>
           <div class="o"><b>day 1</b><span>every rep live with all four tools</span></div>
         </div>
-        <p class="plain"><span class="mono">in plain terms</span>every rep got an AI assistant that knows how the company sells, and can make on-brand sales material without waiting on marketing.</p>
-        <p>Claude Team, a sales-skills plugin, a company-brain repo and a design system for collateral.</p>
+        <p>every rep got an AI assistant that knows how the company sells and makes on-brand material without waiting on marketing.</p>
         <a class="more main" href="work/ai-layer.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
       </div>
     </article>
