@@ -130,3 +130,11 @@ table.spec th{font:500 12.5px var(--mono);color:var(--mute);border-bottom-color:
 .tldr dt{font:500 12.5px var(--mono);color:var(--acc);margin-bottom:6px}
 .tldr dd{margin:0;font-size:15.5px;line-height:1.5}
 @media (max-width:760px){.tldr dl{grid-template-columns:minmax(0,1fr)}.tldr dl>div+div{border-left:0;border-top:1px solid var(--line)}}
+
+/* the decision: stakes, options, scope, stakeholders */
+dl.decide{margin:0;border-top:1px solid var(--ink)}
+dl.decide>div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:6px 28px;padding:16px 0;border-bottom:1px solid var(--line)}
+dl.decide dt{font:500 13px/1.5 var(--mono);color:var(--acc);padding-top:3px}
+dl.decide dd{margin:0}
+dl.decide dd ul{margin:6px 0 0;padding-left:18px}
+@media(max-width:640px){dl.decide>div{grid-template-columns:minmax(0,1fr)}}

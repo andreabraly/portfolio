@@ -28,7 +28,7 @@
 <nav class="nav" aria-label="primary"><div class="wrap">
   <a class="wordmark" href="../" aria-label="andrea braly, home">ab<span>.</span></a>
   <div class="navr">
-    <div class="links"><a href="../#work">work</a><a href="../#lab">lab</a><a class="hide-sm" href="../#teardowns">teardowns</a><a class="hide-sm" href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div>
+    <div class="links"><a href="../#work">work</a><a href="../how-i-build.html">how i build</a><a class="hide-sm" href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div>
     <button class="toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
       <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>
       <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
@@ -37,7 +37,7 @@
 </div></nav>
 <main id="main">
 <header class="hero band"><div class="wrap">
-  <p class="eyebrow"><span class="pno">P/04</span> · case study · AI enablement · internal tooling</p>
+  <p class="eyebrow"><span class="pno">P/04</span> · case study · rep productivity · enablement</p>
   <h1>an AI layer for sales</h1>
   <p class="lede">I stood up Claude for the GTM team and built the pieces that make it useful for selling: shared knowledge, repeatable skills and on-brand collateral. every rep was live on day one.</p>
   <div class="tldr"><p class="mono">the short version, no jargon</p><dl><div><dt>before</dt><dd>an AI tool on its own gives generic answers, every rep uses it differently, and anything it makes looks off-brand.</dd></div><div><dt>what I built</dt><dd>Claude for the whole sales team, plus a shared knowledge base of how the company sells, packaged sales skills and a design system for collateral.</dd></div><div><dt>why it matters</dt><dd>every rep had all four on day one, with no waiting on marketing for collateral and no starting from a blank prompt.</dd></div></dl></div>
@@ -46,9 +46,11 @@
 <section class="band figband"><div class="wrap wide">
   <figure class="arch-fig" data-arch="#steps"><figcaption class="mono">fig. 1: the build in the order it runs. schematic, drawn from the steps listed below</figcaption></figure>
 </div></section>
-<section class="band"><div class="wrap"><h2>the problem</h2><p>giving a sales team an AI tool isn't the same as giving them leverage. without company context it gives generic answers, every rep prompts differently, and anything it makes looks off-brand.</p></div></section>
+<section class="band"><div class="wrap"><h2>the business problem</h2><p>giving a sales team an AI tool isn't the same as giving them leverage. without company context it gives generic answers, every rep prompts differently, and anything it makes looks off-brand.</p></div></section>
+<section class="band"><div class="wrap"><h2>the decision</h2><dl class="decide"><div><dt>what was at stake</dt><dd>a small team had to sell like a bigger one. without shared context, AI tools gave generic answers and off-brand material.</dd></div><div><dt>options I weighed</dt><dd><ul><li>let each rep pick their own AI tools: no cost, no consistency, and company data in unknown places</li><li>buy a point tool for sales emails: quick, but narrow</li><li><strong>one platform with shared company context</strong>, packaged skills and a design system. this is the one I chose</li></ul></dd></div><div><dt>how I scoped it</dt><dd>four pieces, rolled out together so every rep was live on day one. no custom builds until reps showed which tasks they repeated most.</dd></div><div><dt>who I brought along</dt><dd>leadership on budget and on how company data is handled, which matters at a security company. marketing on brand. reps through training and office hours.</dd></div></dl></div></section>
 <section class="band"><div class="wrap"><h2>what I built</h2><ol class="flow" id="steps"><li><h3>Claude Team</h3><p>rolled out and onboarded for the GTM team.</p></li><li><h3>a company-brain repo</h3><p>a GitHub repo of company knowledge, so answers come from how the company actually sells.</p></li><li><h3>a sales-skills plugin</h3><p>repeatable sales tasks packaged as skills, so every rep gets the same quality of output.</p></li><li><h3>a design system for collateral</h3><p>reps make custom, on-brand sales collateral on demand.</p></li></ol><p class="mute">I also wrote the GTM handbook, so new reps ramp faster with guided support and can query it on demand.</p></div></section>
 <section class="band"><div class="wrap"><h2>results</h2><p>every rep had all four tools on day one, with no waiting on marketing for collateral and no starting from a blank prompt.</p></div></section>
+<section class="band"><div class="wrap"><h2>what I'd systematize or hand off next</h2><p>name an owner for the company-brain repo, review usage monthly, and retire the skills nobody uses.</p></div></section>
 <section class="band"><div class="wrap"><h2>more work</h2><div class="next"><a href="crm-rebuild.html">rebuilding an inherited CRM</a><a href="intent-signals.html">intent signals in Slack</a><a href="../#work">all work</a></div></div></section>
 </main>
 <footer class="foot"><div class="wrap mono"><span>andrea braly · GTM engineering · Dallas, TX</span><a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a></div></footer>

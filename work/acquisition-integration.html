@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>One view across acquired companies | Andrea Braly</title>
+<meta name="description" content="How Andrea Braly planned HubSpot for a company acquiring other businesses: merge the smaller portals, connect the mature ones as parent and child, and run a data lake underneath.">
+<link rel="canonical" href="https://andreabraly.github.io/portfolio/work/acquisition-integration.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://andreabraly.github.io/portfolio/work/acquisition-integration.html">
+<meta property="og:title" content="One view across acquired companies | Andrea Braly">
+<meta property="og:description" content="How Andrea Braly planned HubSpot for a company acquiring other businesses: merge the smaller portals, connect the mature ones as parent and child, and run a data lake underneath.">
+<meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<a class="skiplink" href="#main">skip to content</a>
+<nav class="nav" aria-label="primary"><div class="wrap">
+  <a class="wordmark" href="../" aria-label="andrea braly, home">ab<span>.</span></a>
+  <div class="navr">
+    <div class="links"><a href="../#work">work</a><a href="../how-i-build.html">how i build</a><a class="hide-sm" href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
+    </button>
+  </div>
+</div></nav>
+<main id="main">
+<header class="hero band"><div class="wrap">
+  <p class="eyebrow"><span class="pno">P/05</span> · case study · M&amp;A integration · systems planning</p>
+  <h1>one view across acquired companies</h1>
+  <p class="lede">the company was acquiring other businesses, and each one came with its own HubSpot portal. leadership needed one view of pipeline and customers. the acquired teams needed to keep selling. I wrote the plan for how the systems would come together.</p>
+  <div class="tldr"><p class="mono">the short version, no jargon</p><dl><div><dt>before</dt><dd>several acquired companies, each with its own sales database. no single view of pipeline or customers across them.</dd></div><div><dt>the plan</dt><dd>bring the small ones into the main database, link the bigger ones to it, and keep a shared data store underneath everything for backup and detailed reporting.</dd></div><div><dt>why it matters</dt><dd>leadership can see the whole business in one place without forcing every acquired team to start over.</dd></div></dl></div>
+</div></header>
+<section class="band"><div class="wrap"><h2>the business problem</h2><p>each acquisition added a portal with its own data model, stages and owners. there was no single place to report on the combined business or forecast it. and the more mature teams had process that a forced migration would break.</p></div></section>
+<section class="band"><div class="wrap"><h2>the decision</h2><dl class="decide"><div><dt>what was at stake</dt><dd>one view of pipeline and customers for leadership, without stalling the acquired teams' selling while systems changed underneath them.</dd></div><div><dt>options I weighed</dt><dd><ul><li><strong>ingest each company into the parent portal</strong>: one system and full visibility, but heavy for teams with years of their own process</li><li><strong>connect portals through parent-child relationships</strong>: each team keeps its portal, and the parent sees the roll-up</li><li><strong>a data lake between the systems</strong>: a backup of every portal and a more granular way to report and forecast across them</li></ul></dd></div><div><dt>what I recommended</dt><dd>all three, matched to each portal's maturity. the smaller portals were brought into the parent portal for full visibility. the more mature portals connected through parent-child relationships. the data lake runs underneath as the backbone.</dd></div><div><dt>who I brought along</dt><dd>company leadership on the reporting they needed across the business, and the acquired teams on what they couldn't afford to lose in a move.</dd></div></dl></div></section>
+<section class="band"><div class="wrap"><h2>why this mix</h2><ul class="tidy"><li>small portals have little history to lose, so merging them is cheap and gives the parent full visibility right away.</li><li>mature portals carry process that works. connecting them keeps those teams selling while the parent still sees the roll-up.</li><li>the data lake means no single portal is the only copy of the data, and reporting and forecasting can go deeper than any one portal allows.</li></ul></div></section>
+<section class="band"><div class="wrap"><h2>what I'd systematize or hand off next</h2><p>one shared set of definitions for stages, ownership and lifecycle across every entity, so the roll-up compares like with like. then a standard playbook for the next acquisition: assess the portal's maturity, pick merge or connect, and plug it into the data lake.</p></div></section>
+<section class="band"><div class="wrap"><h2>more work</h2><div class="next"><a href="crm-rebuild.html">a CRM leadership can trust</a><a href="../#roadmap">the roadmap</a><a href="../#work">all work</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap mono"><span>andrea braly · GTM engineering · Dallas, TX</span><a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a></div></footer>
+</body>
+</html>

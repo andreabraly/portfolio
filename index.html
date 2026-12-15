@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andrea Braly | RevOps & GTM Engineering</title>
-<meta name="description" content="Andrea Braly runs RevOps like an engineer: CRM architecture, attribution, routing, pipeline visibility for leadership, and the GTM systems that turn signals into revenue. Dallas, TX.">
+<meta name="description" content="Andrea Braly owns the GTM operating system: the roadmap, the data model, and how sales and marketing work together. RevOps and GTM engineering, Dallas, TX.">
 <link rel="canonical" href="https://andreabraly.github.io/portfolio/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://andreabraly.github.io/portfolio/">
 <meta property="og:title" content="Andrea Braly | RevOps & GTM Engineering">
-<meta property="og:description" content="I run RevOps like an engineer, turning signals into revenue.">
+<meta property="og:description" content="I own the GTM operating system: the roadmap, the data model, and how sales and marketing work together.">
 <meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -74,8 +74,9 @@ section{padding-block:clamp(84px,11vw,164px)}
   grid-template-areas:
   "p1 p1 p1 p1 p1 p1 p1 p1 p2 p2 p2 p2"
   "p1 p1 p1 p1 p1 p1 p1 p1 p2 p2 p2 p2"
-  "p3 p3 p3 p3 p3 p4 p4 p4 p4 p4 p4 p4"}
-.p1{grid-area:p1}.p2{grid-area:p2}.p3{grid-area:p3}.p4{grid-area:p4}
+  "p3 p3 p3 p3 p3 p4 p4 p4 p4 p4 p4 p4"
+  "p5 p5 p5 p5 p5 p5 p5 p5 p5 p5 p5 p5"}
+.p1{grid-area:p1}.p2{grid-area:p2}.p3{grid-area:p3}.p4{grid-area:p4}.p5{grid-area:p5}
 
 .tile{--fg:var(--ink);--soft:var(--line-2);--hi:var(--acc);--tmute:var(--mute);--rule:var(--line);--plate:var(--surface);
   position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(20px,2.4vw,32px);
@@ -329,12 +330,45 @@ section{padding-block:clamp(84px,11vw,164px)}
 @media (max-width:1000px){.rm>li{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr)}.rm-res{grid-column:2 / -1;flex-direction:row;flex-wrap:wrap;gap:12px 32px;align-items:flex-end}}
 @media (max-width:640px){.rm>li{grid-template-columns:minmax(0,1fr)}.rm-res{grid-column:auto}.proof{grid-template-columns:minmax(0,1fr)}.proof div+div{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.28);margin-top:14px}}
 
+
+/* operating-system pass: roadmap reasoning, deferred list, P/05, first year, how I build */
+.rm-order{margin-top:12px}
+.rm-later{margin-top:clamp(28px,4vw,44px);padding:clamp(20px,2.4vw,28px);border:1px solid var(--line-2);border-radius:6px;background:var(--surface)}
+.rm-later h3{margin:0 0 12px;font:600 clamp(20px,1.8vw,26px)/1.1 var(--display);letter-spacing:-.025em}
+.rm-later ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px}
+.rm-later li{font-size:15px;line-height:1.5;color:var(--mute)}
+.rm-later b{color:var(--ink);font-weight:600}
+.p5{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 clamp(24px,3vw,44px);align-items:center}
+.p5 .thead{grid-column:1 / -1}
+.p5 .tbody{margin-top:0}
+.qs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.qs li{display:flex;flex-direction:column;gap:10px;padding:20px clamp(16px,2vw,28px) 0 0}
+.qs li+li{padding-left:clamp(16px,2vw,28px);border-left:1px solid var(--line)}
+.qs .q{color:var(--cob)}
+.qs h3{margin:0;font:600 clamp(21px,2vw,28px)/1.08 var(--display);letter-spacing:-.03em}
+.qs p{margin:0;font-size:15px;line-height:1.5}
+.qs .why{color:var(--mute);margin-top:auto;padding-top:8px}
+.qs .why .mono{display:block;color:var(--ink)}
+#work+.plan{padding-top:0}
+.build-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.build-links a{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px 22px 52px;border:1px solid var(--line-2);border-radius:6px;color:var(--ink);text-decoration:none;transition:border-color .2s,background .2s}
+.build-links a:hover{border-color:var(--cob);background:var(--surface)}
+.build-links .mono{color:var(--mute)}
+.build-links b{font:600 21px/1.15 var(--display);letter-spacing:-.02em}
+.build-links a>span:last-of-type{font-size:14.5px;color:var(--mute);line-height:1.45}
+.build-links .arr{position:absolute;left:22px;bottom:22px;width:14px;color:var(--cob)}
+@media (max-width:1000px){.qs{grid-template-columns:repeat(2,minmax(0,1fr))}.qs li:nth-child(3){padding-left:0;border-left:0}.qs li:nth-child(n+3){border-top:1px solid var(--line);margin-top:20px}.rm-later ul{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.p5{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.build-links{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.qs{grid-template-columns:minmax(0,1fr)}.qs li,.qs li+li{padding-left:0;border-left:0}.qs li+li{border-top:1px solid var(--line);margin-top:16px}}
+
 /* ---------- responsive ---------- */
 @media (max-width:1023px){
   .bento{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:
     "p1 p1 p1 p1 p1 p1"
     "p2 p2 p2 p3 p3 p3"
-    "p4 p4 p4 p4 p4 p4"}
+    "p4 p4 p4 p4 p4 p4"
+    "p5 p5 p5 p5 p5 p5"}
   .lrows{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tds{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tds li:nth-child(3){border-left:0}
@@ -349,7 +383,7 @@ section{padding-block:clamp(84px,11vw,164px)}
   .portrait figcaption{flex-direction:column}
 }
 @media (max-width:767px){
-  .bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"p1" "p2" "p3" "p4"}
+  .bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"p1" "p2" "p3" "p4" "p5"}
   .p1 .tbody{display:flex}
   .p1 .outcomes{width:100%}
   .hero-meta{grid-template-columns:minmax(0,1fr)}
@@ -390,7 +424,7 @@ section{padding-block:clamp(84px,11vw,164px)}
 <nav class="nav" aria-label="primary"><div class="wrap">
   <a class="wordmark" href="#top" aria-label="andrea braly, home">ab<span>.</span></a>
   <div class="navr">
-    <div class="links"><a href="#work">work</a><a href="#lab">lab</a><a class="hide-sm" href="#teardowns">teardowns</a><a class="hide-sm" href="#stack">stack</a><a class="hide-sm" href="#path">background</a><a href="resume.pdf">résumé</a><a href="#contact">contact</a></div>
+    <div class="links"><a href="#work">work</a><a class="hide-sm" href="#plan">first year</a><a href="how-i-build.html">how i build</a><a class="hide-sm" href="#path">background</a><a href="resume.pdf">résumé</a><a href="#contact">contact</a></div>
     <button class="toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
       <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>
       <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
@@ -402,10 +436,10 @@ section{padding-block:clamp(84px,11vw,164px)}
 <header class="hero" id="top"><div class="wrap">
   <div class="slab">
     <div class="slab-top mono"><span>andrea braly</span><span>RevOps &amp; GTM engineering · Dallas, TX</span></div>
-    <h1>i run RevOps like an engineer, turning <em>signals</em> into <em>revenue.</em></h1>
+    <h1>i own the GTM <em>operating system.</em></h1>
     <div class="hero-meta">
       <div class="hero-copy">
-        <p class="hero-sub">one source of truth in the CRM, pipeline leadership can trust, and systems that get every account to the right rep.</p>
+        <p class="hero-sub">the roadmap, the data model, and how sales and marketing work together. I decide what gets built and in what order, then build it like an engineer.</p>
         <div class="proof">
           <div><b>$2.2M</b><span>marketing-sourced pipeline since July, made measurable through attribution</span></div>
           <div><b>$700K</b><span>qualified pipeline in 2 months from the company's first multi-channel campaign</span></div>
@@ -443,46 +477,54 @@ section{padding-block:clamp(84px,11vw,164px)}
   <ol class="rm">
     <li>
       <span class="rm-n mono">01</span>
-      <div class="rm-head"><h3>a CRM people actually use</h3><p class="rm-gap"><span class="mono">the gap</span>HubSpot was hard to navigate, adoption was low, and records had no clear source of truth.</p></div>
+      <div class="rm-head"><h3>a CRM people actually use</h3><p class="rm-gap"><span class="mono">the gap</span>HubSpot was hard to navigate, adoption was low, and records had no clear source of truth.</p><p class="rm-gap rm-order"><span class="mono">why it came here</span>every report, route and program reads from the CRM. until records had an owner and a source of truth, anything built on top would inherit the mess.</p></div>
       <ul class="rm-what"><li>redesigned the HubSpot setup: retired the lead object and made the company record the source of truth</li><li>rebuilt the sales pipeline stages, and built a pipeline from scratch for the expansion market</li><li>mapped the full customer revenue lifecycle, from first touch through renewal</li><li>workflows, stages and navigation that make the portal easier to work in</li></ul>
       <div class="rm-res"><div class="rm-r"><b>96% → 38%</b><span>new companies with no owner</span></div><div class="rm-r"><b>17.8×</b><span>sales-accepted leads</span></div><a class="rm-proof" href="#p1">P/01 the CRM rebuild <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a></div>
     </li>
     <li>
       <span class="rm-n mono">02</span>
-      <div class="rm-head"><h3>visibility for leadership</h3><p class="rm-gap"><span class="mono">the gap</span>leadership couldn't see where pipeline came from or what reps were doing each week.</p></div>
+      <div class="rm-head"><h3>visibility for leadership</h3><p class="rm-gap"><span class="mono">the gap</span>leadership couldn't see where pipeline came from or what reps were doing each week.</p><p class="rm-gap rm-order"><span class="mono">why it came here</span>with clean records, leadership could finally see pipeline by source. that had to come before spending more on programs.</p></div>
       <ul class="rm-what"><li>rep activity dashboards</li><li>dashboards by acquisition channel, so activity and pipeline tie back to their source</li><li>marketing attribution built on custom properties, fields and workflows</li></ul>
       <div class="rm-res"><div class="rm-r"><b>$2.2M</b><span>marketing-sourced pipeline since July, now measurable</span></div><div class="rm-r"><b>−90%</b><span>closed-won revenue with no traceable source</span></div></div>
     </li>
     <li>
       <span class="rm-n mono">03</span>
-      <div class="rm-head"><h3>faster reps</h3><p class="rm-gap"><span class="mono">the gap</span>reps spent their hours on manual research and list building instead of selling.</p></div>
+      <div class="rm-head"><h3>faster reps</h3><p class="rm-gap"><span class="mono">the gap</span>reps spent their hours on manual research and list building instead of selling.</p><p class="rm-gap rm-order"><span class="mono">why it came here</span>once the data was trusted, rep time was the constraint. tools on bad data only move the mess faster, so they waited until here.</p></div>
       <ul class="rm-what"><li>evaluated, onboarded and rolled out First Touch, a sales execution platform with LinkedIn automation</li><li>built a Claude Team library and onboarded every rep onto it</li><li>intent alerts that route in-market accounts to their owner in Slack</li></ul>
       <div class="rm-res"><div class="rm-r"><b>day 1</b><span>every rep live on the AI layer</span></div><div class="rm-r"><b>201</b><span>in-market target accounts surfaced to owners</span></div><a class="rm-proof" href="#p4">P/04 AI layer <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a><a class="rm-proof" href="#p3">P/03 intent signals <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a></div>
     </li>
     <li>
       <span class="rm-n mono">04</span>
-      <div class="rm-head"><h3>pipeline programs as playbooks</h3><p class="rm-gap"><span class="mono">the gap</span>campaigns were one-off pushes that couldn't be measured or run again.</p></div>
+      <div class="rm-head"><h3>pipeline programs as playbooks</h3><p class="rm-gap"><span class="mono">the gap</span>campaigns were one-off pushes that couldn't be measured or run again.</p><p class="rm-gap rm-order"><span class="mono">why it came here</span>playbooks need routing, scoring and meeting-to-deal tracking underneath them. with those in place, a campaign could be measured and run again.</p></div>
       <ul class="rm-what"><li>enriched lists and scored them against the ICP, routed each lead to its owner, and tracked meetings through to deals</li><li>a defense campaign playbook, a warm referral pilot, and fixed inbound routing</li><li>the systems behind the first multi-channel campaign</li></ul>
       <div class="rm-res"><div class="rm-r"><b>$700K</b><span>qualified pipeline in 2 months</span></div><div class="rm-r"><b>17</b><span>meetings booked from one defense playbook</span></div><a class="rm-proof" href="#p2">P/02 territory engine <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a></div>
     </li>
     <li>
       <span class="rm-n mono">05</span>
-      <div class="rm-head"><h3>one way of working</h3><p class="rm-gap"><span class="mono">the gap</span>sales and marketing used different definitions, and acquired companies brought their own HubSpot setups.</p></div>
+      <div class="rm-head"><h3>one way of working</h3><p class="rm-gap"><span class="mono">the gap</span>sales and marketing used different definitions, and acquired companies brought their own HubSpot setups.</p><p class="rm-gap rm-order"><span class="mono">why it came here</span>systems only hold if people use them the same way. as the team grew and the company acquired others, shared definitions kept it from drifting.</p></div>
       <ul class="rm-what"><li>sales trainings, office hours and standard operating procedures that align sales and marketing</li><li>shared definitions for stages, ownership and handoffs</li><li>a multi-account HubSpot plan for the acquired companies</li></ul>
-      <div class="rm-res"></div>
+      <div class="rm-res"><a class="rm-proof" href="#p5">P/05 acquisition integration <svg class="arr down" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a></div>
     </li>
   </ol>
+  <div class="rm-later">
+    <h3>what I put off, on purpose</h3>
+    <ul>
+      <li><b>a forecasting model.</b> not until stage definitions and deal hygiene held for a full quarter. a forecast on shaky stages is a guess with decimals.</li>
+      <li><b>new tools.</b> nothing new got bought until the CRM was trusted. the sales execution platform came after the foundation, not before.</li>
+      <li><b>a full lead-scoring rebuild.</b> ICP fit came first. behavior scoring waits for enough tracked activity to score on.</li>
+    </ul>
+  </div>
 </div></section>
 
 <section id="work"><div class="wrap">
-  <div class="shead"><h2>the work</h2><span class="mono">4 projects · RevOps + GTM engineering</span></div>
+  <div class="shead"><h2>the work</h2><span class="mono">5 projects · the decisions behind them</span></div>
   <p class="method mono">project figures come from the current HubSpot portal, September–December 2026. diagrams tagged <span>schematic</span> show how a system is shaped, not measured data.</p>
 
   <div class="bento">
 
     <!-- P/01 flagship: CRM rebuild, lifecycle and the pre-qualified stage -->
     <article class="tile cob p1" id="p1">
-      <div class="thead mono"><span class="pno">P/01</span><span>CRM architecture · RevOps · HubSpot</span></div>
+      <div class="thead mono"><span class="pno">P/01</span><span>data foundation · attribution</span></div>
       <figure class="ill arch">
         <div class="arch3">
           <svg viewBox="-2 0 212 150" role="img" aria-label="A, ownership and routing: new company records pass routing rules and land with a rep. Schematic.">
@@ -534,7 +576,7 @@ section{padding-block:clamp(84px,11vw,164px)}
       </figure>
       <div class="tbody">
         <div class="lead-copy">
-          <h3>rebuilt the CRM</h3>
+          <h3>a CRM leadership can trust</h3>
           <p>an agency handed over a HubSpot portal where almost no new account had an owner and revenue couldn't be traced to where it came from. I made the company record the source of truth, retired the lead object, rebuilt ownership, routing and lifecycle, and set up <strong>marketing attribution</strong>: custom properties, fields and workflows that show leadership where pipeline comes from and how deals move.</p>
           <div class="links2">
             <a class="more main" href="work/crm-rebuild.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
@@ -553,7 +595,7 @@ section{padding-block:clamp(84px,11vw,164px)}
 
     <!-- P/02 territory prospecting engine -->
     <article class="tile night p2" id="p2">
-      <div class="thead mono"><span class="pno">P/02</span><span>territory ops · Clay · outbound</span></div>
+      <div class="thead mono"><span class="pno">P/02</span><span>pipeline generation · territory ops</span></div>
       <figure class="ill">
         <svg viewBox="0 0 300 330" role="img" aria-label="Schematic of the territory engine, top to bottom: build the account universe once, qualify on a missing leadership seat, screen out conflicts, score and rank, find two to four buyers per account, and drop 30 ranked accounts per rep.">
           <path class="sf" d="M14 20 V300"/>
@@ -587,7 +629,7 @@ section{padding-block:clamp(84px,11vw,164px)}
         <figcaption class="ftag mono">fig. 3 · schematic</figcaption>
       </figure>
       <div class="tbody">
-        <h3>territory prospecting engine</h3>
+        <h3>pipeline without rep list-building</h3>
         <div class="outcomes">
           <span class="olabel mono">outcomes</span>
           <div class="o"><b>18 → 1</b><span>prospect list sources merged into one master</span></div>
@@ -601,7 +643,7 @@ section{padding-block:clamp(84px,11vw,164px)}
 
     <!-- P/03 intent signals -->
     <article class="tile pale p3" id="p3">
-      <div class="thead mono"><span class="pno">P/03</span><span>lead routing · HubSpot · Slack</span></div>
+      <div class="thead mono"><span class="pno">P/03</span><span>speed to lead · routing</span></div>
       <figure class="ill">
         <svg viewBox="0 0 380 150" role="img" aria-label="Schematic: a site visit is identified, checked against the ICP, filtered by geography, written to HubSpot and sent to the territory owner in Slack. Dot counts are illustrative, not measured.">
           <g id="intent-dots"></g>
@@ -619,7 +661,7 @@ section{padding-block:clamp(84px,11vw,164px)}
         <figcaption class="ftag mono">fig. 4 · schematic</figcaption>
       </figure>
       <div class="tbody">
-        <h3>intent signals in Slack</h3>
+        <h3>reach in-market accounts first</h3>
         <div class="outcomes one">
           <span class="olabel mono">outcome</span>
           <div class="o"><b>201</b><span>in-market target accounts surfaced to reps, each already owned in the CRM</span></div>
@@ -631,7 +673,7 @@ section{padding-block:clamp(84px,11vw,164px)}
 
     <!-- P/04 AI layer -->
     <article class="tile p4" id="p4">
-      <div class="thead mono"><span class="pno">P/04</span><span>sales enablement · AI tooling</span></div>
+      <div class="thead mono"><span class="pno">P/04</span><span>rep productivity · enablement</span></div>
       <figure class="ill">
         <svg viewBox="0 0 520 150" role="img" aria-label="Schematic: four tools connected to every rep. Claude Team, a company-brain repo, a sales-skills plugin and a design system for collateral.">
           <path class="sf" d="M150 30 H230 V62 M150 120 H230 V88 M370 30 H290 V62 M370 120 H290 V88"/>
@@ -647,7 +689,7 @@ section{padding-block:clamp(84px,11vw,164px)}
         <figcaption class="ftag mono">fig. 5 · schematic</figcaption>
       </figure>
       <div class="tbody">
-        <h3>AI layer for sales</h3>
+        <h3>leverage for a small sales team</h3>
         <div class="outcomes one">
           <span class="olabel mono">outcome</span>
           <div class="o"><b>day 1</b><span>every rep live with all four tools</span></div>
@@ -656,7 +698,45 @@ section{padding-block:clamp(84px,11vw,164px)}
         <a class="more main" href="work/ai-layer.html">read the build <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
       </div>
     </article>
+
+    <!-- P/05 acquisition integration -->
+    <article class="tile pale p5" id="p5">
+      <div class="thead mono"><span class="pno">P/05</span><span>M&amp;A integration · systems planning</span></div>
+      <figure class="ill">
+        <svg viewBox="0 0 560 170" role="img" aria-label="Schematic: smaller acquired portals merge into the parent portal, mature portals connect to it as parent and child, and a data lake sits under all of them.">
+          <rect x="200" y="20" width="160" height="40" class="f"/>
+          <text x="280" y="45" font-size="13" text-anchor="middle" style="fill:var(--plate)">parent portal</text>
+          <g class="s fb"><rect x="20" y="14" width="90" height="22"/><rect x="20" y="44" width="90" height="22"/><rect x="450" y="14" width="90" height="22"/><rect x="450" y="44" width="90" height="22"/></g>
+          <text x="65" y="29" font-size="11" text-anchor="middle">smaller co.</text><text x="65" y="59" font-size="11" text-anchor="middle">smaller co.</text>
+          <text x="495" y="29" font-size="11" text-anchor="middle">mature co.</text><text x="495" y="59" font-size="11" text-anchor="middle">mature co.</text>
+          <path class="flow" d="M110 25 H200 M110 55 H200"/>
+          <path class="sf" d="M360 25 H450 M360 55 H450" stroke-dasharray="4 4"/>
+          <text x="155" y="84" font-size="10.5" text-anchor="middle" class="m">merged in</text>
+          <text x="405" y="84" font-size="10.5" text-anchor="middle" class="m">parent ↔ child</text>
+          <path class="sf" d="M65 66 V122 M280 60 V122 M495 66 V122"/>
+          <rect x="20" y="122" width="520" height="34" class="s"/>
+          <text x="280" y="144" font-size="12.5" text-anchor="middle">data lake · backup and granular reporting and forecasting</text>
+        </svg>
+        <figcaption class="ftag mono">fig. 6 · schematic</figcaption>
+      </figure>
+      <div class="tbody">
+        <h3>one view across acquired companies</h3>
+        <p>the company acquired several businesses, each on its own HubSpot portal. leadership needed one view of pipeline and customers without breaking how the acquired teams sell. I weighed three paths and recommended all three, matched to each portal's maturity: smaller portals merged into the parent, mature ones connected as parent and child, and a data lake underneath as the backbone.</p>
+        <a class="more main" href="work/acquisition-integration.html">read the plan <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+      </div>
+    </article>
   </div>
+</div></section>
+
+<section class="plan" id="plan"><div class="wrap">
+  <div class="shead"><h2>my first year</h2><span class="mono">what i'd do in quarters 1–4, and why in that order</span></div>
+  <p class="rm-intro">every company is different, so the specifics come from the first month of listening. the order rarely changes.</p>
+  <ol class="qs">
+    <li><span class="mono q">Q1</span><h3>listen, then fix the foundation</h3><p>interview sales, marketing, CS and finance leaders. audit the data model, ownership and stage definitions. ship the quick wins that take friction off reps.</p><p class="why"><span class="mono">why first</span>nothing downstream can be trusted until the data can.</p></li>
+    <li><span class="mono q">Q2</span><h3>make pipeline visible</h3><p>attribution, source and activity reporting, and a weekly pipeline review leadership actually uses.</p><p class="why"><span class="mono">why next</span>leadership funds what it can see. visibility decides where the next dollar goes.</p></li>
+    <li><span class="mono q">Q3</span><h3>build leverage</h3><p>routing, signals, enrichment and tools that give reps hours back. the programs that work become repeatable playbooks.</p><p class="why"><span class="mono">why then</span>speed pays off only on data people trust.</p></li>
+    <li><span class="mono q">Q4</span><h3>plan for scale</h3><p>forecasting, territory and capacity planning, documented systems someone else can run, and next year's RevOps roadmap.</p><p class="why"><span class="mono">why last</span>by now there's a year of clean data to plan on.</p></li>
+  </ol>
 </div></section>
 
 <aside class="cta-band" aria-label="get in touch"><div class="wrap"><div class="cta-in">
@@ -668,88 +748,12 @@ section{padding-block:clamp(84px,11vw,164px)}
   </div>
 </div></div></aside>
 
-<section class="lab" id="lab"><div class="wrap">
-  <div class="shead"><h2>the lab</h2><span class="mono">5 demos · made-up data</span></div>
-  <p class="intro">working demos of the RevOps logic behind the builds: scoring, routing, lifecycle and deal hygiene. sample rules, made-up data, nothing sent anywhere.</p>
-
-  <div class="console">
-    <div class="c-bar mono"><span><b>lab / icp-demo</b> · scoring</span><span>preview of the demo's sample account</span></div>
-    <div class="c-body" aria-hidden="true">
-      <div class="c-col">
-        <h3>incoming account</h3>
-        <div class="c-field"><span>company location</span><span class="c-val">United States</span></div>
-        <div class="c-field"><span>industry</span><span class="c-val">Cybersecurity</span></div>
-        <div class="c-field"><span>company headcount</span><span class="c-val">150</span></div>
-        <div class="c-field"><span>buying signal</span><span class="c-val">hiring for IT leadership</span></div>
-      </div>
-      <div class="c-col">
-        <div class="c-score"><div><h3 style="margin-bottom:8px">ICP fit score</h3><b>100<small> / 100</small></b></div><span class="c-ok">qualified</span></div>
-        <div class="c-bars">
-          <div><span>industry</span><i style="--w:100%"></i><em>35 / 35</em></div>
-          <div><span>headcount</span><i style="--w:100%"></i><em>35 / 35</em></div>
-          <div><span>signal</span><i style="--w:100%"></i><em>30 / 30</em></div>
-        </div>
-        <ul class="c-steps">
-          <li>geographic validation<span>passed</span></li>
-          <li>ICP scoring<span>passed</span></li>
-          <li>create HubSpot record<span>passed</span></li>
-          <li>notify owner in Slack<span>passed</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="c-foot">
-      <p><strong style="color:var(--c-ink);font-weight:600">ICP qualification.</strong> change a sample account and watch it get scored, checked and routed.</p>
-      <a class="btn" href="lab/icp-demo.html">open the demo <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
-    </div>
-  </div>
-
-  <ul class="lrows">
-    <li><a class="lrow" href="lab/routing-sim.html"><span class="mono kind">routing</span><span class="lt">lead routing simulator</span><span class="ld">change a sample lead and watch the ladder decide who owns it.</span><span class="go mono">open the demo <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
-    <li><a class="lrow" href="lab/lifecycle-map.html"><span class="mono kind">lifecycle</span><span class="lt">lifecycle stage map</span><span class="ld">click through first touch to closed, by channel. who owns it, where it breaks.</span><span class="go mono">open the demo <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
-    <li><a class="lrow" href="lab/clean-deal.html"><span class="mono kind">hygiene</span><span class="lt">clean-deal checker</span><span class="ld">toggle a deal's fields and see what the rep gets pinged about.</span><span class="go mono">open the demo <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
-    <li><a class="lrow" href="lab/drop-builder.html"><span class="mono kind">list building</span><span class="lt">territory drop builder</span><span class="ld">filter a made-up account pool into one rep's list. see what's held back.</span><span class="go mono">open the demo <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
-  </ul>
-</div></section>
-
-<section class="teardowns" id="teardowns"><div class="wrap">
-  <div class="shead"><h2>teardowns</h2><span class="mono">4 builds · opened up</span></div>
-  <p class="intro">how the builds work, and what broke on the way. names, IDs and thresholds removed.</p>
-  <ul class="tds">
-      <li><a class="td" href="teardown/intent-bot.html"><span class="mono kind">RB2B · Clay · Slack</span><span class="lt">the intent signals bot</span><span class="hook">the bugs that shaped the final design</span><span class="ld">identity, enrichment, a scoring gate, tiers. and six bugs that shaped it.</span><span class="go"><span class="mono">read the teardown</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
-      <li><a class="td" href="teardown/clay-engine.html"><span class="mono kind">Clay</span><span class="lt">the Clay territory engine</span><span class="hook">filtering on what a company doesn't have</span><span class="ld">filtering on what a company DOESN'T have, plus the dedupe keys.</span><span class="go"><span class="mono">read the teardown</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
-      <li><a class="td" href="teardown/claude-skills.html"><span class="mono kind">Claude</span><span class="lt">Claude skills for sales</span><span class="hook">what I got wrong first, and the rollout that worked</span><span class="ld">two layers of skills, a skill file you can read, a rollout that almost flopped.</span><span class="go"><span class="mono">read the teardown</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
-      <li><a class="td" href="teardown/routing-workflows.html"><span class="mono kind">HubSpot</span><span class="lt">HubSpot routing workflows</span><span class="hook">63 workflows audited, one writer per field</span><span class="ld">63 workflows audited. one writer per field. a fallback ladder.</span><span class="go"><span class="mono">read the teardown</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span></a></li>
-  </ul>
-</div></section>
-
-<section class="stack" id="stack"><div class="wrap">
-  <div class="shead"><h2>the stack i run</h2><span class="mono">17 tools · 4 jobs</span></div>
-  <div class="cats">
-    <div class="cat"><h3><span>crm &amp; revops · source of truth</span><span>04</span></h3><ul class="logos">
-      <li class="logo"><span class="glyph" aria-hidden="true">Hs<img src="assets/logos/hubspot.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>HubSpot</span><i>super admin</i></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Cl<img src="assets/logos/clay.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Clay</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Mo<img src="assets/logos/moltsets.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Moltsets</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Su<img src="assets/logos/surfe.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Surfe</span></div></li>
-    </ul></div>
-    <div class="cat"><h3><span>signals · who is interested</span><span>04</span></h3><ul class="logos">
-      <li class="logo"><span class="glyph" aria-hidden="true">Rb<img src="assets/logos/rb2b.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>RB2B</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Li<img src="assets/logos/lisn.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>LISN</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">G4<img src="assets/logos/google-analytics.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>GA4</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Tm<img src="assets/logos/google-tag-manager.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Google Tag Manager</span></div></li>
-    </ul></div>
-    <div class="cat"><h3><span>outbound · reaching out at scale</span><span>04</span></h3><ul class="logos">
-      <li class="logo"><span class="glyph" aria-hidden="true">Ft<img src="assets/logos/first-touch.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>First Touch</span><i>LinkedIn automation</i></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Pb<img src="assets/logos/phantombuster.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>PhantomBuster</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Fc<img src="assets/logos/firecrawl.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Firecrawl</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Sb<img src="assets/logos/slack.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Slack bots</span></div></li>
-    </ul></div>
-    <div class="cat"><h3><span>ai &amp; code · building it</span><span>05</span></h3><ul class="logos">
-      <li class="logo"><span class="glyph" aria-hidden="true">Cd<img src="assets/logos/claude.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Claude</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Gh<img src="assets/logos/github.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>GitHub</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Py<img src="assets/logos/python.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Python</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Fa<img src="assets/logos/fathom.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Fathom</span></div></li>
-      <li class="logo"><span class="glyph" aria-hidden="true">Wf<img src="assets/logos/wispr-flow.svg" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></span><div><span>Wispr Flow</span></div></li>
-    </ul></div>
+<section class="build" id="build"><div class="wrap">
+  <div class="shead"><h2>how i build</h2><span class="mono">the hands-on side</span></div>
+  <div class="build-links">
+    <a href="how-i-build.html#lab"><span class="mono">the lab · 5 demos</span><b>working demos of the logic behind the builds</b><span>scoring, routing, lifecycle and deal hygiene, on made-up data</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+    <a href="how-i-build.html#teardowns"><span class="mono">teardowns · 4 builds</span><b>builds opened up, bugs and all</b><span>the intent bot, the Clay engine, the Claude rollout, 63 routing workflows</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+    <a href="how-i-build.html#stack"><span class="mono">the stack · 17 tools</span><b>the tools I run, by the job they do</b><span>CRM and RevOps, signals, outbound, AI and code</span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
   </div>
 </div></section>
 
@@ -766,7 +770,7 @@ section{padding-block:clamp(84px,11vw,164px)}
     <h2>background</h2>
     <p class="lead">from a 300+ account sales territory to running <em>RevOps</em> for the systems sales teams run on.</p>
     <ol class="timeline">
-      <li class="tl"><span class="when mono">Jun 2026 – now</span><span class="pt" aria-hidden="true"></span><div><h3>AI-native security startup</h3><p>owned the GTM system end to end, then RevOps. CRM architecture, attribution, sales tooling, quote-to-cash.</p></div></li>
+      <li class="tl"><span class="when mono">Jun 2026 – Dec 2026</span><span class="pt" aria-hidden="true"></span><div><h3>AI-native security startup</h3><p>owned the GTM system end to end, then RevOps. CRM architecture, attribution, sales tooling, quote-to-cash.</p></div></li>
       <li class="tl"><span class="when mono">Aug 2025 – May 2026</span><span class="pt" aria-hidden="true"></span><div><h3>Runway Financial</h3><p>founding SDR. $1M+ qualified pipeline from zero in 6 months.</p></div></li>
       <li class="tl"><span class="when mono">Feb 2025 – Aug 2025</span><span class="pt" aria-hidden="true"></span><div><h3>HubSpot</h3><p>corporate BDR. prospected for HubSpot, inside HubSpot, every day.</p></div></li>
       <li class="tl"><span class="when mono">Aug 2020 – Feb 2025</span><span class="pt" aria-hidden="true"></span><div><h3>Manhattan Project Beer Co.</h3><p>territory sales, 300+ Texas accounts, 35%+ sales growth.</p></div></li>
