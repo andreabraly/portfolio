@@ -95,5 +95,5 @@ Below 760px wide, the schematic switches to a vertical layout and the bento grid
 
 ## Contact
 
-- Email: andreabraly@gmail.com
+- Email: andrea@andreabraly.com
 - LinkedIn: [linkedin.com/in/andreabraly](https://www.linkedin.com/in/andreabraly)
