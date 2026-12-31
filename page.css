@@ -138,3 +138,16 @@ dl.decide dt{font:500 13px/1.5 var(--mono);color:var(--acc);padding-top:3px}
 dl.decide dd{margin:0}
 dl.decide dd ul{margin:6px 0 0;padding-left:18px}
 @media(max-width:640px){dl.decide>div{grid-template-columns:minmax(0,1fr)}}
+
+/* writing */
+.prose p,.prose ul.tidy{font-size:18px;line-height:1.65}
+.prose .wrap>*{max-width:68ch}
+.prose .code{max-width:none}
+.prose h2{margin-top:44px}
+.posts{border-top:1px solid var(--ink)}
+.posts a{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:8px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.posts .mono{color:var(--mute)}
+.posts b{display:block;font:600 clamp(21px,2.2vw,30px)/1.15 var(--display);letter-spacing:-.02em}
+.posts .d{display:block;margin:6px 0 0;color:var(--mute)}
+.posts a:hover b{color:var(--acc)}
+@media (max-width:640px){.posts a{grid-template-columns:minmax(0,1fr) auto}.posts a>.mono{grid-column:1 / -1}}
