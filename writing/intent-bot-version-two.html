@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>Nobody acted on my intent bot. Here's version two | Andrea Braly</title>
+<meta name="description" content="Version one of my intent signals bot posted every website visitor to Slack and nobody acted on it. What changed in version two.">
+<link rel="canonical" href="https://andreabraly.com/writing/intent-bot-version-two.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://andreabraly.com/writing/intent-bot-version-two.html">
+<meta property="og:title" content="Nobody acted on my intent bot. Here's version two | Andrea Braly">
+<meta property="og:description" content="Version one of my intent signals bot posted every website visitor to Slack and nobody acted on it. What changed in version two.">
+<meta property="og:image" content="https://andreabraly.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<a class="skiplink" href="#main">skip to content</a>
+<nav class="nav" aria-label="primary"><div class="wrap">
+  <a class="wordmark" href="../" aria-label="andrea braly, home">ab<span>.</span></a>
+  <div class="navr">
+    <div class="links"><a href="../#work">work</a><a href="../how-i-build.html">how i build</a><a href="../writing/" aria-current="page">writing</a><a class="hide-sm" href="../resume.pdf">résumé</a><a href="../#contact">contact</a></div>
+    <button class="toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
+    </button>
+  </div>
+</div></nav>
+<main id="main">
+<article>
+<header class="hero band"><div class="wrap">
+  <p class="eyebrow">writing · jan 2027</p>
+  <h1>nobody acted on my intent bot. here's version two</h1>
+  <p class="lede">version one did exactly what i asked it to. that was the problem.</p>
+</div></header>
+<div class="band prose"><div class="wrap">
+<p>the first version of my intent bot posted every identified website visitor into a slack channel. the webhook fired, the card showed up, and then the card sat there.</p>
+<p>it's tempting to call that an adoption problem. but a message in a channel is addressed to nobody, so everybody reasonably assumed it was for somebody else.</p>
+<h2>“who was it?”</h2>
+<p>that was the first question a rep asked me, and version one couldn't answer it. it could tell you that someone from a company had stopped by. there isn't much you can do with someone.</p>
+<p>so knowing the actual person went in first. now every line on the card answers a question a rep has asked me: who it was, what they looked at, whether the company fits, and whose account it is.</p>
+<div class="code"><pre>🟡 WEBSITE VISIT · Sample Robotics · Austin, TX · 140 ppl · Tier B
+Who: Jordan Lee, VP Operations · linkedin.com/in/…
+Viewed: /pricing, /compliance (2 visits this week)
+Company: robotics · series B · leadership seat: empty
+Owner: @territory-rep</pre></div>
+<p class="mute">(jordan is made up. so is the robotics company.)</p>
+<h2>one card, one name</h2>
+<p>every card now tags one owner. if the territory doesn't have one, it goes round robin. a score decides how loud the card gets to be:</p>
+<ul class="tidy">
+<li>a strong fit goes to the rep channel and the one leadership watches</li>
+<li>a decent fit goes to the rep channel, with one business day to act</li>
+<li>a low fit gets a single line, and anyone can claim it</li>
+<li>everything else goes to a spreadsheet, and i get a daily count</li>
+</ul>
+<p>if the deadline passes, the bot nudges in the thread. the owner also gets a one-line dm pointing at the card, because people scroll past channels.</p>
+<h2>the quiet failures</h2>
+<p>at one point the enrichment step wrote “Champion” to a field that only accepts CHAMPION. the whole run failed, and it didn't make a sound about it. every value gets cleaned up before it's written now.</p>
+<p>then a meeting was booked with no company attached, and the bot proudly posted a card full of blanks. those come to me first.</p>
+<h2>what i'd do sooner</h2>
+<p>ask the person getting the alert what they'd need to see to do something about it. i got there eventually, one “who was it?” at a time.</p>
+<p>so far, 201 visitors from target accounts have gone to reps. each one had somebody's name on it.</p>
+</div></div>
+</article>
+<section class="band"><div class="wrap"><h2>keep going</h2><div class="next"><a href="../teardown/intent-bot.html">the full teardown</a><a href="../work/intent-signals.html">the case study</a><a href="./">all writing</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap mono"><span>andrea braly · GTM engineering · Dallas, TX</span><a href="mailto:andreabraly@gmail.com">andreabraly@gmail.com</a></div></footer>
+</body>
+</html>

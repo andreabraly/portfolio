@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andrea Braly | RevOps & GTM Engineering</title>
 <meta name="description" content="Andrea Braly owns the GTM operating system: the roadmap, the data model, and how sales and marketing work together. RevOps and GTM engineering, Dallas, TX.">
-<link rel="canonical" href="https://andreabraly.github.io/portfolio/">
+<link rel="canonical" href="https://andreabraly.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://andreabraly.github.io/portfolio/">
+<meta property="og:url" content="https://andreabraly.com/">
 <meta property="og:title" content="Andrea Braly | RevOps & GTM Engineering">
 <meta property="og:description" content="I own the GTM operating system: the roadmap, the data model, and how sales and marketing work together.">
-<meta property="og:image" content="https://andreabraly.github.io/portfolio/og.png">
+<meta property="og:image" content="https://andreabraly.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -416,6 +416,29 @@ section{padding-block:clamp(84px,11vw,164px)}
 }
 @media (max-width:420px){.logos{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.tile:hover,.lrow:hover{transform:none}}
+/* contact form */
+.cform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;max-width:880px;margin-bottom:clamp(40px,5vw,64px)}
+.cform .full{grid-column:1 / -1}
+.cform label{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
+.cform label span{font-weight:400;color:var(--mute)}
+.cform input:not([type=checkbox]),.cform select,.cform textarea{width:100%;min-height:48px;padding:11px 12px;border:1px solid var(--line-2);border-radius:3px;background:var(--surface);color:var(--ink);font:16px/1.5 var(--text)}
+.cform textarea{min-height:140px;resize:vertical;display:block}
+.cform textarea:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.cform .send{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.cform .btn{cursor:pointer}
+.cform .btn:disabled{opacity:.55;cursor:default}
+.cform .status{margin:0;color:var(--mute)}
+.cform .trap{display:none}
+@media (max-width:640px){.cform{grid-template-columns:minmax(0,1fr)}}
+/* latest writing */
+.posts{border-top:1px solid var(--ink)}
+.posts a{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:8px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.posts .mono{color:var(--mute)}
+.posts b{display:block;font:600 clamp(21px,2.2vw,30px)/1.15 var(--display);letter-spacing:-.02em}
+.posts .d{display:block;margin:6px 0 0;color:var(--mute)}
+.posts a:hover b{color:var(--acc)}
+.all-posts{margin:20px 0 0}
+@media (max-width:640px){.posts a{grid-template-columns:minmax(0,1fr) auto}.posts a>.mono{grid-column:1 / -1}}
 </style>
 </head>
 <body>
@@ -424,7 +447,7 @@ section{padding-block:clamp(84px,11vw,164px)}
 <nav class="nav" aria-label="primary"><div class="wrap">
   <a class="wordmark" href="#top" aria-label="andrea braly, home">ab<span>.</span></a>
   <div class="navr">
-    <div class="links"><a href="#work">work</a><a class="hide-sm" href="#plan">first year</a><a href="how-i-build.html">how i build</a><a class="hide-sm" href="#path">background</a><a href="resume.pdf">résumé</a><a href="#contact">contact</a></div>
+    <div class="links"><a href="#work">work</a><a class="hide-sm" href="#plan">first year</a><a href="how-i-build.html">how i build</a><a href="writing/">writing</a><a class="hide-sm" href="#path">background</a><a class="hide-sm" href="resume.pdf">résumé</a><a href="#contact">contact</a></div>
     <button class="toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
       <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>
       <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
@@ -779,8 +802,28 @@ section{padding-block:clamp(84px,11vw,164px)}
   </div>
 </div></section>
 
+<section class="writing" id="writing"><div class="wrap">
+  <div class="shead"><h2>writing</h2><span class="mono">notes from the build</span></div>
+  <div class="posts">
+    <a href="writing/intent-bot-version-two.html"><span class="mono">jan 2027</span><span><b>nobody acted on my intent bot. here's version two</b><span class="d">version one did exactly what i asked it to. that was the problem.</span></span><svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+  </div>
+  <p class="all-posts"><a href="writing/">all writing</a></p>
+</div></section>
+
 <section class="contact" id="contact"><div class="wrap">
   <div class="c-head"><h2>let's talk</h2><a class="btn big" href="mailto:andreabraly@gmail.com">email me <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a></div>
+  <form class="cform" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+    <input type="hidden" name="subject" value="new message from andreabraly.com">
+    <input type="hidden" name="from_name" value="andreabraly.com">
+    <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div><label for="cf-name">name</label><input id="cf-name" name="name" type="text" autocomplete="name" required></div>
+    <div><label for="cf-email">email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+    <div><label for="cf-company">company <span>(optional)</span></label><input id="cf-company" name="company" type="text" autocomplete="organization"></div>
+    <div><label for="cf-topic">what's this about?</label><select id="cf-topic" name="topic" required><option value="">pick one</option><option>hiring for a role</option><option>a fractional project</option><option>content or a brand partnership</option><option>just saying hi</option></select></div>
+    <div class="full"><label for="cf-message">message</label><textarea id="cf-message" name="message" rows="5" required></textarea></div>
+    <div class="full send"><button class="btn" type="submit">send it <svg class="arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></button><p class="status" role="status">goes straight to my inbox.</p></div>
+  </form>
   <div class="reach">
     <a href="mailto:andreabraly@gmail.com"><span><span class="mono">email</span>andreabraly@gmail.com</span><svg class="arr ne" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
     <a href="https://www.linkedin.com/in/andreabraly"><span><span class="mono">linkedin</span>linkedin.com/in/andreabraly</span><svg class="arr ne" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
@@ -866,6 +909,25 @@ const idt=document.getElementById('intent-dots');
 if(idt){ /* visits before the ICP check, survivors after each gate (counts illustrative) */
   [[6,12,'fs'],[118,6,'fs'],[204,4,'fs'],[294,4,'f']].forEach(([x,count,cls])=>{for(let j=0;j<count;j++)sq(idt,x+(j%3)*14,70-Math.floor(j/3)*14-7,7,cls)});
 }
+}
+{
+/* contact form: sends in place through Web3Forms, falls back to a plain form post without JavaScript */
+const f=document.getElementById('contact-form'),st=f.querySelector('.status'),b=f.querySelector('button');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=new FormData(f);
+  d.set('subject',`andreabraly.com: ${d.get('topic')} (${d.get('name')})`);
+  b.disabled=true;st.textContent='sending…';
+  try{
+    const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:d});
+    const j=await r.json();
+    if(!r.ok||!j.success)throw new Error(j.message);
+    f.reset();st.textContent="got it. thanks for writing.";
+  }catch(err){
+    st.textContent="that didn't send, and your message is still here. try again, or use the email link below.";
+  }
+  b.disabled=false;
+});
 }
 </script>
 </body>
